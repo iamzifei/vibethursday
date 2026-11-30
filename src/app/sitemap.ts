@@ -86,7 +86,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // is exactly what the page is for.
     everyLanguage("/changelog", { changeFrequency: "monthly", priority: 0.5 }),
     everyLanguage("/support", { changeFrequency: "monthly", priority: 0.5 }),
-    everyLanguage("/tuesday", { changeFrequency: "weekly", priority: 0.6 }),
+    // "/tuesday" left out while Build Tuesday is paused (2026-12-01).
     // The community guide: how a Thursday runs and what we ask of each other.
     everyLanguage("/guide", { changeFrequency: "monthly", priority: 0.6 }),
     // The first chapter of how the meetup was run (2026-11-02), Chinese only.

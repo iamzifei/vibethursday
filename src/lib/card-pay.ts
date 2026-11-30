@@ -1,7 +1,7 @@
 import { classCardAmount, cohortDatesLabel, cohortOnSale, IP_COURSE, MEMBERSHIP } from "./course";
 import { attachCheckout, getCourseOrderByRef, getDinnerByRef, getSessionFeeByRef, markPaidByCard, type CourseOrderByRef, type DinnerOrder, type SessionFee } from "./db";
 import { dinnerConfig } from "./dinner";
-import { feeFor, formatSession } from "./sessions";
+import { feeFor, formatSession, TUESDAY_PAUSED } from "./sessions";
 import { CHECKOUT_HOLD_MINUTES, checkoutSettled, createCheckout, expireCheckoutPage, getCheckout, stripeEnabled, type PayKind } from "./stripe-pay";
 import { feeToPay } from "./tuesday-fee";
 
@@ -17,7 +17,8 @@ export function amountFor(kind: PayKind, row: SessionFee | DinnerOrder | CourseO
   // Only a 4-week order (2026-11-05), and only while a cohort is on sale: an
   // old yearly order left unpaid is no longer sold, and with no next cohort
   // set there is nothing to buy.
-  if (kind === "member") return (row as CourseOrderByRef).course === MEMBERSHIP.id && cohortOnSale() ? MEMBERSHIP.amount : null;
+  // Not sold at all while Build Tuesday is paused (2026-12-01): a cohort is four Tuesdays.
+  if (kind === "member") return (row as CourseOrderByRef).course === MEMBERSHIP.id && !TUESDAY_PAUSED && cohortOnSale() ? MEMBERSHIP.amount : null;
   // A class order is payable by card only when it is a refresher for the
   // class on sale (2026-11-25); the amount is worked out here, never shown on
   // the site. A full-price order stays a bank transfer.

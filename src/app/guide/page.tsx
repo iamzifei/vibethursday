@@ -7,6 +7,7 @@ import { getCopy, resolveLang, type Lang } from "@/lib/content";
 import { GUIDE_COPY, type GuideCopy, type GuideIcon } from "@/lib/guide-copy";
 import { langHref } from "@/lib/nav";
 import { pageAlternates } from "@/lib/seo";
+import { TUESDAY_PAUSED } from "@/lib/sessions";
 import { deepTranslate } from "@/lib/traditional";
 
 type PageProps = {
@@ -142,7 +143,7 @@ export default async function GuidePage({ searchParams }: PageProps) {
                 <Link className="btn btn--primary" href={langHref("/#signup", lang)}>
                   {g.cta}
                 </Link>
-                <Link href={langHref("/tuesday", lang)}>{g.tuesdayLink} →</Link>
+                {!TUESDAY_PAUSED && <Link href={langHref("/tuesday", lang)}>{g.tuesdayLink} →</Link>}
               </div>
             </div>
           </div>

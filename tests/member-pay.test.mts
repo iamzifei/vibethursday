@@ -51,10 +51,12 @@ test("the webhook settles membership payments; the code route does not take them
 
 // Spec change, second round of 2026-11-02 (James): the membership is in the
 // nav and open to search, no longer unlisted.
-test("/join is in the nav, right after Tuesday", async () => {
+// Spec change 2026-12-01: Build Tuesday paused; /join is off sale and out of the nav.
+test("/join is out of the nav while Tuesday is paused, and refuses to sell", async () => {
   const { NAV_LINKS } = await import("../src/lib/nav.ts");
   const hrefs = NAV_LINKS.map((link) => link.href as string);
-  assert.equal(hrefs[hrefs.indexOf("/tuesday") + 1], "/join");
+  assert.ok(!hrefs.includes("/join"));
+  assert.match(readFileSync(path.join(root, "src/app/api/join/route.ts"), "utf8"), /TUESDAY_PAUSED \|\| !cohortOnSale\(\)/);
   const page = readFileSync(path.join(root, "src/app/join/page.tsx"), "utf8");
   // Indexed, except a page opened on someone's own order reference.
   assert.match(page, /\.\.\.\(ref \? \{ robots: \{ index: false \} \} : \{\}\)/);

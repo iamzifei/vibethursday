@@ -295,8 +295,17 @@ export function bookableSpecialSessions(today: string, hour: number): SpecialSes
   });
 }
 
-/** `bookableSpecialSessions` against the real Sydney clock. */
+/**
+ * Build Tuesday is on hold (James 2026-12-01): not offered to anyone, and its
+ * pages, nav links and the 共创会员 sale (which is four Tuesdays) are hidden
+ * with it. Past Tuesdays, their records and the admin views are untouched.
+ * Flip back to false to bring Tuesday back; every hidden entry reads this.
+ */
+export const TUESDAY_PAUSED = true;
+
+/** `bookableSpecialSessions` against the real Sydney clock; nothing while Tuesday is paused. */
 export function upcomingBookableSpecialSessions(): SpecialSession[] {
+  if (TUESDAY_PAUSED) return [];
   return bookableSpecialSessions(sydneyToday().toISOString().slice(0, 10), sydneyHour());
 }
 

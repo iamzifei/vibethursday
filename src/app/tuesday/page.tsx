@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { SessionCompare } from "@/components/SessionCompare";
 import { MemberUpsell } from "@/components/MemberUpsell";
 import { SceneImage } from "@/components/SceneImage";
@@ -15,7 +16,7 @@ import { knownProfileFromCookie } from "@/lib/known-profile";
 import { wechatLoginHref } from "@/lib/login-link";
 import { LANG_PARAM } from "@/lib/content";
 import { pageAlternates } from "@/lib/seo";
-import { formatSession, isOpenTrialSession, upcomingBookableSpecialSessions } from "@/lib/sessions";
+import { formatSession, isOpenTrialSession, TUESDAY_PAUSED, upcomingBookableSpecialSessions } from "@/lib/sessions";
 
 // The form shows which Tuesdays are full, so this reads the database per request.
 export const dynamic = "force-dynamic";
@@ -46,6 +47,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
  */
 export default async function TuesdayPage({ searchParams }: PageProps) {
   const lang = resolveLang((await searchParams).lang);
+  // Build Tuesday is paused (2026-12-01): its page sends people to Thursday.
+  if (TUESDAY_PAUSED) redirect(langHref("/", lang));
   const c = getCopy(lang);
   const t = c.tuesday;
 

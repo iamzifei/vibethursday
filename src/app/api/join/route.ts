@@ -6,6 +6,7 @@ import { createCourseOrder, getSignupProfile, isMember, isMemberWechat, reopenMe
 import { bodyTooLarge, boundedRequest, checkRateLimit, clientIp } from "@/lib/rate-limit";
 import { requestOrigin } from "@/lib/request-origin";
 import { fromThisSite } from "@/lib/same-origin";
+import { TUESDAY_PAUSED } from "@/lib/sessions";
 import { stripeEnabled } from "@/lib/stripe-pay";
 
 const MAX_BODY = 4 * 1024;
@@ -40,7 +41,8 @@ export async function POST(request: Request) {
   if (!checkRateLimit(`join:${clientIp(bounded)}`, 10).allowed) return back({ err: "rate" });
 
   // No cohort on sale: the page offers no form, so this is a stale tab.
-  if (!cohortOnSale()) return back({ err: "closed" });
+  // Off sale while Build Tuesday is paused (2026-12-01).
+  if (TUESDAY_PAUSED || !cohortOnSale()) return back({ err: "closed" });
 
   const data = await bounded.formData().catch(() => null);
   if (!data) return back({ err: "missing" });

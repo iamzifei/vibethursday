@@ -26,9 +26,11 @@ export const NAV_LINKS = [
   //
   // Build Tuesday, in the bar since 2026-10-15: people could not find how to
   // sign up for it, or tell it apart from Thursday.
-  { href: "/tuesday", label: "tuesday", group: "events" },
-  // The 共创会员 (2026-11-02): Tuesday's membership, so right after Tuesday.
-  { href: "/join", label: "member", group: "events" },
+  // Hidden 2026-12-01 while Build Tuesday is paused (TUESDAY_PAUSED in
+  // sessions.ts), together with the 共创会员 (/join), which is four Tuesdays.
+  // To bring them back, restore these two entries in this order:
+  //   { href: "/tuesday", label: "tuesday", group: "events" },
+  //   { href: "/join", label: "member", group: "events" },
   // The AI+IP class, in the bar since 2026-10-12.
   { href: "/class", label: "class", group: "events" },
   // The session archive, then the articles, the wall and the works: the parts

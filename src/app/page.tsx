@@ -20,7 +20,7 @@ import { langHref } from "@/lib/nav";
 import { knownProfileFromCookie } from "@/lib/known-profile";
 import { wechatLoginHref } from "@/lib/login-link";
 import { LANG_PARAM } from "@/lib/content";
-import { bookableSessions, formatSession, isSpecialSession } from "@/lib/sessions";
+import { bookableSessions, formatSession, isSpecialSession, TUESDAY_PAUSED } from "@/lib/sessions";
 
 
 type PageProps = {
@@ -259,7 +259,7 @@ export default async function Page({ searchParams }: PageProps) {
             </div>
 
             <div className="paths">
-              {c.paths.items.map((item) => (
+              {c.paths.items.filter((item) => !(TUESDAY_PAUSED && item.key === "tuesday")).map((item) => (
                 <a
                   key={item.key}
                   className={`path-card${item.tag ? " path-card--main" : ""}`}
@@ -295,12 +295,15 @@ export default async function Page({ searchParams }: PageProps) {
                   to guess which one is theirs or where Tuesday's form is. */}
               {/* Folded (2026-11-02): the table used to push the form a whole
                   screen down. One line says where Tuesday is; the table is a tap away. */}
+              {/* Thursday against Tuesday: nothing to compare while Tuesday is paused. */}
+              {!TUESDAY_PAUSED && (
               <details className="compare-fold">
                 <summary className="body-sm">{c.signup.compareFold}</summary>
               <SessionCompare
                 compare={c.signup.compare}
               />
               </details>
+              )}
               {/* Outside the fold, so the way to Tuesday stays one tap away. */}
               {tuesdayOpen && (
                 <a className="body-sm" href={langHref("/tuesday", lang)}>{c.signup.compare.tuesday.cta} →</a>

@@ -25,8 +25,9 @@ test("★ on a Tuesday the screen shows Tuesday's day and the membership, not Th
   assert.match(thursday.title, /每周四/);
   assert.match(tuesday.title, /周二|Tuesday/);
   assert.deepEqual(tuesday.schedule.map((slot) => slot.time), ["10:30", "10:45", "12:00"]);
-  assert.equal(tuesday.second.href, SCREEN_LINKS.join, "Tuesday's close is the 共创会员");
-  assert.equal(thursday.second.href, SCREEN_LINKS.tuesday, "Thursday still only points on to Tuesday");
+  assert.equal(tuesday.second?.href, SCREEN_LINKS.join, "Tuesday's close is the 共创会员");
+  // Spec change 2026-12-01: Build Tuesday paused, so Thursday points nowhere else.
+  assert.equal(thursday.second, null, "Thursday has one slide while Tuesday is paused");
   assert.ok(!JSON.stringify(thursday.schedule).includes("点饮品"), "no ordering on the site any more");
 });
 

@@ -1,3 +1,5 @@
+import { TUESDAY_PAUSED } from "./sessions.ts";
+
 /**
  * What the venue screen (/screen) shows on a Thursday: the morning in order.
  * Since 2026-11-08 it matches the home page's coarse run of show — one line
@@ -8,7 +10,7 @@
 export const SCREEN_SCHEDULE: { time: string; title: string; note: string }[] = [
   { time: "10:30", title: "开门 · 签到", note: "到门口扫码签到，到吧台点一份喝的或吃的" },
   { time: "10:45", title: "每人一句", note: "你做哪一行，手上最费时间的是哪件事" },
-  { time: "11:00", title: "各行各业的真实用法", note: "一两位成员讲自己那一行怎么用 AI；技术细节带到周二线上" },
+  { time: "11:00", title: "各行各业的真实用法", note: "一两位成员讲自己那一行怎么用 AI" },
   { time: "12:00", title: "收尾 · 结束", note: "扫码打个分，12 点准时结束" },
 ];
 
@@ -52,7 +54,8 @@ export type ScreenDay = {
   lead: string;
   schedule: { time: string; title: string; note: string }[];
   signupCaption: string;
-  second: { eyebrow: string; title: string; price: string; points: string[]; href: string; caption: string };
+  /** Null while Build Tuesday is paused: a Thursday then has one slide, nothing to point on to. */
+  second: { eyebrow: string; title: string; price: string; points: string[]; href: string; caption: string } | null;
 };
 
 export function screenFor(tuesday: boolean): ScreenDay {
@@ -60,10 +63,10 @@ export function screenFor(tuesday: boolean): ScreenDay {
     return {
       eyebrow: "§ Vibe Thursday · 疯狂星期四",
       title: "一群用 AI 做事的人，每周四聚一次。",
-      lead: "这不是课。每人一句自己做哪一行，再听一两位成员讲他那一行怎么用 AI；技术细节带到周二线上。",
+      lead: "这不是课。每人一句自己做哪一行，再听一两位成员讲他那一行怎么用 AI。",
       schedule: SCREEN_SCHEDULE,
       signupCaption: "每周四免费 · 下周也能报",
-      second: { eyebrow: SCREEN_TUESDAY.when, title: SCREEN_TUESDAY.title, price: SCREEN_TUESDAY.price, points: SCREEN_TUESDAY.points, href: SCREEN_LINKS.tuesday, caption: "扫码报周二 · vibethursday.com/tuesday" },
+      second: TUESDAY_PAUSED ? null : { eyebrow: SCREEN_TUESDAY.when, title: SCREEN_TUESDAY.title, price: SCREEN_TUESDAY.price, points: SCREEN_TUESDAY.points, href: SCREEN_LINKS.tuesday, caption: "扫码报周二 · vibethursday.com/tuesday" },
     };
   }
   return {

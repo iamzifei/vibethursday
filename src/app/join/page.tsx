@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WeChatMark } from "@/components/WeChatMark";
@@ -8,7 +9,7 @@ import { SCENES } from "@/lib/scenes";
 import { currentAccount } from "@/lib/account";
 import { settleIfPaid } from "@/lib/card-pay";
 import { getCopy } from "@/lib/content";
-import { formatSession, upcomingOpenTrial } from "@/lib/sessions";
+import { formatSession, TUESDAY_PAUSED, upcomingOpenTrial } from "@/lib/sessions";
 import { cohortDatesLabel, cohortForPayment, cohortOnSale, MEMBERSHIP, YEARLY_MEMBERSHIP_ID, looksLikeMemberRef } from "@/lib/course";
 import { getCourseOrderByRef, getSignupProfile, isMember } from "@/lib/db";
 import { wechatLoginHref } from "@/lib/login-link";
@@ -71,6 +72,9 @@ export default async function JoinPage({ searchParams }: PageProps) {
   const c = getCopy("zh");
   const trialDate = upcomingOpenTrial();
   const ref = looksLikeMemberRef(params.ref) ? params.ref : null;
+  // Off sale while Build Tuesday is paused (2026-12-01). A link with an order
+  // reference still opens, so anyone who already paid can see it is paid.
+  if (TUESDAY_PAUSED && !ref) redirect("/");
   let order = ref ? await getCourseOrderByRef(ref).catch(() => null) : null;
   // A yearly order bought before 2026-11-05 still opens here, to show it is paid.
   if (order && order.course !== MEMBERSHIP.id && order.course !== YEARLY_MEMBERSHIP_ID) order = null;

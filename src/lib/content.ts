@@ -215,7 +215,7 @@ export const copy = {
         {
           time: "11:00 左右",
           title: "各行各业的真实用法",
-          note: "每周一个主题，请一两位成员讲自己那一行怎么用 AI：省了多少、哪些试过不行。剩下的时间留给提问和认识同行。技术细节带到周二线上。",
+          note: "每周一个主题，请一两位成员讲自己那一行怎么用 AI：省了多少、哪些试过不行。剩下的时间留给提问和认识同行。",
         },
         {
           time: "12:00",
@@ -774,7 +774,7 @@ export const copy = {
         },
         {
           q: "要钱吗？",
-          a: "周四不要钱，不售票，这条不变（周二线上和共创会员是另外的，价格写在共创会员页上）。每人点一杯，咖啡、茶、饮料都行，不一定得是咖啡，各自买单。想给这个局搭把手的话，",
+          a: "周四不要钱，不售票，这条不变。每人点一杯，咖啡、茶、饮料都行，不一定得是咖啡，各自买单。想给这个局搭把手的话，",
           href: "/support",
           linkLabel: "这儿有个入口",
           aTail: "；不搭把手照样来，也没人会知道谁给了谁没给。另外不接「花钱换讲话时间」那种赞助：台上的时间靠做出东西来换，不靠掏钱换。将来如果有人白提供场地、不要求宣讲时间，那是另一回事。",
@@ -871,7 +871,6 @@ export const copy = {
       format: [
         "成员讲自己那一行怎么用 AI：省了多少、哪些试过不行。不是产品演示。",
         "每人一句自己做哪一行，散场前找到同行。",
-        "技术细节放到周二线上，周四只聊各行各业怎么用。",
         "全程中文。悉尼不缺英文的 AI 活动，缺的是这一个。",
       ],
 
@@ -957,8 +956,8 @@ export const copy = {
 
     footer: {
       tagline: "每周四见。",
-      // 2026-11-01：两个场次都写上。
-      location: "周四 · Chatswood The Avenue · 10:30 开门，免费 / 周二 · 线上 · 共创会员参加",
+      // 2026-12-01：周二暂停，只写周四。
+      location: "周四 · Chatswood The Avenue · 10:30 开门，免费",
       supportLink: "这个活动的开销",
       consultLink: "约 James 一对一咨询",
       botLink: "VT Bot：微信里的 AI 助理",
@@ -2160,7 +2159,7 @@ export const copy = {
         {
           time: "From about 11:00am",
           title: "Real uses, industry by industry",
-          note: "One topic a week. One or two members show how AI is actually used in their line of work: what it saves, and what did not work. The rest of the time is for questions and finding people in your field. Technical detail goes to Tuesday online.",
+          note: "One topic a week. One or two members show how AI is actually used in their line of work: what it saves, and what did not work. The rest of the time is for questions and finding people in your field.",
         },
         {
           time: "12:00pm",
@@ -2612,7 +2611,7 @@ export const copy = {
         },
         {
           q: "Does it cost anything?",
-          a: "Thursday is free. No tickets, and that will not change (the online Tuesday and the membership are separate; the price is on the membership page). Everyone at the table orders a drink — coffee, tea, whatever you like — and that is your own tab. If you ever want to help keep it going, ",
+          a: "Thursday is free. No tickets, and that will not change. Everyone at the table orders a drink — coffee, tea, whatever you like — and that is your own tab. If you ever want to help keep it going, ",
           href: "/support",
           linkLabel: "there is a page for it",
           aTail: ". Chipping in is entirely optional, with nobody able to see who did and who did not. Separately, there is no pay-for-stage-time sponsorship: floor time is earned by building something, not bought. Someone offering a room with no strings attached is a different question.",
@@ -2699,7 +2698,6 @@ export const copy = {
       format: [
         "Members show how AI is actually used in their line of work: what it saves, and what did not work. Not a product demo.",
         "Everyone says what line of work they are in, so you can find people in your field before you leave.",
-        "Technical detail goes to Tuesday online; Thursday stays on how each industry uses AI.",
         "The session is run in Mandarin, not English. Sydney is not short of English-language AI events; it was short of this one.",
       ],
 
@@ -2785,7 +2783,7 @@ export const copy = {
 
     footer: {
       tagline: "See you Thursday.",
-      location: "Thursdays · The Avenue, Chatswood · doors 10:30am, free / Tuesdays · online · for members",
+      location: "Thursdays · The Avenue, Chatswood · doors 10:30am, free",
       supportLink: "What this costs",
       consultLink: "Book a one-to-one with James",
       botLink: "VT Bot: an AI assistant in WeChat",

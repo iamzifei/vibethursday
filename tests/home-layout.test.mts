@@ -68,7 +68,9 @@ test("no empty-room teasers: the Wharf card and the pixel game card are gone", (
 test("nav: paid things first, no home-page anchor, and an unambiguous CTA", () => {
   const hrefs = NAV_LINKS.map((link) => link.href as string);
   assert.ok(!hrefs.includes("/#what"));
-  assert.deepEqual(hrefs.slice(0, 3), ["/tuesday", "/join", "/class"]);
+  // Spec change 2026-12-01: Build Tuesday paused, so /tuesday and /join are out of the bar.
+  assert.equal(hrefs[0], "/class");
+  assert.ok(!hrefs.includes("/tuesday") && !hrefs.includes("/join"));
   assert.equal(getCopy("zh").nav.cta, "报名周四");
   assert.equal(getCopy("en").nav.cta, "Join Thursday");
 });

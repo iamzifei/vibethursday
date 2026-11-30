@@ -3,7 +3,7 @@ import QRCode from "qrcode";
 import { KeepAwake } from "@/components/KeepAwake";
 import { requestOrigin } from "@/lib/request-origin";
 import { SCREEN_LINKS, screenFor } from "@/lib/screen";
-import { isSpecialSession, sydneyToday } from "@/lib/sessions";
+import { isSpecialSession, sydneyToday, TUESDAY_PAUSED } from "@/lib/sessions";
 
 export const dynamic = "force-dynamic";
 
@@ -26,18 +26,18 @@ function qrSvg(url: string): Promise<string> {
 export default async function ScreenPage() {
   const origin = await requestOrigin();
   // A Build Tuesday gets its own day on the screen (2026-11-02).
-  const tuesday = isSpecialSession(sydneyToday().toISOString().slice(0, 10));
+  const tuesday = !TUESDAY_PAUSED && isSpecialSession(sydneyToday().toISOString().slice(0, 10));
   const day = screenFor(tuesday);
   const [checkinQr, signupQr, secondQr] = await Promise.all([
     qrSvg(`${origin}${SCREEN_LINKS.checkin}`),
     qrSvg(`${origin}${tuesday ? SCREEN_LINKS.tuesday : SCREEN_LINKS.signup}`),
-    qrSvg(`${origin}${day.second.href}`),
+    day.second ? qrSvg(`${origin}${day.second.href}`) : null,
   ]);
 
   return (
     <main className="screen">
       <KeepAwake />
-      <div className="screen__slide screen__slide--a">
+      <div className={`screen__slide screen__slide--a${day.second ? "" : " screen__slide--solo"}`}>
       <section className="screen__intro">
         <p className="eyebrow">{day.eyebrow}</p>
         <h1>{day.title}</h1>
@@ -66,6 +66,7 @@ export default async function ScreenPage() {
         </figure>
       </section>
       </div>
+      {day.second && secondQr && (
       <div className="screen__slide screen__slide--b">
         <section className="screen__intro">
           <p className="eyebrow">§ {day.second.eyebrow}</p>
@@ -80,6 +81,7 @@ export default async function ScreenPage() {
           <figcaption>{day.second.caption}</figcaption>
         </figure>
       </div>
+      )}
     </main>
   );
 }
