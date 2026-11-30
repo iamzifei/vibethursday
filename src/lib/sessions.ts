@@ -80,16 +80,18 @@ export function nextThursdays(count = 6): string[] {
 }
 
 /**
- * Thursdays that are not held. Christmas and New Year weeks of 2026: the
- * meetup is back on 7 January 2027. Add a date here to take a Thursday off
- * the calendar everywhere at once (signup, /go, the bot, the sitemap).
+ * Thursdays that are not held. A summer break (James 2026-12-01): the last
+ * Thursday of 2026 is 10 December, and the meetup is back on 21 January 2027.
+ * Was 24 and 31 December only, back on 7 January. Add a date here to take a
+ * Thursday off the calendar everywhere at once (signup, /go, the bot, the
+ * sitemap).
  */
-export const SKIPPED_THURSDAYS: readonly string[] = ["2026-12-24", "2026-12-31"];
+export const SKIPPED_THURSDAYS: readonly string[] = ["2026-12-17", "2026-12-24", "2026-12-31", "2027-01-07", "2027-01-14"];
 
 /**
  * The last Thursday that was actually held before `date` (YYYY-MM-DD),
- * stepping back over SKIPPED_THURSDAYS. Over the Christmas break the session
- * before 7 January is 17 December, not 31 December (review 2026-11-19).
+ * stepping back over SKIPPED_THURSDAYS. Over the summer break the session
+ * before 21 January is 10 December, not a skipped week (review 2026-11-19).
  */
 export function previousHeldThursday(date: string): string {
   const at = new Date(`${date}T00:00:00Z`);

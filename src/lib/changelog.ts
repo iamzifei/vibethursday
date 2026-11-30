@@ -72,6 +72,15 @@ export type Release = {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: "5.14",
+    date: "2026-12-01",
+    kind: "minor",
+    scope: "room",
+    zh: "疯狂星期四放暑假：12 月 10 日是今年最后一场，12 月 17 日到 1 月 14 日停办，2027 年 1 月 21 日（周四）恢复。1 月 21 日那一场现在就能报名。",
+    en: "Vibe Thursday takes a summer break: 10 December is the last one this year, there is no Thursday from 17 December to 14 January, and it is back on Thursday 21 January 2027. You can already sign up for 21 January.",
+    link: { href: "/#signup", zh: "报名 1 月 21 日 →", en: "Sign up for 21 January →" },
+  },
+  {
     version: "5.13",
     date: "2026-11-19",
     kind: "minor",
