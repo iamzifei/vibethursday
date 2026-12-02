@@ -464,7 +464,6 @@ export default async function ClassPage({ searchParams }: PageProps) {
                     <br />
                     Level 1, Building 215, 51-125 Lang Rd, Moore Park NSW 2021
                   </p>
-                  <p className="vip-note">活动协办与餐食赞助：唐宴，赞助精美午餐。</p>
                 </section>
 
                 <section className="vip-section">
