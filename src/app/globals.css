@@ -5179,10 +5179,6 @@ a.wharf-item:hover .wharf-item__name { color: var(--fg1); }
 .vip-stats div { display: flex; flex-direction: column-reverse; gap: var(--space-1); }
 .vip-stats dt { color: var(--fg3); font-size: 0.8rem; }
 .vip-stats dd { margin: 0; color: var(--accent); font-size: 1.4rem; font-weight: 700; white-space: nowrap; }
-.vip-speaker { display: flex; flex-direction: column; gap: var(--space-1); }
-.vip-speaker p { margin: 0; color: var(--fg2); line-height: 1.7; }
-.vip-speaker__label { color: var(--fg3) !important; font-size: 0.8rem; }
-.vip-speaker__name { color: var(--fg1) !important; font-size: 1.2rem; font-weight: 700; }
 
 .vip-value { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .vip-value li { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
@@ -5369,10 +5365,17 @@ a.wharf-item:hover .wharf-item__name { color: var(--fg1); }
 .ip-hero__title { font-size: clamp(2.6rem, 9vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; }
 .ip-hero__course { margin: 0; font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 800; color: var(--fg1); }
 .ip-hero__tag { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--fg2); }
-.ip-promises { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.ip-promises li { padding: var(--space-2) var(--space-4); border: 1px solid var(--border-subtle); border-radius: 999px; font-weight: 700; color: var(--fg1); }
-.ip-promises em { font-style: normal; color: var(--accent); }
-/* The 12/13 class's three modules (2026-11-18 poster): number, who, what. */
+/* Lecturers and assistants on /class (2026-12-02 posters): photo left, words right. */
+.ip-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.ip-people li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-4); align-items: start; padding: var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+.ip-people img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-md); }
+.ip-people h3 { margin: 0 0 var(--space-1); font-size: 1.2rem; color: var(--fg1); }
+.ip-people p { margin: 0; color: var(--fg2); font-size: 0.95rem; line-height: 1.6; }
+.ip-people .ip-people__topic { margin: var(--space-2) 0; color: var(--fg1); font-weight: 600; }
+.ip-people__topic span { color: var(--accent); }
+.ip-people--small li { grid-template-columns: 76px minmax(0, 1fr); }
+.ip-support { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); color: var(--fg1); }
+.ip-support li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
 
 /* The day's timetable on /class (2026-11-25 poster): time on the left, what on the right. */
 .ip-schedule { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }

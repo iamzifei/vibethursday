@@ -61,16 +61,57 @@ const INDUSTRY_OPTIONS = [
 type IconName = "advisor" | "list" | "laptop" | "tool" | "handshake" | "people" | "globe" | "gift" | "calendar" | "pin" | "camera";
 
 /**
- * The AI+IP class (`IP_COURSE`, 12/13), laid out from the posters James sent on
- * 2026-11-25 — headline, the three promises, the day's timetable, the
- * hands-on shoot, venue, price, and the 老学员复训 terms — without their QR
- * codes (payment stays a bank transfer). Only what the posters say.
+ * The 12/13 class (`IP_COURSE`), laid out from the two 澳洲 AI 实战营 posters
+ * James sent on 2026-12-02 (lecturers, modules, support after class), without
+ * their QR codes: people sign up with the form below. The timetable, venue
+ * notes and 老学员复训 terms still come from the posters of 2026-11-25.
  */
-const PROMISES = [
-  { strong: "用好", em: "AI" },
-  { strong: "打造", em: "IP" },
-  { strong: "让生意", em: "更好做" },
+type Person = { name: string; photo: string; facts: string[] };
+
+/** The three lecturers: `topic` is what they speak on, `gives` what you get from it. */
+const LECTURERS: (Person & { topic: string; gives: string })[] = [
+  {
+    name: "悉尼妈妈 Lankey",
+    photo: "lankey",
+    facts: ["悉尼本地生活 IP 博主", "跨境电商 / 房产投资 / 自媒体创作者", "12 万+ 本地精准优质粉丝"],
+    topic: "个人 IP 实战结果分享",
+    gives: "把 AI 融入日常内容创作，轻松产出生活化短视频",
+  },
+  {
+    name: "澳骄哥 Andy",
+    photo: "andy",
+    facts: ["全平台累计 300 万粉丝", "打造多个亿万级流量作品", "在澳运营多个万粉账号、爆款视频"],
+    topic: "爆款视频的流量密码",
+    gives: "澳洲本地爆款短视频操盘手，擅长流量转化",
+  },
+  {
+    name: "澳洲 AI 教父 James",
+    photo: "james",
+    facts: [
+      "AI 一人公司创始人：零员工，一个人运营数十款面向海外市场的软件产品",
+      "用 AI 把软件生意做到了七位数年营收",
+      "悉尼「AI 疯狂星期四」主办人，每周和各行业老板聊 AI 怎么落地",
+      "全网 6 万+ AI 精准粉丝",
+    ],
+    topic: "如何用 AI 给自媒体人提升生产力",
+    gives: "打通 AI 工具链路，从脚本到成片直接落地",
+  },
 ];
+
+const ASSISTANTS: Person[] = [
+  { name: "Nick", photo: "nick", facts: ["澳洲短剧协会秘书长", "澳洲企业 AI 落地顾问"] },
+  { name: "楚小臭", photo: "chu", facts: ["全媒体运营 / 品牌营销", "中外多平台全网 10 万+ 粉丝自媒体创作者"] },
+  { name: "阿利", photo: "ali", facts: ["澳洲本地探店 & 带货达人", "全网 20 万+ 粉丝"] },
+];
+
+const MODULES: { icon: IconName; title: string; text: string }[] = [
+  { icon: "tool", title: "AI 工具实操", text: "搭建可用工作流，用 AI 完成脚本、素材、成片，快速提升制作效率" },
+  { icon: "globe", title: "本地市场经验", text: "结合澳洲市场做账号定位，拆解真实案例与内容打法" },
+  { icon: "people", title: "IP 流量落地", text: "把 AI 能力结合个人定位，让内容更像生意抓手" },
+];
+
+/** What the assistants keep helping with after the day itself. */
+const SUPPORT = ["持续答疑解惑", "新案例复盘", "辅助文案优化", "协助剪辑与工具卡点"];
 
 /** The day's timetable, exactly as the 2026-11-25 poster lists it. */
 const SCHEDULE: { time: string; what: string }[] = [
@@ -85,9 +126,6 @@ const SCHEDULE: { time: string; what: string }[] = [
   { time: "14:00–17:00", what: "分组实操" },
 ];
 
-/** The assistants named on the poster. */
-const ASSISTANTS = ["Nick", "阿利", "楚楚"];
-
 /** 老学员复训, from the poster of the same name (James 2026-11-25). */
 const REFRESH: { icon: IconName; text: string }[] = [
   { icon: "calendar", text: "共 3 次复训机会" },
@@ -98,7 +136,7 @@ const REFRESH: { icon: IconName; text: string }[] = [
 
 const FAQ: { q: string; a: string }[] = [
   { q: "适合我吗？", a: "老板、创业者、自媒体新手都欢迎。" },
-  { q: "699 包含什么？", a: "12 月 13 日这一整天的课，含午餐，价格另加 GST。上完就是老学员，之后有 3 次复训机会，每次付下次课程学费的 10% + GST，条件是按时、认真完成作业；遇到不懂的问题，都可以向导师团请教。" },
+  { q: "699 包含什么？", a: "12 月 13 日这一整天的课，含午餐，课后还有助教陪跑，价格另加 GST。上完就是老学员，之后有 3 次复训机会，每次付下次课程学费的 10% + GST，条件是按时、认真完成作业；遇到不懂的问题，都可以向导师团请教。" },
   { q: "我上过之前的课（10 月 25 日或 11 月 15 日），还要付 699 吗？", a: "不用。上过课的同学来这一期算复训，付课程学费的 10% + GST。用上次报课时的微信号报名，页面会自动按复训处理，点按钮刷卡付款，金额在付款页面自动算好。" },
   { q: "我是共创会员，要付钱吗？", a: "11 月 5 日前办的共创会员（一年那种），如果还没上过任何一期课，这一期免费：用报名周四时的微信登录，再点报名，就直接确认了，不用转账。已经上过课的共创会员，这一期算复训，付课程学费的 10% + GST。之后办的 4 周会员不含这门课。" },
   { q: "安排会变吗？", a: "具体时间和安排以最终通知为准。" },
@@ -112,6 +150,22 @@ function SectionHead({ n, title, lead }: { n: string; title: string; lead?: stri
       <h2>{title}</h2>
       {lead && <p className="vip-lead">{lead}</p>}
     </div>
+  );
+}
+
+/** One person from the posters: photo, name, what they have done, and (lecturers) the topic. */
+function PersonRow({ person, topic, gives }: { person: Person; topic?: string; gives?: string }) {
+  return (
+    <li>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/class/${person.photo}.webp`} alt={person.name} width={320} height={320} loading="lazy" decoding="async" />
+      <div>
+        <h3>{person.name}</h3>
+        {person.facts.map((fact) => <p key={fact}>{fact}</p>)}
+        {topic && <p className="ip-people__topic"><span>分享主题：</span>{topic}</p>}
+        {gives && <p>{gives}</p>}
+      </div>
+    </li>
   );
 }
 
@@ -308,21 +362,18 @@ export default async function ClassPage({ searchParams }: PageProps) {
               // with the same space between them. No cards inside cards.
               <>
                 <header className="vip-hero ip-hero">
-                  <span className="eyebrow">§ Vibe Thursday</span>
-                  <h1 className="ip-hero__title">澳洲 AI+IP<br />实战课</h1>
-                  <p className="ip-hero__tag">自媒体人的流量密码</p>
-                  <ul className="ip-promises" aria-label="这门课的三件事">
-                    {PROMISES.map((p) => (
-                      <li key={p.strong}>{p.strong}<em>{p.em}</em></li>
-                    ))}
-                  </ul>
+                  <span className="eyebrow">§ 短视频内容变现专场</span>
+                  <h1 className="ip-hero__title">澳洲 AI<br />实战营</h1>
+                  <p className="ip-hero__tag">别再只学概念，教你直接做视频、做内容</p>
+                  <p className="vip-lead">借助 AI 工具搞定短视频内容，打通澳洲本地流量。</p>
                   <div className="vip-offer">
                     <p className="vip-offer__price">AUD $699 + GST</p>
-                    <p className="vip-offer__eq">含午餐 · 老学员 3 次复训机会</p>
+                    <p className="vip-offer__eq">线上线下都能学，灵活由你</p>
                     <ul className="vip-offer__facts">
                       <li><Icon name="calendar" />2026 年 12 月 13 日（周日）· 悉尼</li>
                       <li><Icon name="calendar" />09:30–17:00（09:00 签到）</li>
                       <li><Icon name="pin" />唐宴 King Dynasty · Moore Park</li>
+                      <li><Icon name="gift" />含午餐 · 老学员 3 次复训机会</li>
                     </ul>
                     <a className="btn btn--primary btn--block" href="#class-signup">报名</a>
                     <p className="vip-offer__left">上过之前课程的同学算复训，付课程学费 ×10% + GST</p>
@@ -335,7 +386,31 @@ export default async function ClassPage({ searchParams }: PageProps) {
                 </figure>
 
                 <section className="vip-section">
-                  <SectionHead n="01" title="课程表" lead="2026 年 12 月 13 日（周日）09:30–17:00 · 悉尼 Moore Park" />
+                  <SectionHead n="01" title="三位讲师 · 分享主题" />
+                  <ul className="ip-people">
+                    {LECTURERS.map((person) => (
+                      <PersonRow key={person.name} person={person} topic={person.topic} gives={person.gives} />
+                    ))}
+                  </ul>
+                </section>
+
+                <section className="vip-section">
+                  <SectionHead n="02" title="这节课你能学到什么" />
+                  <ul className="vip-features">
+                    {MODULES.map((item) => (
+                      <li key={item.title}>
+                        <span className="vip-features__icon"><Icon name={item.icon} /></span>
+                        <div>
+                          <h3>{item.title}</h3>
+                          <p>{item.text}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                <section className="vip-section">
+                  <SectionHead n="03" title="课程表" lead="2026 年 12 月 13 日（周日）09:30–17:00 · 悉尼 Moore Park" />
                   <ol className="ip-schedule">
                     {SCHEDULE.map((row) => (
                       <li key={row.time}>
@@ -345,7 +420,6 @@ export default async function ClassPage({ searchParams }: PageProps) {
                     ))}
                   </ol>
                   <p className="body-lg" style={{ margin: 0 }}><strong>一桌一位导师 · 学员自选导师</strong></p>
-                  <p className="body" style={{ margin: 0 }}>助教（澳洲资深自媒体博主）：{ASSISTANTS.join(" · ")}</p>
                   <div className="card card--accent stack-2">
                     <h3 className="h3" style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", margin: 0 }}>
                       <Icon name="camera" />实拍实操环节
@@ -356,7 +430,18 @@ export default async function ClassPage({ searchParams }: PageProps) {
                 </section>
 
                 <section className="vip-section">
-                  <SectionHead n="02" title="老学员复训" lead="上完这一期就是老学员，之后还能回来复训。" />
+                  <SectionHead n="04" title="课程陪跑支持" lead="全程助教陪跑，不是上完课就结束。" />
+                  <ul className="ip-support">
+                    {SUPPORT.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  <h3 className="h3" style={{ margin: 0 }}>全程跟进的助教团队</h3>
+                  <ul className="ip-people ip-people--small">
+                    {ASSISTANTS.map((person) => <PersonRow key={person.name} person={person} />)}
+                  </ul>
+                </section>
+
+                <section className="vip-section">
+                  <SectionHead n="05" title="老学员复训" lead="上完这一期就是老学员，之后还能回来复训。" />
                   <ul className="vip-features">
                     {REFRESH.map((item) => (
                       <li key={item.text}>
@@ -370,7 +455,7 @@ export default async function ClassPage({ searchParams }: PageProps) {
                 </section>
 
                 <section className="vip-section">
-                  <SectionHead n="03" title="上课地点" lead="公共交通便利，方便停车。" />
+                  <SectionHead n="06" title="上课地点" lead="公共交通便利，方便停车。" />
                   <p className="body-lg" style={{ margin: 0 }}>
                     <strong>唐宴 King Dynasty</strong>
                     <br />
@@ -380,7 +465,7 @@ export default async function ClassPage({ searchParams }: PageProps) {
                 </section>
 
                 <section className="vip-section">
-                  <SectionHead n="04" title="不是新开的网课，是每周都在的线下圈子" lead="上一期 10 月 25 日的现场，照片转绘，人物的脸都换掉了。" />
+                  <SectionHead n="07" title="每周都在的线下圈子" lead="上一期 10 月 25 日的现场，照片转绘，人物的脸都换掉了。" />
                   <div className="scene-strip" role="region" aria-label="上一期课程现场" tabIndex={0}>
                     {CLASS_SCENES.slice(1).map((scene) => (
                       <figure key={scene.id}>
@@ -394,15 +479,10 @@ export default async function ClassPage({ searchParams }: PageProps) {
                     <div><dt>每场到场</dt><dd>40–70 人</dd></div>
                   </dl>
                   <p className="vip-note">截至 10 月。</p>
-                  <div className="vip-speaker">
-                    <p className="vip-speaker__label">主讲之一</p>
-                    <p className="vip-speaker__name">James</p>
-                    <p>零员工，一个人运营数十款面向海外市场的软件产品，用 AI 把软件生意做到了七位数年营收。悉尼每周四 AI 聚会 Vibe Thursday 主办人，每周和各行业老板聊 AI 怎么落地。</p>
-                  </div>
                 </section>
 
                 <section className="vip-section">
-                  <SectionHead n="05" title="常见问题" />
+                  <SectionHead n="08" title="常见问题" />
                   <div className="vip-faq">
                     {FAQ.map((item) => (
                       <details key={item.q}>
@@ -418,6 +498,7 @@ export default async function ClassPage({ searchParams }: PageProps) {
 
                 <div className="card card--accent stack-6 vip-signup" id="class-signup">
                 <h2>报名</h2>
+                <p className="body-lg"><strong>锁定名额 · 开启你的 AI 短视频实战</strong></p>
                 <p className="body-lg">
                   时间：{IP_COURSE.dateLabel}，{IP_COURSE.timeLabel}
                   <br />

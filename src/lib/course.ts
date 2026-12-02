@@ -259,7 +259,8 @@ export const IP_COURSE_1115 = {
 /**
  * The class on sale on /class from 2026-11-18: the second AI+IP class, one
  * full day on 2026-12-13, laid out from the poster James sent that day
- * (schedule, times and address updated from his poster of 2026-11-25).
+ * (schedule, times and address updated from his poster of 2026-11-25; called
+ * 澳洲 AI 实战营 since his posters of 2026-12-02, same class and same id).
  *
  * Who pays what (James 2026-11-18):
  *   - anyone new: the full price below;
@@ -272,7 +273,7 @@ export const IP_COURSE_1115 = {
  */
 export const IP_COURSE = {
   id: "2026-12-13-ai-ip",
-  title: "澳洲 AI+IP 实战课",
+  title: "澳洲 AI 实战营",
   date: "2026-12-13",
   dateLabel: "12 月 13 日（周日）",
   timeLabel: "9:30 到 17:00（9:00 签到），含午餐",

@@ -40,6 +40,19 @@ test("/class shows the last class, redrawn, from files that exist", async () => 
   assert.match(page, /CLASS_SCENES/);
 });
 
+// Posters of 2026-12-02 (James): new name, three lecturers, three assistants, no QR code.
+test("/class follows the 澳洲 AI 实战营 posters, with a photo file for everyone named", async () => {
+  const { IP_COURSE, IP_COURSE_1115 } = await import("../src/lib/course.ts");
+  assert.equal(IP_COURSE.title, "澳洲 AI 实战营");
+  assert.equal(IP_COURSE.id, "2026-12-13-ai-ip", "renamed, but existing orders keep their id");
+  assert.equal(IP_COURSE_1115.title, "澳洲 AI+IP 实战课", "the past class keeps its name");
+  const page = read("src/app/class/page.tsx");
+  const photos = [...page.matchAll(/photo: "([a-z]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(photos, ["lankey", "andy", "james", "nick", "chu", "ali"]);
+  for (const photo of photos) assert.ok(existsSync(path.join(root, "public/class", `${photo}.webp`)), photo);
+  assert.doesNotMatch(page, /wechat-qr|qrcode|扫码/i);
+});
+
 test("/join: a button to the form in the first screen, as well as the bottom bar", () => {
   const page = read("src/app/join/page.tsx");
   assert.match(page, /className="btn btn--primary[^"]*" href="#join-form"/);
