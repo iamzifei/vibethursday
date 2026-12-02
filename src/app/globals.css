@@ -5377,7 +5377,7 @@ a.wharf-item:hover .wharf-item__name { color: var(--fg1); }
 .ip-support { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); color: var(--fg1); }
 .ip-support li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
 
-/* The day's timetable on /class (2026-11-25 poster): time on the left, what on the right. */
+/* The day in outline on /class: part of the day on the left, what on the right. */
 .ip-schedule { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .ip-schedule li { display: flex; gap: var(--space-3); align-items: baseline; padding: var(--space-3) var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
 .ip-schedule__time { flex: none; font-weight: 700; color: var(--accent); font-size: 0.95em; }

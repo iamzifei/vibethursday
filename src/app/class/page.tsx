@@ -63,7 +63,7 @@ type IconName = "advisor" | "list" | "laptop" | "tool" | "handshake" | "people" 
 /**
  * The 12/13 class (`IP_COURSE`), laid out from the two 澳洲 AI 实战营 posters
  * James sent on 2026-12-02 (lecturers, modules, support after class), without
- * their QR codes: people sign up with the form below. The timetable, venue
+ * their QR codes: people sign up with the form below. The venue
  * notes and 老学员复训 terms still come from the posters of 2026-11-25.
  */
 type Person = { name: string; photo: string; facts: string[] };
@@ -113,17 +113,14 @@ const MODULES: { icon: IconName; title: string; text: string }[] = [
 /** What the assistants keep helping with after the day itself. */
 const SUPPORT = ["持续答疑解惑", "新案例复盘", "辅助文案优化", "协助剪辑与工具卡点"];
 
-/** The day's timetable, exactly as the 2026-11-25 poster lists it. */
+/**
+ * The day in outline only (James 2026-12-03): the current posters give just
+ * 09:30–17:00, so no slot-by-slot times here.
+ */
 const SCHEDULE: { time: string; what: string }[] = [
-  { time: "09:00–09:30", what: "签到" },
-  { time: "09:30–10:10", what: "悉尼妈妈 Lankey" },
-  { time: "10:10–10:20", what: "课间休息" },
-  { time: "10:20–11:20", what: "澳骄哥 分享" },
-  { time: "11:20–12:00", what: "澳骄哥 答疑" },
-  { time: "12:00–12:30", what: "午餐 · Alex 唐宴分享" },
-  { time: "12:30–13:30", what: "James 分享" },
-  { time: "13:30–14:00", what: "答疑 · 实操分组" },
-  { time: "14:00–17:00", what: "分组实操" },
+  { time: "上午", what: "悉尼妈妈 Lankey、澳骄哥 Andy 分享" },
+  { time: "中午", what: "午餐" },
+  { time: "下午", what: "James 分享，分组实操（现场拍摄与 AI 剪辑）" },
 ];
 
 /** 老学员复训, from the poster of the same name (James 2026-11-25). */
@@ -413,22 +410,16 @@ export default async function ClassPage({ searchParams }: PageProps) {
                 </section>
 
                 <section className="vip-section">
-                  <SectionHead n="03" title="课程表" lead="2026 年 12 月 13 日（周日）09:30–17:00 · 悉尼 Moore Park" />
+                  <SectionHead n="03" title="当天安排" lead="2026 年 12 月 13 日（周日）09:30–17:00 · 悉尼 Moore Park" />
                   <ol className="ip-schedule">
                     {SCHEDULE.map((row) => (
                       <li key={row.time}>
-                        <span className="ip-schedule__time mono">{row.time}</span>
+                        <span className="ip-schedule__time">{row.time}</span>
                         <span className="ip-schedule__what">{row.what}</span>
                       </li>
                     ))}
                   </ol>
                   <p className="body-lg" style={{ margin: 0 }}><strong>一桌一位导师 · 学员自选导师</strong></p>
-                  <div className="card card--accent stack-2">
-                    <h3 className="h3" style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", margin: 0 }}>
-                      <Icon name="camera" />实拍实操环节
-                    </h3>
-                    <p style={{ margin: 0 }}>摄影摄像现场拍摄 · 实战拍摄与 AI 剪辑</p>
-                  </div>
                   <p className="vip-note">具体时间和安排以最终通知为准。</p>
                 </section>
 
