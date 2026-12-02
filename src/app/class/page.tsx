@@ -136,6 +136,7 @@ const REFRESH: { icon: IconName; text: string }[] = [
 
 const FAQ: { q: string; a: string }[] = [
   { q: "适合我吗？", a: "老板、创业者、自媒体新手都欢迎。" },
+  { q: "可以线上学吗？", a: "可以，线上和现场同价，都是 699 澳元 + GST。报名时选「线上」就行，线上怎么进课堂，开课前在学员群里通知。午餐是给到现场的同学准备的。" },
   { q: "699 包含什么？", a: "12 月 13 日这一整天的课，含午餐，课后还有助教陪跑，价格另加 GST。上完就是老学员，之后有 3 次复训机会，每次付下次课程学费的 10% + GST，条件是按时、认真完成作业；遇到不懂的问题，都可以向导师团请教。" },
   { q: "我上过之前的课（10 月 25 日或 11 月 15 日），还要付 699 吗？", a: "不用。上过课的同学来这一期算复训，付课程学费的 10% + GST。用上次报课时的微信号报名，页面会自动按复训处理，点按钮刷卡付款，金额在付款页面自动算好。" },
   { q: "我是共创会员，要付钱吗？", a: "11 月 5 日前办的共创会员（一年那种），如果还没上过任何一期课，这一期免费：用报名周四时的微信登录，再点报名，就直接确认了，不用转账。已经上过课的共创会员，这一期算复训，付课程学费的 10% + GST。之后办的 4 周会员不含这门课。" },
@@ -350,9 +351,11 @@ export default async function ClassPage({ searchParams }: PageProps) {
                 )}
 
                 <p className="body">
-                  时间：{course.dateLabel}，{course.timeLabel}
+                  时间：{course.dateLabel}，{order.attend === "online" ? IP_COURSE.onlineTimeLabel : course.timeLabel}
                   <br />
-                  地点：{course.placeLabel}
+                  {order.attend === "online"
+                    ? "上课方式：线上，怎么进课堂，开课前在学员群里通知"
+                    : `地点：${course.placeLabel}`}
                 </p>
               </div>
             ) : (
@@ -368,7 +371,7 @@ export default async function ClassPage({ searchParams }: PageProps) {
                   <p className="vip-lead">借助 AI 工具搞定短视频内容，打通澳洲本地流量。</p>
                   <div className="vip-offer">
                     <p className="vip-offer__price">AUD $699 + GST</p>
-                    <p className="vip-offer__eq">线上线下都能学，灵活由你</p>
+                    <p className="vip-offer__eq">线上线下都能学，同价，灵活由你</p>
                     <ul className="vip-offer__facts">
                       <li><Icon name="calendar" />2026 年 12 月 13 日（周日）· 悉尼</li>
                       <li><Icon name="calendar" />09:30–17:00（09:00 签到）</li>
@@ -504,7 +507,7 @@ export default async function ClassPage({ searchParams }: PageProps) {
                   <br />
                   地点：{IP_COURSE.placeLabel}
                   <br />
-                  费用：{IP_COURSE.priceLabel} + GST（含午餐），银行转账
+                  费用：{IP_COURSE.priceLabel} + GST（线上和现场同价，现场含午餐），银行转账
                   <br />
                   上过之前课程的同学算复训，付{REFRESHER.priceLabel}（刷卡，金额付款时自动计算）；11 月 5 日前办的共创会员、还没上过课的免费
                   <br />
@@ -548,6 +551,22 @@ export default async function ClassPage({ searchParams }: PageProps) {
                       </div>
                     </>
                   )}
+
+                  {/* No default: someone coming back to find their transfer details
+                      must not be switched from online to the room unasked. */}
+                  <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+                    <legend className="label">怎么上课？（同价）</legend>
+                    <div className="choice-group">
+                      <label className="choice">
+                        <input type="radio" name="attend" value="venue" required />
+                        <span>到现场</span>
+                      </label>
+                      <label className="choice">
+                        <input type="radio" name="attend" value="online" required />
+                        <span>线上</span>
+                      </label>
+                    </div>
+                  </fieldset>
 
                   <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
                     <legend className="label">最想让 AI 帮你哪一块？（选填，可多选）</legend>

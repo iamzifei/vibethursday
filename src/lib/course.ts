@@ -277,6 +277,8 @@ export const IP_COURSE = {
   date: "2026-12-13",
   dateLabel: "12 月 13 日（周日）",
   timeLabel: "9:30 到 17:00（9:00 签到），含午餐",
+  /** For someone taking it online: no sign-in desk and no lunch. */
+  onlineTimeLabel: "9:30 到 17:00",
   placeLabel: "唐宴 King Dynasty，Level 1, Building 215, 51-125 Lang Rd, Moore Park NSW 2021",
   /** The class fee before GST, in Australian dollars. A refresher pays 10% of it plus GST. */
   price: 699,
@@ -374,6 +376,14 @@ export function parseCourseForm(get: (name: string) => unknown, getAll: (name: s
     bizFocus: [...new Set(focus.filter((value) => (BIZ_FOCUS as readonly string[]).includes(value)))],
     note: clean(get("note"), 500),
   };
+}
+
+/** How someone takes the class: in the room or online. Same price (James 2026-12-02). */
+export type Attend = "venue" | "online";
+
+/** The form's answer, or null for anything the form does not offer. */
+export function parseAttend(value: unknown): Attend | null {
+  return value === "venue" || value === "online" ? value : null;
 }
 
 /** Whether one more place is left: every order that is not cancelled or waitlisted takes one. */

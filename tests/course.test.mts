@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
-import { COURSE, hasPlace, looksLikeCourseRef, newCourseRef, parseCourseForm } from "../src/lib/course.ts";
+import { COURSE, hasPlace, looksLikeCourseRef, newCourseRef, parseAttend, parseCourseForm } from "../src/lib/course.ts";
 
 test("references: AI plus five characters with no 0/O/1/I", () => {
   for (let i = 0; i < 200; i += 1) {
@@ -43,6 +43,16 @@ test("/class sends the need and /admin shows it", () => {
   assert.match(page, /<textarea[^>]*name="note"/);
   const admin = readFileSync(path.join(import.meta.dirname, "../src/app/admin/page.tsx"), "utf8");
   assert.match(admin, /order\.note/);
+});
+
+// James 2026-12-02: online costs the same as the room.
+test("in the room or online: both offered, nothing preselected, anything else ignored", () => {
+  assert.equal(parseAttend("online"), "online");
+  assert.equal(parseAttend("venue"), "venue");
+  for (const bad of [null, "", "zoom"]) assert.equal(parseAttend(bad), null);
+  const page = readFileSync(path.join(import.meta.dirname, "../src/app/class/page.tsx"), "utf8");
+  assert.equal([...page.matchAll(/type="radio" name="attend" value="(venue|online)" required/g)].length, 2);
+  assert.match(page, /线上和现场同价/);
 });
 
 test("forty places, then the waitlist", () => {

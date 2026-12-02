@@ -1347,7 +1347,7 @@ export default async function AdminPage({ searchParams }: PageProps) {
             {/* 2026-11-18: refreshers (past students, 40) counted apart from full price. A
                 yearly member's free place is saved as "paid" with no transfer, so it is
                 inside 已付 and cannot be told apart here. */}
-            已付 {courseOrders.filter((o) => o.status === "paid").length}（其中复训 {courseOrders.filter((o) => o.status === "paid" && o.refresher).length}，会员免费名额也算在已付里） · 待付 {courseOrders.filter((o) => o.status === "pending").length}（其中复训 {courseOrders.filter((o) => o.status === "pending" && o.refresher).length}） · 候补 {courseOrders.filter((o) => o.status === "waitlist").length} · 上限 {IP_COURSE.cap}
+            已付 {courseOrders.filter((o) => o.status === "paid").length}（其中复训 {courseOrders.filter((o) => o.status === "paid" && o.refresher).length}，会员免费名额也算在已付里） · 待付 {courseOrders.filter((o) => o.status === "pending").length}（其中复训 {courseOrders.filter((o) => o.status === "pending" && o.refresher).length}） · 候补 {courseOrders.filter((o) => o.status === "waitlist").length} · 线上 {courseOrders.filter((o) => o.attend === "online" && (o.status === "paid" || o.status === "pending")).length}（含在已付和待付里） · 上限 {IP_COURSE.cap}
           </span>
         </div>
         {courseOrders.length + oldCourseOrders.length + ip1115Orders.length === 0 ? (
@@ -1372,7 +1372,7 @@ export default async function AdminPage({ searchParams }: PageProps) {
                 {[...courseOrders, ...oldCourseOrders, ...ip1115Orders].map((order) => (
                   <tr key={order.id}>
                     <td className="mono">{order.ref}</td>
-                    <td>{order.name}{order.signup_id ? "" : " ·新"}{oldCourseOrders.some((o) => o.id === order.id) ? ` ·${COURSE.title}（599）` : ip1115Orders.some((o) => o.id === order.id) ? " ·11/15 那期（365）" : order.refresher ? " ·复训" : ""}</td>
+                    <td>{order.name}{order.signup_id ? "" : " ·新"}{oldCourseOrders.some((o) => o.id === order.id) ? ` ·${COURSE.title}（599）` : ip1115Orders.some((o) => o.id === order.id) ? " ·11/15 那期（365）" : order.refresher ? " ·复训" : ""}{order.attend === "online" ? " ·线上" : order.attend === "venue" ? " ·现场" : ""}</td>
                     <td className="mono">{order.wechat}</td>
                     <td>
                       {{ pending: "待付", paid: `已付 ${order.paid_at ?? ""}`, cancelled: "已取消", waitlist: "候补" }[order.status]}

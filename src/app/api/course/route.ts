@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { currentAccount } from "@/lib/account";
-import { IP_COURSE, newCourseRef, parseCourseForm } from "@/lib/course";
+import { IP_COURSE, newCourseRef, parseAttend, parseCourseForm } from "@/lib/course";
 import { createCourseOrder, getSignupProfile, hasTakenClass, hasYearMembership } from "@/lib/db";
 import { bodyTooLarge, boundedRequest, checkRateLimit, clientIp } from "@/lib/rate-limit";
 import { requestOrigin } from "@/lib/request-origin";
@@ -87,6 +87,7 @@ export async function POST(request: Request) {
       note: form.note,
       ref: newCourseRef(),
       free: member,
+      attend: parseAttend(data.get("attend")),
     });
     return back({ ref: order.ref });
   } catch (error) {

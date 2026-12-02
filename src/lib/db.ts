@@ -12,7 +12,7 @@ import { fallbackSlug, type AssetKind, type Platform, type ProductStage, type Pr
 import { newDeckCode, newPresenterKey } from "./deck.ts";
 import { readBrief, refundSpeakerReview, spendSpeakerReview, storedReview, type Brief, type Review } from "./speak.ts";
 import type { CheckinSource } from "./checkin.ts";
-import { cohortValidUntilSql, MEMBERSHIP, MEMBERSHIP_4W_FROM, newMemberRef, PAST_CLASS_IDS, YEARLY_MEMBERSHIP_COURSES, YEARLY_MEMBERSHIP_ID } from "./course.ts";
+import { type Attend, cohortValidUntilSql, MEMBERSHIP, MEMBERSHIP_4W_FROM, newMemberRef, PAST_CLASS_IDS, YEARLY_MEMBERSHIP_COURSES, YEARLY_MEMBERSHIP_ID } from "./course.ts";
 import type { PersonLevel, PersonProfile, PersonRole } from "./person-profile.ts";
 import type { ProgressEntry, ProgressInput } from "./progress.ts";
 import type { DeskRow } from "./desk.ts";
@@ -732,6 +732,9 @@ export function ensureSchema(): Promise<void> {
     // The Checkout page opened for a 共创会员 bought by card (2026-11-02,
     // course.ts MEMBERSHIP). Classes paid by transfer leave it NULL.
     await pool.query(`ALTER TABLE course_orders ADD COLUMN IF NOT EXISTS stripe_session text`);
+    // In the room or online (2026-12-02, same price). NULL on orders from
+    // before the question existed and on memberships.
+    await pool.query(`ALTER TABLE course_orders ADD COLUMN IF NOT EXISTS attend text`);
     // The yearly subscription behind a membership (2026-11-02): each paid
     // renewal finds its order by this and moves paid_at on a year.
     await pool.query(`ALTER TABLE course_orders ADD COLUMN IF NOT EXISTS stripe_subscription text`);
@@ -3283,6 +3286,8 @@ export type CourseOrder = {
   paid_at: string | null;
   /** When they said they had transferred. */
   claimed_at: string | null;
+  /** In the room or online; null when never asked. */
+  attend: Attend | null;
   /** Has a paid order for an earlier class, so this one is a refresher (`PAST_CLASS_IDS`). */
   refresher: boolean;
 };
@@ -3311,6 +3316,8 @@ export async function createCourseOrder(input: {
    * the class is full. Callers decide this from isMember, never from the form.
    */
   free?: boolean;
+  /** In the room or online; memberships leave it out. */
+  attend?: Attend | null;
 }): Promise<{ ref: string; status: CourseOrder["status"]; existing: boolean }> {
   await ensureSchema();
   const client = await getPool().connect();
@@ -3331,9 +3338,10 @@ export async function createCourseOrder(input: {
         `UPDATE course_orders
             SET industry  = coalesce($2, industry),
                 biz_focus = CASE WHEN cardinality($3::text[]) > 0 THEN $3::text[] ELSE biz_focus END,
-                note      = coalesce($4, note)
+                note      = coalesce($4, note),
+                attend    = coalesce($5, attend)
           WHERE id = $1::bigint`,
-        [existing.rows[0].id, input.industry, input.bizFocus, input.note],
+        [existing.rows[0].id, input.industry, input.bizFocus, input.note, input.attend ?? null],
       );
       await client.query("COMMIT");
       const { ref, status } = existing.rows[0];
@@ -3350,14 +3358,14 @@ export async function createCourseOrder(input: {
     // A cancelled order for the same person is reopened rather than duplicated
     // (the unique index allows one row per person per class).
     const saved = await client.query<{ ref: string; status: CourseOrder["status"] }>(
-      `INSERT INTO course_orders (course, signup_id, name, wechat, industry, biz_focus, note, ref, status, paid_at)
-       VALUES ($1, $2::bigint, $3, $4, $5, $6::text[], $7, $8, $9, CASE WHEN $9 = 'paid' THEN now() END)
+      `INSERT INTO course_orders (course, signup_id, name, wechat, industry, biz_focus, note, ref, status, paid_at, attend)
+       VALUES ($1, $2::bigint, $3, $4, $5, $6::text[], $7, $8, $9, CASE WHEN $9 = 'paid' THEN now() END, $10)
        ON CONFLICT (course, lower(regexp_replace(wechat, '\\s+', '', 'g')))
        DO UPDATE SET status = EXCLUDED.status, name = EXCLUDED.name, industry = EXCLUDED.industry,
                      biz_focus = EXCLUDED.biz_focus, note = EXCLUDED.note, signup_id = EXCLUDED.signup_id,
-                     created_at = now(), paid_at = EXCLUDED.paid_at
+                     created_at = now(), paid_at = EXCLUDED.paid_at, attend = EXCLUDED.attend
        RETURNING ref, status`,
-      [input.course, input.signupId, input.name, input.wechat, input.industry, input.bizFocus, input.note, input.ref, status],
+      [input.course, input.signupId, input.name, input.wechat, input.industry, input.bizFocus, input.note, input.ref, status, input.attend ?? null],
     );
     await client.query("COMMIT");
     return { ...saved.rows[0], existing: false };
@@ -3380,6 +3388,8 @@ export type CourseOrderByRef = {
   stripe_session: string | null;
   /** When it was paid; null until then. Tells /join which cohort a 4-week order is in. */
   paid_at: Date | null;
+  /** In the room or online; null when never asked. */
+  attend: Attend | null;
   /** Has a paid order for an earlier class, so this one is a refresher (`PAST_CLASS_IDS`). */
   refresher: boolean;
 };
@@ -3387,7 +3397,7 @@ export type CourseOrderByRef = {
 export async function getCourseOrderByRef(ref: string): Promise<CourseOrderByRef | null> {
   await ensureSchema();
   const result = await getPool().query<CourseOrderByRef>(
-    `SELECT ref, status, course, name, claimed_at IS NOT NULL AS claimed, signup_id::text AS signup_id, stripe_session, paid_at,
+    `SELECT ref, status, course, name, claimed_at IS NOT NULL AS claimed, signup_id::text AS signup_id, stripe_session, paid_at, attend,
             ${TOOK_CLASS_SQL("o")} AS refresher
        FROM course_orders o WHERE ref = $1`,
     [ref],
@@ -3423,6 +3433,7 @@ export async function listCourseOrders(course: string): Promise<CourseOrder[]> {
             to_char(created_at AT TIME ZONE 'Australia/Sydney', 'MM-DD HH24:MI') AS created_at,
             to_char(paid_at AT TIME ZONE 'Australia/Sydney', 'MM-DD HH24:MI') AS paid_at,
             to_char(claimed_at AT TIME ZONE 'Australia/Sydney', 'MM-DD HH24:MI') AS claimed_at,
+            attend,
             ${TOOK_CLASS_SQL("o")} AS refresher
        FROM course_orders o WHERE course = $1 ORDER BY created_at DESC`,
     [course],
