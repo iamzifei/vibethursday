@@ -3,7 +3,7 @@ import { botAuthFailure, botSecret, botWhereWhen, chooseBotSession } from "@/lib
 import { capFor } from "@/lib/capacity";
 import { sessionHeadcount } from "@/lib/db";
 import { tooMany } from "@/lib/rate-limit";
-import { bookableSessions, isOpenTrialSession, nextThursdays, upcomingBookableSpecialSessions } from "@/lib/sessions";
+import { bookableSessions, isOpenTrialSession, openThursdays, upcomingBookableSpecialSessions } from "@/lib/sessions";
 import { feeToPay } from "@/lib/tuesday-fee";
 
 /** Reads per hour per address: the bot asks this whenever someone asks 「周二有没有」. */
@@ -27,7 +27,7 @@ export async function GET(request: Request) {
   if (denied) return denied;
 
   const specials = upcomingBookableSpecialSessions();
-  const offer = { thursdays: nextThursdays(1), specials, bookable: bookableSessions(12) };
+  const offer = { thursdays: openThursdays(1), specials, bookable: bookableSessions(12) };
   const dates = [...offer.thursdays.slice(0, 1), ...specials.map((session) => session.date)];
 
   try {

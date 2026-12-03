@@ -1,7 +1,7 @@
 // Relative, not "@/": the tests load this through Node's type stripper, which
 // does not read tsconfig's path aliases.
 import { type Copy, LANG_PARAM, type Lang } from "./content.ts";
-import { feeFor, FIRST_SESSION_DATE, formatSession, isOnlineSession } from "./sessions.ts";
+import { feeFor, FIRST_SESSION_DATE, formatSession, isOnlineSession, LAST_OPEN_THURSDAY } from "./sessions.ts";
 import { MEMBERSHIP } from "./course.ts";
 import { siteUrl } from "./site.ts";
 import { THURSDAY_HOURS, VENUE } from "./venue.ts";
@@ -297,6 +297,8 @@ export function eventSeriesJsonLd(upcoming: readonly string[], lang: Lang, c: Co
       repeatFrequency: "P1W",
       scheduleTimezone: "Australia/Sydney",
       startDate: FIRST_SESSION_DATE,
+      // While Thursdays are paused the weekly schedule ends with the last open one.
+      ...(LAST_OPEN_THURSDAY ? { endDate: LAST_OPEN_THURSDAY } : {}),
     },
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: place(),

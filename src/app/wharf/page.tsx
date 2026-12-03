@@ -13,7 +13,7 @@ import { currentMemberId } from "@/lib/member-auth";
 import { canClaim, canEdit, statusOf, type Lane, type QuestionStatus } from "@/lib/questions";
 import { tidyBoard } from "@/lib/wharf-tidy";
 import { gullMood } from "@/lib/wharf";
-import { focusSession, formatSession, nextThursdays } from "@/lib/sessions";
+import { focusSession, formatSession, openThursdays } from "@/lib/sessions";
 
 type PageProps = {
   searchParams: Promise<{ lang?: string }>;
@@ -77,7 +77,7 @@ export default async function WharfPage({ searchParams }: PageProps) {
   ]);
 
   const now = new Date();
-  const upcoming = nextThursdays(4).map((value) => ({
+  const upcoming = openThursdays(4).map((value) => ({
     value,
     label: formatSession(value, lang),
   }));

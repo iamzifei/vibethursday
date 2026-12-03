@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { getCopy } from "@/lib/content";
 import { countCheckins, listWallMembers } from "@/lib/db";
 import { listWorks } from "@/lib/works";
-import { nextThursdays } from "@/lib/sessions";
+import { openThursdays } from "@/lib/sessions";
 import { siteUrl } from "@/lib/site";
 
 // The deployment's own address is only known at request time.
@@ -98,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...[...dates]
       .sort()
       .map((date) => everyLanguage(`/sessions/${date}`, { changeFrequency: "monthly", priority: 0.5 })),
-    ...nextThursdays(2)
+    ...openThursdays(2)
       .filter((date) => !dates.has(date))
       .map((date) => everyLanguage(`/sessions/${date}`, { changeFrequency: "weekly", priority: 0.6 })),
   ];

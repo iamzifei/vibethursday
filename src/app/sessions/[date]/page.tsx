@@ -15,7 +15,7 @@ import { siteUrl } from "@/lib/site";
 import { countBookings, countCheckins, listApprovedSessionPhotos, listCheckins, listWallMembers, listWharfQuestions } from "@/lib/db";
 import { canUploadTo } from "@/lib/session-photos";
 import { monogram } from "@/lib/members";
-import { formatSession, nextThursdays, sydneyToday } from "@/lib/sessions";
+import { formatSession, nextThursdays, openThursdays, sydneyToday } from "@/lib/sessions";
 
 type PageProps = {
   params: Promise<{ date: string }>;
@@ -36,7 +36,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const title = `${written?.title ?? formatSession(date, lang)} · Vibe Thursday`;
 
   // A Thursday that has not happened yet describes itself as such.
-  const description = nextThursdays(6).includes(date)
+  const description = openThursdays(6).includes(date)
     ? a.upcomingDescription.replace("{date}", formatSession(date, lang))
     : a.detailDescription.replace("{title}", written?.title ?? formatSession(date, lang));
 
@@ -88,7 +88,7 @@ export default async function SessionPage({ params, searchParams }: PageProps) {
   // happened yet — the third tense of this page. Anything else is not a
   // session this site knows.
   if (!row) {
-    if (!nextThursdays(6).includes(date)) notFound();
+    if (!openThursdays(6).includes(date)) notFound();
     return <UpcomingSession date={date} lang={lang} copy={c} />;
   }
 

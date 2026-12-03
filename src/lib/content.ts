@@ -101,6 +101,8 @@ export const copy = {
         },
       ],
       nextPrefix: "下一场 ",
+      // Shown while LAST_OPEN_THURSDAY (sessions.ts) is set.
+      breakNote: "12 月 10 日是今年最后一场。12 月 15 日到 2 月 15 日暂停，恢复时间另行通知。",
       capacityFull: "下一场的 40 个座位已满，再报名会进候补——没报上的请优先选下一场",
       // 群公告里只放 /go。首屏也给它一个入口，从网站进来的人找得到同一个地方。
       goLink: "本周要做的事都在这里：vibethursday.com/go →",
@@ -2061,6 +2063,7 @@ export const copy = {
         },
       ],
       nextPrefix: "Next · ",
+      breakNote: "10 December is the last one this year. Paused from 15 December to 15 February; the return date will be announced.",
       capacityFull: "The next one's 40 seats are taken; signing up joins the waitlist — if you are not booked, please pick the following week",
       goLink: "Everything for this week is here: vibethursday.com/go →",
       cta: "Sign up for the next one",

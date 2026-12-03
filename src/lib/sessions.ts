@@ -80,18 +80,39 @@ export function nextThursdays(count = 6): string[] {
 }
 
 /**
- * Thursdays that are not held. A summer break (James 2026-12-01): the last
- * Thursday of 2026 is 10 December, and the meetup is back on 21 January 2027.
- * Was 24 and 31 December only, back on 7 January. Add a date here to take a
+ * Thursdays that are not held. Paused from 15 December 2026 to 15 February
+ * 2027 (James 2026-12-03): the last Thursday of 2026 is 10 December. Add a date here to take a
  * Thursday off the calendar everywhere at once (signup, /go, the bot, the
  * sitemap).
  */
-export const SKIPPED_THURSDAYS: readonly string[] = ["2026-12-17", "2026-12-24", "2026-12-31", "2027-01-07", "2027-01-14"];
+export const SKIPPED_THURSDAYS: readonly string[] = ["2026-12-17", "2026-12-24", "2026-12-31", "2027-01-07", "2027-01-14", "2027-01-21", "2027-01-28", "2027-02-04", "2027-02-11"];
+
+/**
+ * The last Thursday the public site offers, or null for no limit. The date the
+ * meetup comes back is not announced yet (James 2026-12-03), so nothing after
+ * this is listed, linked or bookable. Set to null once it is announced.
+ */
+export const LAST_OPEN_THURSDAY: string | null = "2026-12-10";
+
+/**
+ * The Thursdays the public site may show and take signups for: `nextThursdays`
+ * up to LAST_OPEN_THURSDAY. Can be empty, so callers must handle no next
+ * session. `nextThursdays` itself always has an answer and is for the desk,
+ * the admin pages and looking back.
+ */
+export function openThursdays(count = 6): string[] {
+  return publicThursdays(nextThursdays(count));
+}
+
+/** `openThursdays`, pure in the dates so the tests can stand on any day. */
+export function publicThursdays(dates: readonly string[], last: string | null = LAST_OPEN_THURSDAY): string[] {
+  return dates.filter((date) => last === null || date <= last);
+}
 
 /**
  * The last Thursday that was actually held before `date` (YYYY-MM-DD),
- * stepping back over SKIPPED_THURSDAYS. Over the summer break the session
- * before 21 January is 10 December, not a skipped week (review 2026-11-19).
+ * stepping back over SKIPPED_THURSDAYS. Over the break the last session
+ * is 10 December, not a skipped week (review 2026-11-19).
  */
 export function previousHeldThursday(date: string): string {
   const at = new Date(`${date}T00:00:00Z`);
@@ -325,7 +346,7 @@ export function upcomingSpecialSessions(): SpecialSession[] {
 }
 
 /**
- * Every date someone can sign up for: the next `count` Thursdays plus any
+ * Every date someone can sign up for: the next `count` open Thursdays plus any
  * special session still open, in date order.
  *
  * ★ The whitelist for every route that books a date. Until 2026-10-04 they all
@@ -333,7 +354,7 @@ export function upcomingSpecialSessions(): SpecialSession[] {
  * as "no session" while telling the person they were in.
  */
 export function bookableSessions(count = 6): string[] {
-  return [...nextThursdays(count), ...upcomingBookableSpecialSessions().map((session) => session.date)].sort();
+  return [...openThursdays(count), ...upcomingBookableSpecialSessions().map((session) => session.date)].sort();
 }
 
 /**
@@ -388,7 +409,10 @@ export function sessionInFocus(nextSession: string, today: string): string {
  */
 export function focusSession(): { date: string; past: boolean } {
   const next = nextThursdays(1)[0];
-  const date = sessionInFocus(next, sydneyToday().toISOString().slice(0, 10));
+  // A Thursday the public site does not offer yet is never the one in focus.
+  const date = publicThursdays([next]).length > 0
+    ? sessionInFocus(next, sydneyToday().toISOString().slice(0, 10))
+    : previousHeldThursday(next);
 
   return { date, past: date !== next };
 }

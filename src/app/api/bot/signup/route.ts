@@ -14,7 +14,7 @@ import {
 } from "@/lib/db";
 import { bodyTooLarge, boundedRequest, checkRateLimit, tooMany } from "@/lib/rate-limit";
 import { requestOrigin } from "@/lib/request-origin";
-import { bookableSessions, nextThursdays, upcomingBookableSpecialSessions } from "@/lib/sessions";
+import { bookableSessions, openThursdays, upcomingBookableSpecialSessions } from "@/lib/sessions";
 import { HOLD_MINUTES, stripeEnabled } from "@/lib/stripe-pay";
 import { feeToPay, newFeeRef } from "@/lib/tuesday-fee";
 
@@ -82,7 +82,7 @@ export async function POST(request: Request) {
   const { wechatName, name, wechat, email, want } = parsed.value;
 
   const choice = chooseBotSession(want, {
-    thursdays: nextThursdays(1),
+    thursdays: openThursdays(1),
     specials: upcomingBookableSpecialSessions(),
     bookable: bookableSessions(12),
   });

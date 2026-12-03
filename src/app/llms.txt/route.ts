@@ -1,7 +1,7 @@
 import { blogPosts } from "@/lib/blog";
 import { copy, type Copy } from "@/lib/content";
 import { SESSION_END, SESSION_START, VENUE } from "@/lib/seo";
-import { formatSession, nextThursdays } from "@/lib/sessions";
+import { formatSession, LAST_OPEN_THURSDAY, openThursdays } from "@/lib/sessions";
 import { siteUrl } from "@/lib/site";
 import { listWallMembers } from "@/lib/db";
 import { listWorks } from "@/lib/works";
@@ -67,7 +67,7 @@ export async function GET(): Promise<Response> {
   // The one fact a model is most often asked for, stated once at the top with
   // the date, the hours and the street address, so it never has to be inferred
   // from the schedule and the venue card separately.
-  const next = nextThursdays(1)[0];
+  const next: string | undefined = openThursdays(1)[0];
   const address = `${VENUE.name}, ${VENUE.streetAddress}, ${VENUE.addressLocality} ${VENUE.addressRegion} ${VENUE.postalCode}`;
 
   // The works directory, one line each (2026-11-02): what a model would cite
@@ -87,7 +87,7 @@ export async function GET(): Promise<Response> {
 
 > ${en.meta.description}
 
-- **下一场 / Next session**: ${next} (${formatSession(next, "zh")} · ${formatSession(next, "en")}) · ${SESSION_START}–${SESSION_END} Australia/Sydney · ${address} · 免费 / free
+${next ? `- **下一场 / Next session**: ${next} (${formatSession(next, "zh")} · ${formatSession(next, "en")}) · ${SESSION_START}–${SESSION_END} Australia/Sydney · ${address} · 免费 / free` : "- **下一场 / Next session**: none announced / 暂无"}${LAST_OPEN_THURSDAY ? `\n- **暂停 / Break**: ${zh.hero.breakNote} ${en.hero.breakNote}` : ""}
 
 ## 页面 · Pages
 

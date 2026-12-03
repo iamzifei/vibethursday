@@ -20,7 +20,7 @@ import { langHref } from "@/lib/nav";
 import { knownProfileFromCookie } from "@/lib/known-profile";
 import { wechatLoginHref } from "@/lib/login-link";
 import { LANG_PARAM } from "@/lib/content";
-import { bookableSessions, formatSession, isSpecialSession, TUESDAY_PAUSED } from "@/lib/sessions";
+import { bookableSessions, formatSession, isSpecialSession, LAST_OPEN_THURSDAY, TUESDAY_PAUSED } from "@/lib/sessions";
 
 
 type PageProps = {
@@ -151,11 +151,14 @@ export default async function Page({ searchParams }: PageProps) {
             {/* One button (2026-11-02): the second one ("what is this?") made a
                 first-time visitor choose before they knew anything. The three
                 ways in are the next thing on the page. */}
-            <div className="rise rise-3" style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-3)" }}>
-              <a className="btn btn--primary" href="#signup">
-                {c.hero.cta}
-              </a>
-            </div>
+            {/* No button to "sign up for the next one" while no Thursday is open. */}
+            {nextSession && (
+              <div className="rise rise-3" style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-3)" }}>
+                <a className="btn btn--primary" href="#signup">
+                  {c.hero.cta}
+                </a>
+              </div>
+            )}
 
             {/* One compact list rather than three cards: the cards pushed the
                 rest of the first screen down (2026-09-28 review). */}
@@ -221,6 +224,12 @@ export default async function Page({ searchParams }: PageProps) {
                   <span className="dot dot--pulse" aria-hidden="true" />
                   {`${c.hero.nextPrefix}${nextSession.label}`}
                 </Link>
+              )}
+
+              {LAST_OPEN_THURSDAY && (
+                <p className="body-sm" style={{ margin: 0 }}>
+                  {c.hero.breakNote}
+                </p>
               )}
 
               {/* Only "full", never a number (James 2026-10-24). */}
@@ -641,7 +650,7 @@ export default async function Page({ searchParams }: PageProps) {
         </section>
         {/* The way in, a tap away from anywhere on the page (2026-11-02).
             Hidden while the first screen's button or the form is in view. */}
-        <StickyCta href="#signup" label={c.hero.stickyLabel} cta={c.hero.cta} />
+        {nextSession && <StickyCta href="#signup" label={c.hero.stickyLabel} cta={c.hero.cta} />}
       </main>
 
       <SiteFooter lang={lang} copy={c} support />

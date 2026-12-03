@@ -13,7 +13,7 @@ import { feedbackCode } from "@/lib/feedback";
 import { CHAT_URL, checkinLinkOpen, goItems, goPhase, type GoItem } from "@/lib/go";
 import { currentMemberId } from "@/lib/member-auth";
 import { checkinCode } from "@/lib/checkin";
-import { focusSession, formatSession, isOnlineSession, isSpecialSession, nextThursdays, sydneyHour, sydneyToday } from "@/lib/sessions";
+import { focusSession, formatSession, isOnlineSession, isSpecialSession, openThursdays, sydneyHour, sydneyToday } from "@/lib/sessions";
 
 type PageProps = {
   searchParams: Promise<{ lang?: string }>;
@@ -155,7 +155,8 @@ export default async function GoPage({ searchParams }: PageProps) {
   // and this page — which the group is told is where the address lives — can
   // never disagree with it. Found by its map link, not by position.
   const venue = c.hero.facts.find((fact) => fact.href?.includes("maps.google"));
-  const shownDate = phase === "after" ? nextThursdays(1)[0] : session;
+  // Undefined when no Thursday is open (LAST_OPEN_THURSDAY).
+  const shownDate: string | undefined = phase === "after" ? openThursdays(1)[0] : session;
   // Who opens the morning (2026-10-15): picked on /admin. Names and what they
   // will share only. A failed read just leaves the card out.
   const shares = phase === "after" ? [] : await listSessionShares(session).catch(() => []);
@@ -198,7 +199,7 @@ export default async function GoPage({ searchParams }: PageProps) {
               {phase !== "after" && <p className="body-lg">{t.when}</p>}
               {phase === "after" && (
                 <p className="body-lg">
-                  {formatSession(shownDate, lang)} · {t.when}
+                  {shownDate ? `${formatSession(shownDate, lang)} · ${t.when}` : c.hero.breakNote}
                 </p>
               )}
               {phase !== "after" && venue && (
@@ -235,7 +236,7 @@ export default async function GoPage({ searchParams }: PageProps) {
             </div>
 
             <ol className="stack-3" style={{ listStyle: "none", padding: 0, margin: 0 }}>
-              {items.map((key) => {
+              {items.filter((key) => key !== "nextSignup" || shownDate).map((key) => {
                 const item = links[key];
                 const inner = (
                   <>

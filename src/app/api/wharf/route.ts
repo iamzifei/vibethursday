@@ -14,7 +14,7 @@ import { sniffImage } from "@/lib/image-sniff";
 import { currentMemberId } from "@/lib/member-auth";
 import { classifyLane } from "@/lib/questions";
 import { bodyTooLarge, boundedRequest, checkRateLimit } from "@/lib/rate-limit";
-import { nextThursdays } from "@/lib/sessions";
+import { openThursdays } from "@/lib/sessions";
 import { findSimilar } from "@/lib/wharf-similar";
 
 
@@ -94,7 +94,7 @@ export async function POST(request: Request) {
       // Only a Thursday that has not happened yet. A claim naming a past
       // session is a promise that cannot be kept, and offering it would make
       // the board's most important number — who is coming for this — a lie.
-      if (!session || !nextThursdays(8).includes(session)) {
+      if (!session || !openThursdays(8).includes(session)) {
         return NextResponse.json({ error: "bad_session" }, { status: 400 });
       }
 
@@ -201,7 +201,7 @@ export async function POST(request: Request) {
       const id = await askQuestion(
         memberId,
         body,
-        session && nextThursdays(8).includes(session) ? session : null,
+        session && openThursdays(8).includes(session) ? session : null,
         classifyLane(body),
       );
 
