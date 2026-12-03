@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   // this with; this is only what a route without its own metadata falls back to.
   title: "Vibe Thursday · 悉尼最火的华人 AI 线下聚会 · 每周四上午 · Sydney AI Meetup",
   description:
-    "悉尼最火的华人 AI 线下聚会，2026 年 8 月起每周四上午 10:30 在 Chatswood，一场没停过。一群在做东西的人围一张桌子，聊各自在用 AI 干什么、卡在哪。想给大家看点东西可以，只来听也完全没问题。免费，不售票。",
+    "悉尼最火的华人 AI 线下聚会，2026 年 8 月起每周四上午 10:30 在 Chatswood。一群在做东西的人围一张桌子，聊各自在用 AI 干什么、卡在哪。想给大家看点东西可以，只来听也完全没问题。免费，不售票。",
   openGraph: {
     type: "website",
     siteName: "Vibe Thursday",

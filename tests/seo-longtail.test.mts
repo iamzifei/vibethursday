@@ -26,9 +26,11 @@ test("★ the home title, description and hero carry the long-tail phrase", () =
 });
 
 // Spec change 2026-11-02 (organiser): the slogan uses "最火" on purpose.
+// Spec change 2026-12-03 (organiser): "一场没停过" is gone, there are paused Thursdays.
 test("the slogan and the weekly fact are both there", () => {
   assert.match(copy.zh.meta.description, /悉尼最火的华人 AI 线下聚会/);
-  assert.match(copy.zh.meta.description, /一场没停过/);
+  assert.match(copy.zh.meta.description, /2026 年 8 月起每周四上午/);
+  assert.doesNotMatch(copy.zh.meta.description, /没停过/);
 });
 
 test("the layout's fallback title and description stay in step with the home page", () => {
