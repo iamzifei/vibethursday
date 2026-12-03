@@ -87,10 +87,13 @@ export function nextThursdays(count = 6): string[] {
  */
 export const SKIPPED_THURSDAYS: readonly string[] = ["2026-12-17", "2026-12-24", "2026-12-31", "2027-01-07", "2027-01-14", "2027-01-21", "2027-01-28", "2027-02-04", "2027-02-11"];
 
+/** Where tickets for the sessions from 18 February 2027 are sold. An email address is enough to buy one. */
+export const TICKETS_URL = "https://events.humanitix.com/vibe-thursday-ai-coffee-chat-sydney";
+
 /**
- * The last Thursday the public site offers, or null for no limit. The date the
- * meetup comes back is not announced yet (James 2026-12-03), so nothing after
- * this is listed, linked or bookable. Set to null once it is announced.
+ * The last Thursday the public site offers, or null for no limit. From
+ * 18 February 2027 Thursdays are ticketed and booked at TICKETS_URL (James
+ * 2026-12-03), so the free sign-up here offers nothing after this date.
  */
 export const LAST_OPEN_THURSDAY: string | null = "2026-12-10";
 

@@ -20,7 +20,7 @@ import { langHref } from "@/lib/nav";
 import { knownProfileFromCookie } from "@/lib/known-profile";
 import { wechatLoginHref } from "@/lib/login-link";
 import { LANG_PARAM } from "@/lib/content";
-import { bookableSessions, formatSession, isSpecialSession, LAST_OPEN_THURSDAY, TUESDAY_PAUSED } from "@/lib/sessions";
+import { bookableSessions, formatSession, isSpecialSession, LAST_OPEN_THURSDAY, TICKETS_URL, TUESDAY_PAUSED } from "@/lib/sessions";
 
 
 type PageProps = {
@@ -228,7 +228,8 @@ export default async function Page({ searchParams }: PageProps) {
 
               {LAST_OPEN_THURSDAY && (
                 <p className="body-sm" style={{ margin: 0 }}>
-                  {c.hero.breakNote}
+                  {c.hero.breakNote}{" "}
+                  <a className="hl" href={TICKETS_URL} rel="noopener noreferrer" target="_blank">{c.hero.ticketCta}</a>
                 </p>
               )}
 

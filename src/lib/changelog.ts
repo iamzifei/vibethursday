@@ -72,6 +72,15 @@ export type Release = {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: "5.16",
+    date: "2026-12-03",
+    kind: "minor",
+    scope: "room",
+    zh: "周四 2027 年 2 月 18 日恢复，改成小桌 coffee chat，要买票，票里含一杯喝的和一份点心。先办四场：2 月 18 日、25 日，3 月 4 日、11 日，场地暂定达令港 Vogue Cafe，有说英文的朋友来就用英文聊。12 月 10 日仍然免费。以前写过「永远免费」，这条从现在起改了。",
+    en: "Thursdays are back on 18 February 2027 as a small-table coffee chat, and you need a ticket, which includes one drink and a snack. Four sessions to start: 18 and 25 February, 4 and 11 March, venue provisionally Vogue Cafe, Darling Harbour. When English speakers join, we talk in English. 10 December is still free. We used to say Thursdays would always be free; that has changed.",
+    link: { href: "/refunds", zh: "退款政策 →", en: "Refund policy →" },
+  },
+  {
     version: "5.15",
     date: "2026-12-03",
     kind: "minor",

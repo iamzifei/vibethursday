@@ -13,7 +13,7 @@ import { feedbackCode } from "@/lib/feedback";
 import { CHAT_URL, checkinLinkOpen, goItems, goPhase, type GoItem } from "@/lib/go";
 import { currentMemberId } from "@/lib/member-auth";
 import { checkinCode } from "@/lib/checkin";
-import { focusSession, formatSession, isOnlineSession, isSpecialSession, openThursdays, sydneyHour, sydneyToday } from "@/lib/sessions";
+import { focusSession, formatSession, isOnlineSession, isSpecialSession, openThursdays, sydneyHour, sydneyToday, TICKETS_URL } from "@/lib/sessions";
 
 type PageProps = {
   searchParams: Promise<{ lang?: string }>;
@@ -199,7 +199,12 @@ export default async function GoPage({ searchParams }: PageProps) {
               {phase !== "after" && <p className="body-lg">{t.when}</p>}
               {phase === "after" && (
                 <p className="body-lg">
-                  {shownDate ? `${formatSession(shownDate, lang)} · ${t.when}` : c.hero.breakNote}
+                  {shownDate ? `${formatSession(shownDate, lang)} · ${t.when}` : (
+                    <>
+                      {c.hero.breakNote}{" "}
+                      <a className="hl" href={TICKETS_URL} rel="noopener noreferrer" target="_blank">{c.hero.ticketCta}</a>
+                    </>
+                  )}
                 </p>
               )}
               {phase !== "after" && venue && (
