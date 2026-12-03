@@ -566,6 +566,37 @@ export default async function Page({ searchParams }: PageProps) {
           </div>
         </section>
 
+        {/* ── NSW Small Business Month 2026 thank-you ─────────────── */}
+        <section className="section" id="nsw-thanks">
+          <div className="shell stack-8">
+            <div className="stack-4">
+              <span className="eyebrow">{c.thanks.eyebrow}</span>
+              <h2>{c.thanks.title}</h2>
+              <p className="body-lg" style={{ maxWidth: "62ch" }}>
+                {c.thanks.lede}
+              </p>
+            </div>
+
+            <div className="gallery">
+              {[
+                { src: "/sbm/certificate-2026.webp", width: 1988, height: 1406, alt: c.thanks.certificateAlt, label: c.thanks.certificate },
+                { src: "/sbm/thank-you-letter-2026.webp", width: 1406, height: 1988, alt: c.thanks.letterAlt, label: c.thanks.letter },
+              ].map((doc) => (
+                <figure className="stack-2" style={{ margin: 0 }} key={doc.src}>
+                  <a className="gallery__item" href={doc.src} target="_blank" rel="noopener">
+                    <img src={doc.src} alt={doc.alt} width={doc.width} height={doc.height} loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption className="body-sm">{doc.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+
+            <p className="body-sm" style={{ color: "var(--fg3)" }}>
+              {c.thanks.note}
+            </p>
+          </div>
+        </section>
+
         {/* ── FAQ ──────────────────────────────────────────────────── */}
         <section className="section">
           <div className="shell stack-8">

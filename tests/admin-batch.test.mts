@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import { test } from "node:test";
 import { capacityAlert } from "../src/lib/capacity.ts";
 import { CHECKIN_COLUMNS, csvCell, ORDER_COLUMNS } from "../src/lib/csv.ts";
@@ -27,4 +28,12 @@ test("★ the /sbm page never names the legal entity", () => {
   for (const lang of ["zh", "en"] as const) {
     assert.ok(!/Orris/i.test(JSON.stringify(copy[lang].sbm)), `${lang} sbm copy still names Orris`);
   }
+});
+
+test("★ the NSW thank-you section never names the legal entity, and only masked images ship", () => {
+  for (const lang of ["zh", "en"] as const) {
+    assert.ok(!/Orris/i.test(JSON.stringify(copy[lang].thanks)), `${lang} thanks copy names the legal entity`);
+  }
+  // The original PDFs carry private details. Only the flattened images belong here.
+  assert.deepEqual(readdirSync("public/sbm").sort(), ["certificate-2026.webp", "thank-you-letter-2026.webp"]);
 });

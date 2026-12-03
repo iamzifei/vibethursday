@@ -742,6 +742,19 @@ export const copy = {
       errorClosed: "这一场的报名已经截止了。刷新页面，选下一场。",
     },
 
+    // NSW Small Business Month 2026: the certificate and thank-you letter. The
+    // images are flattened and masked; the copy never names the legal entity.
+    thanks: {
+      eyebrow: "§ NSW 小企业月 2026",
+      title: "收到了 NSW 小企业专员的感谢信。",
+      lede: "2026 年 10 月，我们作为合作伙伴（Collaboration Partner）参加了 NSW 小企业月。活动结束后，NSW Small Business Commission 寄来了证书和感谢信。",
+      certificate: "感谢证书",
+      certificateAlt: "NSW Small Business Commission 颁发的 2026 年小企业月合作伙伴感谢证书",
+      letter: "感谢信",
+      letterAlt: "NSW 小企业专员 Kalina Koloff 写给 2026 年合作伙伴的感谢信，日期 2026 年 11 月 27 日",
+      note: "部分信息已打码。点图片看大图。",
+    },
+
     faq: {
       eyebrow: "§ 04 — 常见问题",
       title: "先回答几个大概率会问的。",
@@ -2578,6 +2591,17 @@ export const copy = {
       interestThanksClass: "Noted. The classes are paid — the current one and its signup are at vibethursday.com/class, and I'll message you first about new ones.",
       errorEmail: "That email address does not look right.",
       errorClosed: "Signups for that date have closed. Refresh the page and pick the next one.",
+    },
+
+    thanks: {
+      eyebrow: "§ NSW Small Business Month 2026",
+      title: "A thank-you from the NSW Small Business Commissioner.",
+      lede: "In October 2026 we took part in NSW Small Business Month as a Collaboration Partner. Afterwards the NSW Small Business Commission sent us a certificate and a letter.",
+      certificate: "Certificate of Appreciation",
+      certificateAlt: "Certificate of Appreciation for a 2026 Collaboration Partner, from the NSW Small Business Commission",
+      letter: "Thank-you letter",
+      letterAlt: "Letter from NSW Small Business Commissioner Kalina Koloff thanking a 2026 Collaboration Partner, dated 27 November 2026",
+      note: "Some details are masked. Select an image to see it full size.",
     },
 
     faq: {
