@@ -903,7 +903,7 @@ export const copy = {
         "不会有人在散场时拿到一份报价单。",
       ],
       noSellingNote:
-        "这是 NSW 小企业月的条款要求，也是我们本来就在做的事——这个活动从第一场起就是免费的。",
+        "这是 NSW 小企业月的条款要求，也是我们本来就在做的事——这个活动从第一场起就是免费的。以上说的仅指 10 月 8 日和 15 日这两场。",
 
       signupTitle: "报名",
       signupLede:
@@ -2743,7 +2743,7 @@ export const copy = {
         "Nobody leaves holding a quote.",
       ],
       noSellingNote:
-        "That is what the NSW Small Business Month terms require, and it is also what we were already doing: this meetup has been free since the first session.",
+        "That is what the NSW Small Business Month terms require, and it is also what we were already doing: this meetup has been free since the first session. All of this is about the 8 and 15 October sessions only.",
 
       signupTitle: "Register",
       signupLede:
