@@ -14,6 +14,9 @@ importers:
       ali-oss:
         specifier: 6.23.0
         version: 6.23.0
+      allo-font:
+        specifier: 1.2.3
+        version: 1.2.3
       heic-to:
         specifier: 1.6.7
         version: 1.6.7
@@ -848,6 +851,9 @@ packages:
   ali-oss@6.23.0:
     resolution: {integrity: sha512-FipRmyd16Pr/tEey/YaaQ/24Pc3HEpLM9S1DRakEuXlSLXNIJnu1oJtHM53eVYpvW3dXapSjrip3xylZUTIZVQ==}
     engines: {node: '>=8'}
+
+  allo-font@1.2.3:
+    resolution: {integrity: sha512-b3UPjJ5ZFY01S7S7errS+fhAzDMpw9FVvw20yBz2mJIfs/ndlXH1saAuCLtWZa7bAOsBsd3E1y4heYYGWRiXqg==}
 
   ansi-regex@5.0.1:
     resolution: {integrity: sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==}
@@ -3232,6 +3238,8 @@ snapshots:
     transitivePeerDependencies:
       - proxy-agent
       - supports-color
+
+  allo-font@1.2.3: {}
 
   ansi-regex@5.0.1: {}
 

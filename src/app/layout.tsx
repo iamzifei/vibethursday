@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+// Allo, the default Latin typeface (friendly build, ~385 KB, self-hosted).
+import "allo-font/friendly";
 import "./globals.css";
 import { OG_IMAGE } from "@/lib/image-version";
 

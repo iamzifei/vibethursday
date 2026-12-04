@@ -15,15 +15,17 @@
    a shared in-house design system, but none of its colors — Vibe Thursday is an
    independent community brand.
 
-   Fonts: system stack only. No webfont download, so there is no license
-   question on a brand-new domain and no font-loading jank on mobile. The CJK
-   fallbacks matter — this site is Chinese-first.
+   Fonts: Latin text is set in Allo (SIL OFL 1.1, self-hosted from the
+   allo-font package, "friendly" build, imported in layout.tsx). Allo has no
+   Chinese glyphs, so Chinese falls through to the system faces below — no
+   Chinese webfont is downloaded. The CJK fallbacks matter: this site is
+   Chinese-first.
 ============================================================================= */
 
 :root {
   /* ── Type families ─────────────────────────────────────────────── */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue",
-    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-sans: "Allo", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", monospace;
   --font-display: var(--font-sans);
 
