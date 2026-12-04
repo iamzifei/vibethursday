@@ -9,9 +9,11 @@
 export type SessionPhoto = { src: string; alt: { zh: string; en: string }; width: number; height: number };
 
 export const EXTRA_SESSION_PHOTOS: Readonly<Record<string, readonly SessionPhoto[]>> = {
-  // Thursday, 3 December (2026-12-04): two photos, redrawn like the rest.
+  // Thursday, 3 December (2026-12-04): four photos, redrawn like the rest.
   "2026-12-03": [
+    { src: "/photos/s-20261203-1", alt: { zh: "两个人在咖啡馆木桌前对着笔记本电脑聊", en: "Two people talking over their laptops at a wooden cafe table" }, width: 1600, height: 2143 },
     { src: "/photos/s-20261203-2", alt: { zh: "绿植和圣诞树旁，几个人围着木桌各自用电脑做东西", en: "A small group working on laptops around a wooden table beside plants and a small Christmas tree" }, width: 1600, height: 2143 },
+    { src: "/photos/s-20261203-3", alt: { zh: "几个人凑在一台电脑前，一起看怎么做", en: "A few people leaning in around one laptop, working it out together" }, width: 1600, height: 2143 },
     { src: "/photos/s-20261203-4", alt: { zh: "两个人背对镜头，在明亮的落地窗边长桌上用电脑", en: "Two people seen from behind working on laptops at a long table by big bright windows" }, width: 1600, height: 2143 },
   ],
   // Build Tuesday, 3 November (2026-11-04): five of the day's photos, redrawn
