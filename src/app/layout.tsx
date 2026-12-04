@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { OG_IMAGE } from "@/lib/image-version";
 
 export const metadata: Metadata = {
   metadataBase: process.env.NEXT_PUBLIC_SITE_URL
@@ -15,9 +16,9 @@ export const metadata: Metadata = {
     siteName: "Vibe Thursday",
     locale: "zh_CN",
     alternateLocale: "en_AU",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Vibe Thursday · 悉尼最火的华人 AI 线下聚会" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Vibe Thursday · 悉尼最火的华人 AI 线下聚会" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE] },
 };
 
 export const viewport: Viewport = {

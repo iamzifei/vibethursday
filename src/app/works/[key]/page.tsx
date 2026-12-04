@@ -13,6 +13,7 @@ import { publicTimeline } from "@/lib/progress";
 import { pageAlternates } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { findWork, listWorks } from "@/lib/works";
+import { OG_IMAGE } from "@/lib/image-version";
 
 const getMemberBySlug = cache(readMemberBySlug);
 
@@ -60,7 +61,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     title,
     description,
     alternates: pageAlternates(`/works/${work.key}`, lang),
-    openGraph: { title, description, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: work.title }] },
+    openGraph: { title, description, images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: work.title }] },
   };
 }
 

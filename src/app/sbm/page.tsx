@@ -11,6 +11,7 @@ import { langHref } from "@/lib/nav";
 import { eventJsonLd, pageAlternates } from "@/lib/seo";
 import { formatSession } from "@/lib/sessions";
 import { siteUrl } from "@/lib/site";
+import { OG_IMAGE } from "@/lib/image-version";
 
 /**
  * The two NSW Small Business Month sessions, and where you sign up for them.
@@ -54,7 +55,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     openGraph: {
       title: c.meta.title,
       description: c.meta.description,
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: c.meta.title }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: c.meta.title }],
     },
   };
 }

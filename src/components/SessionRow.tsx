@@ -5,6 +5,7 @@ import type { Copy, Lang } from "@/lib/content";
 import { formatSession } from "@/lib/sessions";
 import { SceneImage } from "@/components/SceneImage";
 import { SCENES } from "@/lib/scenes";
+import { img } from "@/lib/image-version";
 
 type Props = {
   row: ArchiveRow;
@@ -61,12 +62,12 @@ export function SessionRow({ row, lang, copy: a, eager, href, standalone }: Prop
         <picture className="archive__poster">
           <source
             type="image/avif"
-            srcSet={`${row.poster}-800.avif 800w, ${row.poster}-1200.avif 1200w`}
+            srcSet={`${img(`${row.poster}-800.avif`)} 800w, ${img(`${row.poster}-1200.avif`)} 1200w`}
             sizes="(max-width: 48rem) 100vw, 832px"
           />
           <img
-            src={`${row.poster}-1200.jpg`}
-            srcSet={`${row.poster}-800.jpg 800w, ${row.poster}-1200.jpg 1200w`}
+            src={img(`${row.poster}-1200.jpg`)}
+            srcSet={`${img(`${row.poster}-800.jpg`)} 800w, ${img(`${row.poster}-1200.jpg`)} 1200w`}
             sizes="(max-width: 48rem) 100vw, 832px"
             alt={a.posterAlt.replace("{title}", title)}
             width={1536}
@@ -217,9 +218,9 @@ function Photo({
 }) {
   return (
     <picture>
-      <source type="image/avif" srcSet={`${photo.src}-400.avif`} />
+      <source type="image/avif" srcSet={img(`${photo.src}-400.avif`)} />
       <img
-        src={`${photo.src}-400.jpg`}
+        src={img(`${photo.src}-400.jpg`)}
         alt={photo.alt}
         width={photo.width}
         height={photo.height}

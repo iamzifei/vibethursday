@@ -14,7 +14,10 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-SRC="art/og-bg.png"
+# 2026-12-04: the card uses one of the hand-drawn session photos, the same
+# style as every picture on the site, instead of the old neon artwork, and no
+# longer says the meetup is free (sessions are ticketed from 18 February 2027).
+SRC="public/scenes/scene-1-1200.webp"
 OUT="public/og.jpg"
 
 FONT_LATIN="$HOME/Library/Fonts/Inter_24pt-ExtraBold.ttf"
@@ -25,24 +28,31 @@ for font in "$FONT_LATIN" "$FONT_MONO" "$FONT_CJK"; do
   [ -f "$font" ] || { echo "Missing font: $font" >&2; exit 1; }
 done
 
+BG="#0A0B0D"
 LIME="#C6FF3D"
 CYAN="#3DDCFF"
 FG1="#F2F5F3"
 FG2="#A4ACB4"
 
-# Source is 1536x1024 (3:2); the card is 1200x630 (~1.9:1). Scaling to width
-# and cropping the vertical centre keeps the dense right-hand detail while
-# leaving the left side clear for type.
-magick "$SRC" \
-  -resize 1200x \
-  -gravity center -crop 1200x630+0+0 +repage \
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+
+# The picture fills the right of the card at full height and fades into the
+# page colour towards the left, leaving the type on plain dark.
+magick "$SRC" -resize x630 -gravity east -crop 700x630+0+0 +repage "$TMP/pic.png"
+magick -size 630x700 gradient:black-white -rotate 90 \
+  \( -size 700x630 xc:white \) +swap -gravity east -compose over -composite \
+  -fx 'min(1, max(0, (i/w - 0.05) / 0.5))' "$TMP/mask.png"
+magick "$TMP/pic.png" "$TMP/mask.png" -alpha off -compose copy_opacity -composite "$TMP/pic-faded.png"
+
+magick -size 1200x630 "xc:$BG" "$TMP/pic-faded.png" -gravity east -compose over -composite \
   -gravity northwest \
   -font "$FONT_MONO"  -fill "$CYAN" -pointsize 22 -kerning 4  -annotate +72+150 'SYDNEY · EVERY THURSDAY' \
-  -font "$FONT_LATIN" -fill "$FG1"  -pointsize 100 -kerning -3 -annotate +72+265 'Vibe Thursday' \
-  -font "$FONT_CJK"   -fill "$FG2"  -pointsize 36 -kerning 0  -annotate +74+385 '悉尼 · 每周四 10:30–12:00' \
-  -font "$FONT_CJK"   -fill "$LIME" -pointsize 34             -annotate +74+472 '带上你在用 AI 做的东西，随时可以给大家看' \
-  -font "$FONT_CJK"   -fill "$FG2"  -pointsize 26             -annotate +74+522 '没做完的、还在想的，一样算 · 免费' \
-  -quality 90 -sampling-factor 4:4:4 -strip \
+  -font "$FONT_LATIN" -fill "$FG1"  -pointsize 92 -kerning -3 -annotate +72+262 'Vibe Thursday' \
+  -font "$FONT_CJK"   -fill "$FG1"  -pointsize 40             -annotate +74+380 '悉尼华人的 AI 局' \
+  -font "$FONT_CJK"   -fill "$LIME" -pointsize 34             -annotate +74+448 '喝着咖啡聊 AI 在生意里怎么用' \
+  -font "$FONT_CJK"   -fill "$FG2"  -pointsize 28             -annotate +74+512 '每周四上午 10:30 · vibethursday.com' \
+  -quality 88 -sampling-factor 4:4:4 -strip \
   "$OUT"
 
 echo "Wrote $OUT ($(magick identify -format '%wx%h' "$OUT"))"

@@ -12,6 +12,7 @@ import { listWallMembers, type Member } from "@/lib/db";
 import { currentMemberId } from "@/lib/member-auth";
 import { ROLES, type Role } from "@/lib/members";
 import { focusSession, formatSession } from "@/lib/sessions";
+import { OG_IMAGE } from "@/lib/image-version";
 
 type PageProps = {
   searchParams: Promise<{ lang?: string; role?: string; tag?: string; q?: string; works?: string; page?: string; who?: string }>;
@@ -41,7 +42,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     openGraph: {
       title: c.meta.title,
       description: c.meta.description,
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: c.meta.title }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: c.meta.title }],
     },
   };
 }

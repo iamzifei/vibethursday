@@ -15,6 +15,7 @@ import { getCourseOrderByRef, getSignupProfile } from "@/lib/db";
 import { wechatLoginHref } from "@/lib/login-link";
 import { settleIfPaid } from "@/lib/card-pay";
 import { stripeEnabled } from "@/lib/stripe-pay";
+import { img } from "@/lib/image-version";
 
 // Who is asking changes the form, and a reference changes the whole page.
 export const dynamic = "force-dynamic";
@@ -477,8 +478,8 @@ export default async function ClassPage({ searchParams }: PageProps) {
                     {CLASS_1115_PHOTOS.map((photo) => (
                       <figure key={photo.src}>
                         <picture>
-                          <source type="image/avif" srcSet={`${photo.src}-800.avif`} />
-                          <img className="scene-img" src={`${photo.src}-800.jpg`} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                          <source type="image/avif" srcSet={img(`${photo.src}-800.avif`)} />
+                          <img className="scene-img" src={img(`${photo.src}-800.jpg`)} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
                         </picture>
                         <figcaption className="hint">11 月 15 日</figcaption>
                       </figure>

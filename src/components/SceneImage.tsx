@@ -1,3 +1,4 @@
+import { img } from "@/lib/image-version";
 import { sceneSrc } from "@/lib/scenes";
 
 /**
@@ -9,8 +10,8 @@ export function SceneImage({ id, alt, eager = false, sizes = "(min-width: 720px)
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className="scene-img"
-      src={sceneSrc(id, 640)}
-      srcSet={`${sceneSrc(id, 640)} 640w, ${sceneSrc(id, 1200)} 1200w`}
+      src={img(sceneSrc(id, 640))}
+      srcSet={`${img(sceneSrc(id, 640))} 640w, ${img(sceneSrc(id, 1200))} 1200w`}
       sizes={sizes}
       width={1200}
       height={800}

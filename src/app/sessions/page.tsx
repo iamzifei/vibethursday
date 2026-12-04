@@ -9,6 +9,7 @@ import { getCopy, resolveLang } from "@/lib/content";
 import { pageAlternates } from "@/lib/seo";
 import { countBookings, countCheckins, countSignups, listWallMembers, listWharfQuestions } from "@/lib/db";
 import { sydneyToday } from "@/lib/sessions";
+import { OG_IMAGE } from "@/lib/image-version";
 
 type PageProps = {
   searchParams: Promise<{ lang?: string }>;
@@ -28,7 +29,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     openGraph: {
       title: c.meta.title,
       description: c.meta.description,
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: c.meta.title }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: c.meta.title }],
     },
   };
 }

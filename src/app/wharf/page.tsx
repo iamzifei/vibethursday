@@ -14,6 +14,7 @@ import { canClaim, canEdit, statusOf, type Lane, type QuestionStatus } from "@/l
 import { tidyBoard } from "@/lib/wharf-tidy";
 import { gullMood } from "@/lib/wharf";
 import { focusSession, formatSession, openThursdays } from "@/lib/sessions";
+import { OG_IMAGE } from "@/lib/image-version";
 
 type PageProps = {
   searchParams: Promise<{ lang?: string }>;
@@ -32,7 +33,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     openGraph: {
       title: c.meta.title,
       description: c.meta.description,
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: c.meta.title }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: c.meta.title }],
     },
   };
 }

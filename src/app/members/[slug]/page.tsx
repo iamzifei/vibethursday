@@ -16,6 +16,7 @@ import { formatSession, nextThursdays } from "@/lib/sessions";
 import { JsonLd } from "@/components/JsonLd";
 import { siteUrl } from "@/lib/site";
 import { listWorks } from "@/lib/works";
+import { OG_IMAGE } from "@/lib/image-version";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -48,7 +49,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     openGraph: {
       title: `${member.display_name} · Vibe Thursday`,
       description,
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: member.display_name }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: member.display_name }],
     },
   };
 }

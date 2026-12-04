@@ -13,6 +13,7 @@ import { lastTuesdayDemo, progressByWork } from "@/lib/progress";
 import { PRODUCT_STAGES, type ProductStage } from "@/lib/members";
 import { siteUrl } from "@/lib/site";
 import { countByStage, listWorks, topFields } from "@/lib/works";
+import { OG_IMAGE } from "@/lib/image-version";
 
 type PageProps = {
   searchParams: Promise<{ lang?: string; stage?: string; field?: string; q?: string }>;
@@ -36,7 +37,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     openGraph: {
       title: c.meta.title,
       description: c.meta.description,
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: c.meta.title }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: c.meta.title }],
     },
   };
 }

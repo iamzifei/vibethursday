@@ -11,6 +11,7 @@ import { siteUrl } from "@/lib/site";
 import { deepTranslate } from "@/lib/traditional";
 import { listWorks } from "@/lib/works";
 import type { Lang } from "@/lib/lang";
+import { OG_IMAGE } from "@/lib/image-version";
 
 type PageProps = {
   searchParams: Promise<{ lang?: string }>;
@@ -39,7 +40,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     openGraph: {
       title: c.title,
       description: c.description,
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: c.title }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: c.title }],
     },
   };
 }

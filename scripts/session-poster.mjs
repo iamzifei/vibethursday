@@ -1,6 +1,6 @@
 /**
  * Draws the poster for a session from that morning's own photographs, in the
- * site's own palette.
+ * same hand-drawn style as the photos on the archive page.
  *
  *   OPENAI_API_KEY=... node scripts/session-poster.mjs 05
  *   OPENAI_API_KEY=... node scripts/session-poster.mjs all
@@ -36,13 +36,12 @@
  *   morning light. The people are shapes in it. Which room depends on the
  *   date — see `venue()`.
  *
- * ★ The palette is the site's, not the style's. A generic cyberpunk picture is
- * magenta and violet; this one is the same near-black, electric lime and
- * electric cyan as everything else here, which is what makes a poster sit on
- * the page as part of it rather than as a picture that has been pasted on.
- * It is also why these read on a dark background at all — the two previous
- * attempts were paintings on white paper, which had to be framed as objects to
- * stop them glaring.
+ * ★ One look for every picture on the archive page (2026-12-04). The posters
+ * used to be a separate style — first painted, then neon line art in the site
+ * palette — and sat next to the hand-drawn photos as a different kind of
+ * picture. They are now drawn in the same hand-drawn animation style as the
+ * session photos, and one of those photos goes in as a style reference so a
+ * new poster matches the set rather than a description of it.
  */
 
 import { execFileSync } from "node:child_process";
@@ -63,30 +62,18 @@ const SIZE = "1536x1024";
 
 /** Shared so every poster in the run belongs to the same set of pictures. */
 const STYLE = [
-  "Redraw this scene as a minimal near-future line illustration: thin, confident,",
-  "luminous linework over flat blocks of colour, most of the frame left as empty",
-  "dark space. Reduce everything to its essential silhouette — a chair is a few",
-  "lines, a person is a shape. Sharp, quiet, graphic, closer to a screen-printed",
-  "poster than to a painting. Suggest a city at night lit from within: glowing",
-  "edges, thin horizontal light lines, a faint scanline or grid where a wall or",
-  "the water would be.",
-  "No texture, no brush strokes, no paper grain, no photographic detail, no",
-  "airbrush gradients, no 3D, no lens flare, no chrome.",
+  "Redraw this scene as a still from a hand-drawn animated feature film,",
+  "matching the style reference image exactly: cel-shaded figures with clean",
+  "line art, hand-painted detailed backgrounds, bright natural daylight, clear",
+  "saturated natural colours (deep greens, warm wood, clean whites).",
+  "Not photorealistic, no photographic texture, no neon, no 3D.",
 ].join(" ");
 
 /**
- * The site's palette, word for word as `generate-images.mjs` states it.
- *
- * Repeated rather than imported because the two scripts are run years apart
- * and one of them should not quietly change what the other produces; if this
- * ever needs to change, it needs to change in both, deliberately.
+ * A photo from the archive that is already in the house style. It goes in as
+ * the last reference image and the prompt says it is for style only.
  */
-const PALETTE = [
-  "Strict palette: near-black background (#0A0B0D), electric lime green",
-  "(#C6FF3D) as the dominant accent, electric cyan (#3DDCFF) as a secondary",
-  "spark, cool dark grey mid-tones. No other hues — no magenta, no violet, no",
-  "orange, none of the usual neon-noir colours.",
-].join(" ");
+const STYLE_REFERENCE = join(root, "public", "photos", "session-1103-4-1600.jpg");
 
 /**
  * The one thing the model gets wrong on its own.
@@ -163,8 +150,8 @@ function venue(session) {
 function prompt(session) {
   return [
     STYLE,
-    PALETTE,
-    "The reference photographs are one morning of a weekly meetup",
+    "The last image is a style reference only: copy its drawing style, not its room or people.",
+    "The other reference photographs are one morning of a weekly meetup",
     venue(session),
     `The person who ran it described it this way: 「${session.note}」`,
     FORMAT,
@@ -210,7 +197,7 @@ async function paint(session) {
   form.set("quality", "high");
   form.set("n", "1");
 
-  for (const path of photos) {
+  for (const path of [...photos, STYLE_REFERENCE]) {
     const bytes = await readFile(path);
     form.append("image[]", new File([bytes], basename(path), { type: "image/jpeg" }));
   }
@@ -231,14 +218,6 @@ async function paint(session) {
 
   const master = join(artDir, `session-${session.n}-poster.png`);
   await writeFile(master, Buffer.from(b64, "base64"));
-
-  // 64 colours, down from 160: flat blocks and thin lines in a three-colour
-  // palette genuinely contain that few, and dithering stays off so the flats
-  // stay flat.
-  execFileSync("magick", [
-    master, "-strip", "-dither", "None", "-colors", "64",
-    "-define", "png:compression-level=9", `PNG8:${master}`,
-  ]);
 
   // Two widths. 1200 covers a laptop, 800 a phone at 2x; the master is 1536
   // and nothing on the page is ever wider than the content column.

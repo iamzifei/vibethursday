@@ -32,3 +32,15 @@ test("the footer names neither one venue nor 'free'", async () => {
     assert.doesNotMatch(location, /免费|free|Avenue|Chatswood/i, `${lang}: ${location}`);
   }
 });
+
+// 2026-12-04: the photos, posters and scenes were redrawn in place; every <img>
+// URL for them carries the image version so returning browsers refetch them.
+test("site photos, posters and scenes are requested with the image version", async () => {
+  const { img, IMAGE_VERSION } = await import("../src/lib/image-version.ts");
+  assert.equal(img("/photos/a-400.jpg"), `/photos/a-400.jpg?v=${IMAGE_VERSION}`);
+  for (const file of ["src/components/SessionRow.tsx", "src/components/SceneImage.tsx", "src/app/page.tsx", "src/app/class/page.tsx"]) {
+    const src = read(file);
+    assert.doesNotMatch(src, /src=\{`\$\{(photo\.src|row\.poster)\}-\d+\.(jpg|avif)`\}/, file);
+    assert.match(src, /img\(/, file);
+  }
+});

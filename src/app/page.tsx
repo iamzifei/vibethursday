@@ -21,6 +21,7 @@ import { knownProfileFromCookie } from "@/lib/known-profile";
 import { wechatLoginHref } from "@/lib/login-link";
 import { LANG_PARAM } from "@/lib/content";
 import { bookableSessions, formatSession, isSpecialSession, LAST_OPEN_THURSDAY, sydneyToday, TICKET_PRICE_LABEL, TICKETS_URL, TUESDAY_PAUSED } from "@/lib/sessions";
+import { img, OG_IMAGE } from "@/lib/image-version";
 
 
 type PageProps = {
@@ -41,7 +42,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     openGraph: {
       title: c.meta.title,
       description: c.meta.description,
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: c.meta.title }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: c.meta.title }],
     },
   };
 }
@@ -251,11 +252,11 @@ export default async function Page({ searchParams }: PageProps) {
                     <picture>
                       <source
                         type="image/avif"
-                        srcSet={`${photo.src}-800.avif 800w, ${photo.src}-1200.avif 1200w`}
+                        srcSet={`${img(`${photo.src}-800.avif`)} 800w, ${img(`${photo.src}-1200.avif`)} 1200w`}
                         sizes={index === 0 ? "(min-width: 48rem) 440px, 100vw" : "(min-width: 48rem) 220px, 50vw"}
                       />
                       <img
-                        src={`${photo.src}-800.jpg`}
+                        src={img(`${photo.src}-800.jpg`)}
                         alt={photo.alt}
                         width={photo.width}
                         height={photo.height}
