@@ -145,15 +145,16 @@ export const copy = {
     },
 
     // Home page, 2026-12-04: what a morning gives you, each true of how a
-    // Thursday runs today (社群规则 v12).
+    // Thursday runs today (社群规则 v12). [[x]] / ~~x~~ are keyword markers
+    // (lib/keywords.ts): a highlighter brushes in, the old way is struck.
     value: {
       eyebrow: "02 来了能得到什么",
-      titleLine: "不讲课，不推销，",
-      inkLine: "只聊 AI 在生意里怎么用。",
+      titleLine: "不~~讲课~~，不~~推销~~，",
+      inkLine: "只聊 [[AI 在生意里怎么用]]。",
       items: [
-        { title: "认识同城做事的人", body: "轮到你时说一句：你做哪一行。散场后想合作，直接私聊。", scene: "scene-3" },
-        { title: "听真实的用法", body: "每场两三位成员分享，只讲场景和结果，不讲技术。", scene: "scene-4" },
-        { title: "带着问题来", body: "卡在哪就问哪。散场前每人说一句：最想让 AI 帮你做的一件事。", scene: "scene-2" },
+        { title: "认识[[同城做事的人]]", body: "轮到你时说一句：你做哪一行。散场后想合作，直接私聊。", scene: "scene-3" },
+        { title: "听[[真实的用法]]", body: "每场两三位成员分享，只讲场景和结果，不讲技术。", scene: "scene-4" },
+        { title: "[[带着问题]]来", body: "卡在哪就问哪。散场前每人说一句：最想让 AI 帮你做的一件事。", scene: "scene-2" },
       ],
     },
 
@@ -2162,12 +2163,12 @@ export const copy = {
 
     value: {
       eyebrow: "02 What you get",
-      titleLine: "No lectures, no selling.",
-      inkLine: "Just how AI is used in real work.",
+      titleLine: "No ~~lectures~~, no ~~selling~~.",
+      inkLine: "Just how AI is used in [[real work]].",
       items: [
-        { title: "Meet people doing things", body: "When it comes round, say what line of work you're in. Want to work together? Talk after.", scene: "scene-3" },
-        { title: "Hear real use", body: "Two or three members share each morning: the situation and the result. No tech deep-dives.", scene: "scene-4" },
-        { title: "Bring a question", body: "Ask about wherever you're stuck. Before we wrap up, everyone names one thing they want AI to do for them.", scene: "scene-2" },
+        { title: "Meet [[people doing things]]", body: "When it comes round, say what line of work you're in. Want to work together? Talk after.", scene: "scene-3" },
+        { title: "Hear [[real use]]", body: "Two or three members share each morning: the situation and the result. No tech deep-dives.", scene: "scene-4" },
+        { title: "Bring [[a question]]", body: "Ask about wherever you're stuck. Before we wrap up, everyone names one thing they want AI to do for them.", scene: "scene-2" },
       ],
     },
 

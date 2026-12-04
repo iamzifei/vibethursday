@@ -22,6 +22,7 @@ import { wechatLoginHref } from "@/lib/login-link";
 import { LANG_PARAM } from "@/lib/content";
 import { bookableSessions, formatSession, isSpecialSession, LAST_OPEN_THURSDAY, sydneyToday, TICKET_PRICE_LABEL, TICKETS_URL, TUESDAY_PAUSED } from "@/lib/sessions";
 import { img, OG_IMAGE } from "@/lib/image-version";
+import { Keywords } from "@/components/Keywords";
 
 
 type PageProps = {
@@ -300,18 +301,18 @@ export default async function Page({ searchParams }: PageProps) {
             <div className="stack-4 reveal">
               <span className="eyebrow eyebrow--pi">{c.value.eyebrow}</span>
               <h2 className="pi-h2">
-                <span>{c.value.titleLine}</span>
-                <span className="ink-line">{c.value.inkLine}</span>
+                <span><Keywords text={c.value.titleLine} /></span>
+                <span className="ink-line"><Keywords text={c.value.inkLine} /></span>
               </h2>
             </div>
             <div className="pi-cards">
               {c.value.items.map((item, index) => (
-                <article className="pi-card reveal" key={item.title}>
+                <article className="pi-card reveal" key={item.scene}>
                   <div className="pi-card__img ink-bloom">
                     <SceneImage id={item.scene} alt="" sizes="(min-width: 720px) 280px, 90vw" />
                   </div>
                   <span className="pi-card__num">{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{item.title}</h3>
+                  <h3><Keywords text={item.title} /></h3>
                   <p>{item.body}</p>
                 </article>
               ))}

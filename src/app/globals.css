@@ -5906,6 +5906,19 @@ h4, .h4 { font-size: var(--text-lg); font-weight: var(--weight-semibold); line-h
 .mark--now { background-size: 0 0.5em; animation: pi-brush 0.9s var(--ease-spring) 0.9s forwards; }
 @keyframes pi-brush { to { background-size: 100% 0.5em; } }
 
+/* ── The old way, struck through (Paper & Ink .pi-strike) ──────────────
+   One gesture per page: the thing Vibe Thursday is not. The text dims and a
+   stroke of the pen colour crosses it (--brand: a line, it carries no text). */
+.strike {
+  color: var(--fg3);
+  background-image: linear-gradient(var(--brand), var(--brand));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 100% 0.09em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* ── Hand-drawn underline under one word ───────────────────────────── */
 .scribble {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C30 2 60 9 118 4' stroke='%23c6ff3d' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") 0 100% / 0 0.32em no-repeat;
@@ -5996,6 +6009,15 @@ h4, .h4 { font-size: var(--text-lg); font-weight: var(--weight-semibold); line-h
       animation: pi-brush linear both;
       animation-timeline: view();
       animation-range: entry 40% cover 40%;
+    }
+    .strike--scroll {
+      animation: pi-strike linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 40%;
+    }
+    @keyframes pi-strike {
+      from { background-size: 0 0.09em; color: var(--fg1); }
+      to { background-size: 100% 0.09em; color: var(--fg3); }
     }
     .eyebrow--pi::after {
       animation: pi-rule linear both;
