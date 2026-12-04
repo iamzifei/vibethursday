@@ -80,7 +80,7 @@ function shortTagline(tagline: string): string {
 function workFacts(work: Work, c: Copy, lang: Lang): string {
   const parts: string[] = [];
   const d = c.works.detail;
-  if (work.stage) parts.push(`${d.stage}${lang === "en" ? ": " : "："}${c.members.stages[work.stage]}`);
+  if (work.stage) parts.push(`${d.stage}${lang === "en" ? ": " : "："}${c.members.stages[work.stage].replace(/^[^\p{L}\p{N}]+/u, "")}`);
   if (work.fields.length) parts.push(`${d.fields}${lang === "en" ? ": " : "："}${work.fields.slice(0, 3).join(lang === "en" ? ", " : "、")}`);
   if (!parts.length) return "";
   return lang === "en" ? `${parts.join("; ")}. ` : `${parts.join("；")}。`;

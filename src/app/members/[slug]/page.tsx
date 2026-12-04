@@ -40,8 +40,13 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     ? clipDescription(
         [member.headline, member.bio, getCopy(lang).members.meta.memberOf.replace("{name}", () => member.display_name)]
           .filter(Boolean)
-          .map((part) => String(part).trim().replace(/[。.]?$/, lang === "en" ? "." : "。"))
-          .join(lang === "en" ? " " : ""),
+          // End each part in its own script's full stop: "AI agents." even on the Chinese page.
+          .map((part) => {
+            const text = String(part).trim().replace(/[。.!?！？]$/, "");
+            return /[\u3400-\u9fff]$/.test(text) ? `${text}。` : `${text}. `;
+          })
+          .join("")
+          .trim(),
       )
     : getCopy(lang).members.meta.memberOnly.replace("{name}", () => member.display_name);
 
