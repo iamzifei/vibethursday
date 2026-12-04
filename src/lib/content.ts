@@ -36,7 +36,7 @@ export const copy = {
       // （James 定，用作品牌口号，不需要数据佐证）。「一场没停过」2026-12-03 去掉：有暂停的周四（James 定）。
       title: "Vibe Thursday · 悉尼最火的华人 AI 线下聚会 · 每周四上午 · Sydney AI Meetup",
       description:
-        "悉尼最火的华人 AI 线下聚会，2026 年 8 月起每周四上午 10:30 在 Chatswood。一群在做东西的人围一张桌子，聊各自在用 AI 干什么、卡在哪。想给大家看点东西可以，只来听也完全没问题。",
+        "悉尼最火的华人 AI 线下聚会，2026 年 8 月起每周四上午 10:30 在悉尼。一群在做东西的人围一张桌子，聊各自在用 AI 干什么、卡在哪。想给大家看点东西可以，只来听也完全没问题。",
     },
 
     nav: {
@@ -215,7 +215,7 @@ export const copy = {
       title: "三步，不用准备任何东西。",
       steps: [
         { title: "报个名", body: "只要名字和微信号，一分钟填完。报名只是为了知道订几个位子。" },
-        { title: "周四上午到 Chatswood", body: "10:30 开门，在吧台点一杯喝的，打开 vibethursday.com/go 签到。" },
+        { title: "周四上午到场", body: "10:30 开门，在吧台点一杯喝的，打开 vibethursday.com/go 签到。" },
         { title: "坐下来听、随便问", body: "10:45 开始，12:00 结束。轮到你时说一句你做哪一行，其余时间听、随便问。" },
       ],
       scheduleFold: "看完整流程",
@@ -418,7 +418,7 @@ export const copy = {
       // 2026-11-01：以 /guide「八条约定」为准，这里放最要紧的五条，全文链过去。
       items: [
         "12 月 10 日这场免费，报名只是为了估人数，到了在店里点一份喝的或吃的。2027 年 2 月 18 日起要买票，票里含一杯喝的和一份点心。",
-        "时间雷打不动，每周四上午同一时段。接下来几场固定在 Chatswood 的 The Avenue（地址在首屏），Chatswood 火车站出来就到。万一换场地，vibethursday.com/go 和群里都会提前说。",
+        "时间雷打不动，每周四上午同一时段。12 月 10 日在 Chatswood 的 The Avenue，Chatswood 火车站出来就到。2027 年 2 月 18 日起的收费场，场地暂定达令港 Vogue Cafe，以购票页为准；换场地的话购票的人都会收到邮件。",
         "讲真做过的。做成了讲结果，没做成讲卡在哪。上去分享永远是可选的，只来听的人一样欢迎。",
         "台上不卖东西。讲做法，不打广告，不拉人报课。只来收名单、抓人、拉客的，会被请出去。",
         "听到的留在屋里。别人讲到的客户名字、生意数字，不往外传。",
@@ -827,7 +827,7 @@ export const copy = {
         },
         {
           q: "具体在哪？",
-          a: "The Avenue，465 Victoria Avenue, Chatswood NSW 2067——Brown St 和 Railway St 转角那栋圆形的楼，Chatswood 火车站出来就是，从院子那边进。接下来几场都在这儿，换了的话 vibethursday.com/go 上会写。",
+          a: "The Avenue，465 Victoria Avenue, Chatswood NSW 2067——Brown St 和 Railway St 转角那栋圆形的楼，Chatswood 火车站出来就是，从院子那边进。这是 12 月 10 日那场的地址；2 月 18 日起的收费场，地址以购票页为准。",
           href: null,
           linkLabel: null,
           aTail: null,
@@ -1017,7 +1017,7 @@ export const copy = {
     footer: {
       tagline: "每周四见。",
       // 2026-12-01：周二暂停，只写周四。
-      location: "周四 · Chatswood The Avenue · 10:30 开门，免费",
+      location: "每周四上午 10:30 · 悉尼",
       supportLink: "这个活动的开销",
       consultLink: "约 James 一对一咨询",
       botLink: "VT Bot：微信里的 AI 助理",
@@ -2219,7 +2219,7 @@ export const copy = {
       title: "Three steps. Nothing to prepare.",
       steps: [
         { title: "Sign up", body: "Just your name and WeChat ID, about a minute. It only tells us how many seats to book." },
-        { title: "Come to Chatswood on Thursday", body: "Doors at 10:30am. Order a drink at the bar and check in at vibethursday.com/go." },
+        { title: "Come along on Thursday", body: "Doors at 10:30am. Order a drink at the bar and check in at vibethursday.com/go." },
         { title: "Sit down, listen, ask anything", body: "Starts 10:45am, ends at noon. When it comes round to you, say what line of work you are in; the rest of the time, listen and ask anything." },
       ],
       scheduleFold: "See the full run of show",
@@ -2409,7 +2409,7 @@ export const copy = {
       title: "All five of them.",
       items: [
         "10 December is free: signing up is only so we know how many chairs, and you order a drink or something to eat at the venue. From 18 February 2027 you need a ticket, which includes one drink and a snack.",
-        "The time never moves — Thursday mornings, always. The next few sessions are at The Avenue in Chatswood, right by the station; the address is on the first screen. If the venue ever changes, vibethursday.com/go and the group say so ahead of time.",
+        "The time never moves — Thursday mornings, always. 10 December is at The Avenue in Chatswood, right by the station. The ticketed sessions from 18 February 2027 are provisionally at Vogue Cafe, Darling Harbour; the ticket page has the final venue, and everyone who booked gets an email if it changes.",
         "Talk about what you actually did: the result if it worked, where you got stuck if it did not. Sharing is always optional; people who only come to listen are just as welcome.",
         "Nothing is sold from the floor. Show how, no ads, no pitching courses. People here only to harvest contacts or hunt will be asked to leave.",
         "What is said in the room stays there. Client names and business numbers someone mentions do not go further.",
@@ -2718,7 +2718,7 @@ export const copy = {
         },
         {
           q: "Where exactly?",
-          a: "The Avenue, 465 Victoria Avenue, Chatswood NSW 2067 — the round building on the corner of Brown and Railway Streets, right by Chatswood station; come in through the courtyard. That is the venue for the next few sessions. You get the address again after signing up.",
+          a: "The Avenue, 465 Victoria Avenue, Chatswood NSW 2067 — the round building on the corner of Brown and Railway Streets, right by Chatswood station; come in through the courtyard. That is where 10 December is. For the ticketed sessions from 18 February, the ticket page has the address.",
           href: null,
           linkLabel: null,
           aTail: null,
@@ -2897,7 +2897,7 @@ export const copy = {
 
     footer: {
       tagline: "See you Thursday.",
-      location: "Thursdays · The Avenue, Chatswood · doors 10:30am, free",
+      location: "Thursday mornings, 10:30am · Sydney",
       supportLink: "What this costs",
       consultLink: "Book a one-to-one with James",
       botLink: "VT Bot: an AI assistant in WeChat",
