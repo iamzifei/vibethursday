@@ -1,6 +1,7 @@
 import { LangSwitch } from "@/components/LangSwitch";
 import { SiteNav, type NavItem } from "@/components/SiteNav";
 import type { Copy, Lang } from "@/lib/content";
+import { LAST_OPEN_THURSDAY, openThursdays } from "@/lib/sessions";
 import { langHref, NAV_LINKS, navCtaFor } from "@/lib/nav";
 
 type Props = {
@@ -32,7 +33,7 @@ export function SiteHeader({ lang, copy, path }: Props) {
     group: link.group,
   }));
 
-  const cta = navCtaFor(path);
+  const cta = navCtaFor(path, openThursdays(1).length === 0 && LAST_OPEN_THURSDAY !== null);
 
   return (
     <SiteNav

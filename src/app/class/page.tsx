@@ -30,6 +30,14 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+/** Photos from the 15 November class, redrawn with faces replaced (2026-12-04). */
+const CLASS_1115_PHOTOS = [
+  { src: "/photos/class-20261115-1", alt: "圆桌教室里，学员们看着前方屏幕，讲师在台前讲解", width: 1600, height: 1195 },
+  { src: "/photos/class-20261115-2", alt: "讲师拿着话筒站在投影旁讲课，学员们围桌听", width: 1600, height: 2143 },
+  { src: "/photos/class-20261115-3", alt: "讲师边讲边比划，前排学员认真听", width: 1600, height: 2143 },
+  { src: "/photos/class-20261115-4", alt: "长条桌边的学员在电脑上跟着做，讲师在远处讲解", width: 1600, height: 1195 },
+] as const;
+
 const ERRORS: Record<string, string> = {
   missing: "名字和微信号要填一下，好让我们对上你的转账。",
   rate: "提交得太频繁了，过几分钟再试一次。",
@@ -242,7 +250,7 @@ export default async function ClassPage({ searchParams }: PageProps) {
               // ── Signed up: how to pay ─────────────────────────────────
               <div className="stack-6">
                 <div className="stack-3">
-                  <span className="eyebrow">§ 报名成功</span>
+                  <span className="eyebrow">报名成功</span>
                   <h1>
                     {order.status === "cancelled"
                       ? "这条报名已取消"
@@ -361,7 +369,7 @@ export default async function ClassPage({ searchParams }: PageProps) {
               // with the same space between them. No cards inside cards.
               <>
                 <header className="vip-hero ip-hero">
-                  <span className="eyebrow">§ 短视频内容变现专场</span>
+                  <span className="eyebrow">短视频内容变现专场</span>
                   <h1 className="ip-hero__title">澳洲 AI<br />实战营</h1>
                   <p className="ip-hero__tag">别再只学概念，教你直接做视频、做内容</p>
                   <p className="vip-lead">借助 AI 工具搞定短视频内容，打通澳洲本地流量。</p>
@@ -457,12 +465,22 @@ export default async function ClassPage({ searchParams }: PageProps) {
                 </section>
 
                 <section className="vip-section">
-                  <SectionHead n="07" title="每周都在的线下圈子" lead="上一期 10 月 25 日的现场，照片转绘，人物的脸都换掉了。" />
+                  <SectionHead n="07" title="每周都在的线下圈子" lead="10 月 25 日和 11 月 15 日两期的现场，照片转绘，人物的脸都换掉了。" />
                   <div className="scene-strip" role="region" aria-label="上一期课程现场" tabIndex={0}>
                     {CLASS_SCENES.slice(1).map((scene) => (
                       <figure key={scene.id}>
                         <SceneImage id={scene.id} alt="" sizes="(min-width: 720px) 330px, 85vw" />
                         <figcaption className="hint">{scene.zh}</figcaption>
+                      </figure>
+                    ))}
+                    {/* The 15 November class (2026-12-04), redrawn like the rest. */}
+                    {CLASS_1115_PHOTOS.map((photo) => (
+                      <figure key={photo.src}>
+                        <picture>
+                          <source type="image/avif" srcSet={`${photo.src}-800.avif`} />
+                          <img className="scene-img" src={`${photo.src}-800.jpg`} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                        </picture>
+                        <figcaption className="hint">11 月 15 日</figcaption>
                       </figure>
                     ))}
                   </div>

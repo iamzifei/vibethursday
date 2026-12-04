@@ -229,7 +229,7 @@ export default async function MembersPage({ searchParams }: PageProps) {
                   here rather than in the nav because it is a second view of
                   this page's data, not a fifth part of the site. */}
               <Link className="btn btn--secondary" href={`/works${langSuffix(lang)}`}>
-                {c.works.eyebrow.replace("§ ", "")}
+                {c.works.eyebrow.replace("", "")}
               </Link>
             </div>
 

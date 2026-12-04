@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { AdminFrame } from "@/components/admin/AdminFrame";
 import { staffRole } from "@/lib/staff";
+// Admin-only styles, kept out of globals.css (2026-12-04).
+import "./admin.css";
 
 /**
  * Every /admin page sits in the organiser's frame (sidebar or phone menu),

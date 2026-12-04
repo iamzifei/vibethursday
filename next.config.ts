@@ -34,7 +34,13 @@ const nextConfig: NextConfig = {
    */
   // The drinks order page is gone (2026-11-02): old links in the group land on /go.
   async redirects() {
-    return [{ source: "/order", destination: "/go", permanent: false }];
+    return [
+      { source: "/order", destination: "/go", permanent: false },
+      // One host (2026-12-04): www.vibethursday.com answered 200 with a
+      // canonical pointing at the bare domain, and Search Console listed it
+      // as a referring page. A permanent redirect settles it for crawlers.
+      { source: "/:path*", has: [{ type: "host", value: "www.vibethursday.com" }], destination: "https://vibethursday.com/:path*", permanent: true },
+    ];
   },
   async headers() {
     return [

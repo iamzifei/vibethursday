@@ -43,7 +43,7 @@ export default async function BossPage({ searchParams }: PageProps) {
         <section className="section">
           <div className="shell stack-6" style={{ maxWidth: "560px" }}>
             <div className="stack-3">
-              <span className="eyebrow">§ 我是老板</span>
+              <span className="eyebrow">我是老板</span>
               <h1 className="h2" style={{ margin: 0 }}>AI 在你这一行，先做哪件事？</h1>
               <p className="body-lg" style={{ margin: 0 }}>
                 留下你这一行和最想让 AI 帮的一件事。James 会在微信上告诉你，你这一行的老板现在在怎么用 AI。

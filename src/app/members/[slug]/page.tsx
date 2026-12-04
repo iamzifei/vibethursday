@@ -34,9 +34,17 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   // better description than anything assembled from their fields.
   const description = member.headline ?? getCopy(lang).members.meta.description;
 
+  // Only a card that shows a piece of work is offered to search (2026-12-04).
+  // The site audit found 109 member pages at about a hundred words each, all
+  // indexable; 2026-11-02 had already kept them out of the sitemap for the
+  // same reason ("only 19 of 128 cards are thick enough"). A card with a work
+  // has something a searcher could want; the rest stay on the wall, unindexed.
+  const hasWork = listWorks([member]).length > 0;
+
   return {
     title: `${member.display_name} · Vibe Thursday`,
     description,
+    robots: { index: hasWork, follow: true },
     openGraph: {
       title: `${member.display_name} · Vibe Thursday`,
       description,

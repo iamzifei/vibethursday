@@ -49,7 +49,7 @@ export default async function DinnerPayPage({ searchParams }: PageProps) {
             ) : (
               <>
                 <div className="stack-3">
-                  <span className="eyebrow">§ 散场聚餐 · {formatSession(seat.session, "zh")}</span>
+                  <span className="eyebrow">散场聚餐 · {formatSession(seat.session, "zh")}</span>
                   <h1>
                     {lapsed ? "超时没付，座位已经释放" : seat.status === "cancelled" ? "这个座位已取消" : seat.status === "waitlist" ? "席位已满，你在候补名单上" : seat.status === "paid" ? `${seat.name}，饭桌上见！` : seat.claimed_at ? `${seat.name}，收到了` : card ? "最后一步：付款占座" : "最后一步：转账占座"}
                   </h1>

@@ -9,6 +9,11 @@
 export type SessionPhoto = { src: string; alt: { zh: string; en: string }; width: number; height: number };
 
 export const EXTRA_SESSION_PHOTOS: Readonly<Record<string, readonly SessionPhoto[]>> = {
+  // Thursday, 3 December (2026-12-04): two photos, redrawn like the rest.
+  "2026-12-03": [
+    { src: "/photos/s-20261203-2", alt: { zh: "绿植和圣诞树旁，几个人围着木桌各自用电脑做东西", en: "A small group working on laptops around a wooden table beside plants and a small Christmas tree" }, width: 1600, height: 2143 },
+    { src: "/photos/s-20261203-4", alt: { zh: "两个人背对镜头，在明亮的落地窗边长桌上用电脑", en: "Two people seen from behind working on laptops at a long table by big bright windows" }, width: 1600, height: 2143 },
+  ],
   // Build Tuesday, 3 November (2026-11-04): five of the day's photos, redrawn
   // like the rest. One with a product's revenue numbers on screen was left out.
   "2026-11-03": [

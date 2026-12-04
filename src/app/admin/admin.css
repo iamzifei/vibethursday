@@ -1,0 +1,74 @@
+/*
+ * Styles for /admin pages that are not shared with the public site
+ * (2026-12-04). Kept out of globals.css so admin-only work never collides
+ * with the public pages' stylesheet. Tokens only — the palette lives in
+ * globals.css and may change under these rules.
+ */
+
+/* ── /admin/trial: the four ticketed trial Thursdays ─────────────── */
+
+.trial-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+.trial-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.trial-table th,
+.trial-table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+.trial-table thead th { color: var(--fg2); font-weight: 600; }
+.trial-table tbody th { color: var(--fg2); font-weight: 500; position: sticky; left: 0; background: var(--bg-secondary); }
+.trial-table tbody tr:last-child th,
+.trial-table tbody tr:last-child td { border-bottom: 0; }
+
+.trial-session { scroll-margin-top: 6rem; }
+.trial-session:target { border-color: var(--accent); }
+
+.trial-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+.trial-stat { display: grid; gap: 2px; align-content: start; min-width: 0; }
+.trial-stat dd { margin: 0; }
+.trial-stat__label { color: var(--fg3); font-size: 0.85rem; }
+.trial-stat__value { color: var(--fg1); font-size: 1.1rem; font-weight: 600; overflow-wrap: anywhere; }
+.trial-stat__note { color: var(--fg3); font-size: 0.8rem; }
+
+.trial-note { margin: 0; color: var(--fg2); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.trial-edit > summary { list-style: none; min-height: 44px; }
+.trial-edit > summary::-webkit-details-marker { display: none; }
+.trial-edit[open] > summary { margin-bottom: var(--space-3); }
+
+.trial-fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-2); min-width: 0; }
+.trial-fieldset legend { padding: 0; margin-bottom: var(--space-2); }
+.trial-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-3); }
+.trial-form textarea.field { resize: vertical; }
+
+.trial-checks { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.trial-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  cursor: pointer;
+}
+.trial-check input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+/* One column on a phone at the door. */
+@media (max-width: 480px) {
+  .trial-stats { grid-template-columns: 1fr 1fr; }
+  .trial-grid { grid-template-columns: 1fr 1fr; }
+}

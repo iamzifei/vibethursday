@@ -69,7 +69,7 @@ export default async function ScreenPage() {
       {day.second && secondQr && (
       <div className="screen__slide screen__slide--b">
         <section className="screen__intro">
-          <p className="eyebrow">§ {day.second.eyebrow}</p>
+          <p className="eyebrow">{day.second.eyebrow}</p>
           <h1>{day.second.title}</h1>
           <p className="screen__price">{day.second.price}</p>
           <ul className="screen__points">

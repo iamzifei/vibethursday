@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SydneySkyline } from "@/components/SydneySkyline";
 import { SessionCompare } from "@/components/SessionCompare";
 import { SignupForm } from "@/components/SignupForm";
 import { DaySwitch } from "@/components/DaySwitch";
@@ -15,12 +14,13 @@ import { capFor, SESSION_CAP } from "@/lib/capacity";
 import { getCopy, resolveLang } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
 import { eventSeriesJsonLd, faqJsonLd, organizationJsonLd, pageAlternates } from "@/lib/seo";
-import { signupCountsBySession } from "@/lib/db";
+import { countBookings, countCheckins, listWallMembers, listWharfQuestions, signupCountsBySession } from "@/lib/db";
+import { archiveTotals, buildArchive } from "@/lib/archive";
 import { langHref } from "@/lib/nav";
 import { knownProfileFromCookie } from "@/lib/known-profile";
 import { wechatLoginHref } from "@/lib/login-link";
 import { LANG_PARAM } from "@/lib/content";
-import { bookableSessions, formatSession, isSpecialSession, LAST_OPEN_THURSDAY, TICKETS_URL, TUESDAY_PAUSED } from "@/lib/sessions";
+import { bookableSessions, formatSession, isSpecialSession, LAST_OPEN_THURSDAY, sydneyToday, TICKET_PRICE_LABEL, TICKETS_URL, TUESDAY_PAUSED } from "@/lib/sessions";
 
 
 type PageProps = {
@@ -86,7 +86,21 @@ export default async function Page({ searchParams }: PageProps) {
   const nextFull = nextSession ? (counts.get(nextSession.value) ?? 0) >= SESSION_CAP : false;
 
 
-  // Shown until the class date has passed (Sydney calendar date).
+  // The "live" band: the same public totals and photos the archive shows
+  // (sessions held, member cards, questions on the Wharf). Never a count of
+  // people signed up (James 2026-10-24). A failed query only hides the numbers.
+  const archive = await Promise.all([listWallMembers(), listWharfQuestions(), countCheckins(), countBookings()])
+    .then(([wall, questions, attendance, bookings]) => {
+      const rows = buildArchive(c.gallery.sessions, wall, questions, attendance, bookings, lang === "en" ? "en" : "zh", sydneyToday().toISOString().slice(0, 10));
+      return { rows, totals: archiveTotals(rows, wall.length, 0, questions.filter((q) => q.lane === "question").length) };
+    })
+    .catch(() => null);
+  // Newest first: the latest morning's first photo leads, then one from each
+  // of the mornings before it.
+  const livePhotos = (archive?.rows ?? c.gallery.sessions.map((s) => ({ ...s, index: 0 })))
+    .filter((row) => row.photos.length > 0)
+    .slice(0, 5)
+    .map((row) => ({ ...row.photos[0], date: row.date }));
 
   // The document is declared zh-CN in the layout, so the English view
   // re-declares its own language here for screen-reader pronunciation.
@@ -108,61 +122,67 @@ export default async function Page({ searchParams }: PageProps) {
 
       <main id="main">
         {/* ── Hero ─────────────────────────────────────────────────── */}
-        <section className="hero">
-          <SydneySkyline />
-          {/* Decorative motion layers. Purely visual, so they are hidden from
-              assistive technology and carry no content. */}
-
-          <div className="shell stack-8">
-            <div className="stack-4 rise rise-1">
-              <span className="eyebrow">{c.hero.eyebrow}</span>
-              {/* data-text feeds the two glitch copies drawn by ::before and
-                  ::after; it must stay identical to the visible text. */}
-              <h1 className="display-1 glitch" data-text={c.hero.title}>
-                {c.hero.title}
-              </h1>
-              <p className="body-lg" style={{ color: "var(--fg1)", fontWeight: 500 }}>
-                {c.hero.subtitle}
-              </p>
-
-              {/* ★ A version number under the name, the way a piece of software
-                  wears one. It is the shortest way to say the thing it says:
-                  this is still being worked on, and the changes are written
-                  down. The link is the proof — a number with nothing behind it
-                  would be decoration. */}
-              {/* ⚠️ Lime is taken. It shipped in lime and, measured on a phone,
-                  was the brightest line on the first screen — competing with
-                  the sign-up button on a screen whose job is to get somebody
-                  to sign up. Then it went grey and read as dead. It now wears
-                  the eyebrow's cyan (see .hero-version): noticeable, but a
-                  different hue and a line of small text, where the primary
-                  button is a filled lime block. */}
-              <Link className="mono hero-version" href={langHref("/changelog", lang)}>
-                {c.changelog.versionLabel.replace("{v}", currentVersion())} →
+        <section className="hero hero--pi">
+          <div className="shell stack-6">
+            {/* The one line that says when the next one is: a live pill. It
+                links to that Thursday's own page, which before the day is its
+                introduction. */}
+            {nextSession && (
+              <Link
+                className="pill pill--live write"
+                style={{ alignSelf: "flex-start", ["--i" as string]: 0 }}
+                href={langHref(`/sessions/${nextSession.value}`, lang)}
+              >
+                <span className="dot dot--pulse" aria-hidden="true" />
+                {`${c.hero.nextPrefix}${nextSession.label}`}
               </Link>
-            </div>
+            )}
 
-            <p className="body-lg rise rise-2" style={{ maxWidth: "58ch" }}>
-              {c.hero.lede}
+            {/* Paper & Ink headline (2026-12-04): the fact on the first line,
+                the second line "written in ink". Both lines are the h1, so the
+                brand name and what it is are one heading for a crawler. Each
+                line writes itself in from the left (.write): a clip-path, not
+                opacity, so the text still counts as painted for LCP. */}
+            <h1 className="pi-title">
+              <span className="write" style={{ ["--i" as string]: 1 }}>{c.hero.titleLine}</span>{" "}
+              <span className="ink-line write" style={{ ["--i" as string]: 2 }}>{c.hero.inkLine}</span>
+            </h1>
+
+            <p className="body-lg" style={{ maxWidth: "36ch", color: "var(--fg1)" }}>
+              {c.hero.ledePre}
+              <span className="mark mark--now">{c.hero.ledeMark}</span>
+              {c.hero.ledePost}
             </p>
 
-            {/* The main button before the three fact cards, not after: at 390px
-                the cards pushed it below the first screen (2026-09-28 review). */}
-            {/* One button (2026-11-02): the second one ("what is this?") made a
-                first-time visitor choose before they knew anything. The three
-                ways in are the next thing on the page. */}
-            {/* No button to "sign up for the next one" while no Thursday is open. */}
-            {nextSession && (
-              <div className="rise rise-3" style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-3)" }}>
+            {/* Two buttons while the free December session is still open: the
+                free one is the main one, the ticket the quiet one with its
+                price on it. Once nothing free is left, the ticket is the main
+                button. */}
+            <div className="hero__actions">
+              {nextSession && (
                 <a className="btn btn--primary" href="#signup">
                   {c.hero.cta}
                 </a>
-              </div>
-            )}
+              )}
+              {LAST_OPEN_THURSDAY && (
+                <a
+                  className={`btn ${nextSession ? "btn--secondary" : "btn--primary"}`}
+                  href={TICKETS_URL}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {c.hero.ticketButton}
+                  <span className="btn__tag">{TICKET_PRICE_LABEL}</span>
+                </a>
+              )}
+            </div>
 
-            {/* One compact list rather than three cards: the cards pushed the
-                rest of the first screen down (2026-09-28 review). */}
-            <dl className="fact-row rise rise-3">
+            <div className="hero__visual ink-bloom">
+              <SceneImage id="scene-1" alt={c.hero.sceneAlt} eager />
+            </div>
+
+            {/* Compact facts: when, where, cost. */}
+            <dl className="fact-row">
               {c.hero.facts.map((fact) => (
                 <div className="fact-row__item" key={fact.label}>
                   <dt className="eyebrow" style={{ color: "var(--fg3)" }}>
@@ -170,36 +190,13 @@ export default async function Page({ searchParams }: PageProps) {
                   </dt>
                   <dd className="stack-1" style={{ margin: 0, color: "var(--fg1)", fontWeight: 500 }}>
                     <span>{fact.value}</span>
-                    {/* Only the cost card carries one. It is already the card
-                        answering this question, so the link rides along instead
-                        of claiming a section of its own. */}
-                    {/* Two of these cards carry a link: the venue points at a
-                        map, the cost points at what running it costs. External
-                        ones must not get ?lang= appended, which would send a
-                        stray query string to Google. */}
                     {fact.href &&
                       (fact.href.startsWith("http") ? (
-                        <a
-                          href={fact.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{
-                            display: "block",
-                            fontWeight: 400,
-                            fontSize: "var(--text-sm)",
-                          }}
-                        >
+                        <a href={fact.href} target="_blank" rel="noopener noreferrer" style={{ display: "block", fontWeight: 400, fontSize: "var(--text-sm)" }}>
                           {fact.linkLabel}
                         </a>
                       ) : (
-                        <Link
-                          href={langHref(fact.href, lang)}
-                          style={{
-                            display: "block",
-                            fontWeight: 400,
-                            fontSize: "var(--text-sm)",
-                          }}
-                        >
+                        <Link href={langHref(fact.href, lang)} style={{ display: "block", fontWeight: 400, fontSize: "var(--text-sm)" }}>
                           {fact.linkLabel}
                         </Link>
                       ))}
@@ -208,53 +205,118 @@ export default async function Page({ searchParams }: PageProps) {
               ))}
             </dl>
 
-            {/* No class promotion here (2026-11-02): Thursday is free and sells
-                nothing; the class is in the nav for whoever wants it. */}
-
-            <div className="stack-3 rise rise-4">
-              {nextSession && (
-                // Links to that Thursday's own page, which before the day is
-                // its introduction: the one address on this site that means
-                // "this coming Thursday", for a person and a crawler alike.
-                <Link
-                  className="pill pill--live"
-                  style={{ alignSelf: "flex-start" }}
-                  href={langHref(`/sessions/${nextSession.value}`, lang)}
-                >
-                  <span className="dot dot--pulse" aria-hidden="true" />
-                  {`${c.hero.nextPrefix}${nextSession.label}`}
-                </Link>
-              )}
-
+            <div className="stack-2">
               {LAST_OPEN_THURSDAY && (
                 <p className="body-sm" style={{ margin: 0 }}>
-                  {c.hero.breakNote}{" "}
-                  <a className="hl" href={TICKETS_URL} rel="noopener noreferrer" target="_blank">{c.hero.ticketCta}</a>
+                  {c.hero.breakNote}
                 </p>
               )}
-
               {/* Only "full", never a number (James 2026-10-24). */}
               {nextSession && nextFull && (
                 <p className="body-sm" style={{ margin: 0, color: "var(--warning)" }}>
                   {c.hero.capacityFull}
                 </p>
               )}
-
-              {/* The one link the group is given. Signing up, ordering a drink,
-                  the member card and feedback all hang off it, by the day. */}
+              {/* The one link the group is given. */}
               <Link className="body-sm hl" href={langHref("/go", lang)}>
                 {c.hero.goLink}
+              </Link>
+              {/* The version number: still being worked on, and the changes
+                  are written down. */}
+              <Link className="mono hero-version" href={langHref("/changelog", lang)}>
+                {c.changelog.versionLabel.replace("{v}", currentVersion())} →
               </Link>
             </div>
           </div>
         </section>
 
-        {/* The form comes straight after the first screen and one picture
-            of the room (2026-11-02 refactor): sign-up first, explaining after.
-            The five rules moved below "what this is" — the form links to them. */}
-        <div className="shell" style={{ paddingBottom: "var(--space-8)" }}>
-          <SceneImage id="scene-1" alt={c.hero.sceneAlt} eager />
-        </div>
+        {/* ── 01 The room (2026-12-04) ─────────────────────────────────
+            Pictures first, words second: the latest mornings, redrawn, and
+            three numbers anyone can check on /sessions. Replaces the single
+            album that used to sit further down. */}
+        <section className="section section--pi" id="live">
+          <div className="shell stack-8">
+            <div className="stack-4 reveal">
+              <span className="eyebrow eyebrow--pi">{c.live.eyebrow}</span>
+              <h2 className="pi-h2">
+                <span>{c.live.titleLine}</span>
+                <span className="ink-line">{c.live.inkLine}</span>
+              </h2>
+            </div>
+
+            {livePhotos.length > 0 && (
+              <div className="pi-mosaic">
+                {livePhotos.map((photo, index) => (
+                  <a className="ink-bloom" key={photo.src} href={langHref(`/sessions/${photo.date}`, lang)}>
+                    <picture>
+                      <source
+                        type="image/avif"
+                        srcSet={`${photo.src}-800.avif 800w, ${photo.src}-1200.avif 1200w`}
+                        sizes={index === 0 ? "(min-width: 48rem) 440px, 100vw" : "(min-width: 48rem) 220px, 50vw"}
+                      />
+                      <img
+                        src={`${photo.src}-800.jpg`}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {archive && (
+              <dl className="pi-stats reveal">
+                {[
+                  { value: archive.totals.sessions, label: c.live.stats.sessions },
+                  { value: archive.totals.cards, label: c.live.stats.cards },
+                  { value: archive.totals.questions, label: c.live.stats.questions },
+                ].map((stat) => (
+                  <div key={stat.label}>
+                    <dt className="pi-stat__label">{stat.label}</dt>
+                    <dd className="pi-stat__value" style={{ margin: 0 }}>{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            <div>
+              <Link className="btn btn--secondary" href={langHref("/sessions", lang)}>
+                {c.gallery.archiveCta}
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 02 What you get (2026-12-04) ─────────────────────────────
+            Three things, each true of how a Thursday runs today (rules v12):
+            one line on what you do, a talk on real use, questions after. */}
+        <section className="section section--pi" id="value">
+          <div className="shell stack-8">
+            <div className="stack-4 reveal">
+              <span className="eyebrow eyebrow--pi">{c.value.eyebrow}</span>
+              <h2 className="pi-h2">
+                <span>{c.value.titleLine}</span>
+                <span className="ink-line">{c.value.inkLine}</span>
+              </h2>
+            </div>
+            <div className="pi-cards">
+              {c.value.items.map((item, index) => (
+                <article className="pi-card reveal" key={item.title}>
+                  <div className="pi-card__img ink-bloom">
+                    <SceneImage id={item.scene} alt="" sizes="(min-width: 720px) 280px, 90vw" />
+                  </div>
+                  <span className="pi-card__num">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* ── Three ways in (2026-11-02) ───────────────────────────────
             One main path and two side ones. Thursday is the default because
@@ -264,7 +326,7 @@ export default async function Page({ searchParams }: PageProps) {
         <section className="section section--tight" id="paths">
           <div className="shell stack-6">
             <div className="stack-3">
-              <span className="eyebrow">{c.paths.eyebrow}</span>
+              <span className="eyebrow eyebrow--pi">{c.paths.eyebrow}</span>
               <h2>{c.paths.title}</h2>
             </div>
 
@@ -273,7 +335,9 @@ export default async function Page({ searchParams }: PageProps) {
                 <a
                   key={item.key}
                   className={`path-card${item.tag ? " path-card--main" : ""}`}
-                  href={item.href.startsWith("#") ? item.href : langHref(item.href, lang)}
+                  // "#signup" has no form to land on once no free Thursday is left:
+                  // the ticket section takes its place.
+                  href={item.href === "#signup" && !nextSession ? "#tickets" : item.href.startsWith("#") ? item.href : langHref(item.href, lang)}
                 >
                   <SceneImage id={item.scene} alt="" sizes="(min-width: 720px) 300px, 34vw" />
                   <span className="path-card__text">
@@ -289,6 +353,43 @@ export default async function Page({ searchParams }: PageProps) {
         </section>
 
 
+        {/* ── Tickets (2026-12-04) ──────────────────────────────────
+            When no free Thursday is left to sign up for, the form has nothing
+            to offer, so its place goes to the one thing that is open: the
+            ticketed mornings from 18 February. Every line here is a decided
+            fact (James 2026-12-03); the refund rules are their own page. */}
+        {!nextSession && LAST_OPEN_THURSDAY && (
+          <section className="section section--pi" id="tickets">
+            <div className="shell stack-6">
+              <div className="stack-4 reveal">
+                <span className="eyebrow eyebrow--pi">{c.tickets.eyebrow}</span>
+                <h2 className="pi-h2">
+                  <span>{c.tickets.titleLine}</span>
+                  <span className="ink-line">{c.tickets.inkLine}</span>
+                </h2>
+              </div>
+              <ul className="pi-cards" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+                {c.tickets.points.map((point) => (
+                  <li className="pi-card" key={point.title}>
+                    <h3>{point.title}</h3>
+                    <p>{point.body}</p>
+                  </li>
+                ))}
+              </ul>
+              <div className="hero__actions">
+                <a className="btn btn--primary" href={TICKETS_URL} rel="noopener noreferrer" target="_blank">
+                  {c.hero.ticketButton}
+                  <span className="btn__tag">{TICKET_PRICE_LABEL}</span>
+                </a>
+                <Link className="btn btn--secondary" href={langHref("/refunds", lang)}>
+                  {c.tickets.refundLink}
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {nextSession && (
         <section className="section" id="signup">
           <div className="shell stack-8">
             <div className="stack-4">
@@ -367,6 +468,7 @@ export default async function Page({ searchParams }: PageProps) {
             </p>
           </div>
         </section>
+        )}
 
         {/* ── First time: three steps (2026-11-02) ─────────────────────
             Replaces "what this is", the five rules, "what has accumulated",
@@ -378,7 +480,7 @@ export default async function Page({ searchParams }: PageProps) {
         <section className="section" id="schedule">
           <div className="shell stack-8">
             <div className="stack-3">
-              <span className="eyebrow">{c.howto.eyebrow}</span>
+              <span className="eyebrow eyebrow--pi">{c.howto.eyebrow}</span>
               <h2>{c.howto.title}</h2>
             </div>
 
@@ -428,145 +530,6 @@ export default async function Page({ searchParams }: PageProps) {
           </div>
         </section>
 
-        {/* ── Gallery ──────────────────────────────────────────────── */}
-        <section className="section">
-          <div className="shell stack-8">
-            <div className="stack-4">
-              <span className="eyebrow">{c.gallery.eyebrow}</span>
-              <h2>{c.gallery.title}</h2>
-              <p className="body-lg" style={{ maxWidth: "62ch" }}>
-                {c.gallery.lede}
-              </p>
-            </div>
-
-
-            {/* One album per session, newest first, each closed and shown as a
-                stack of prints. Sorting here rather than relying on the order in
-                content.ts means adding a session is a one-entry edit that cannot
-                be put in the wrong place. <details> keeps the whole thing working
-                with no client JS: the stack is the summary, the grid is what it
-                opens into. */}
-            <div className="albums">
-              {/* ⚠️ The newest session only, since 2026-09-24. All of them were
-                  here and on a phone they were 4.9 screens — a quarter of the
-                  home page, between the sign-up form and the house rules. Every
-                  session is still one tap away on /sessions (the link below). */}
-              {[...c.gallery.sessions]
-                .sort((a, b) => b.date.localeCompare(a.date))
-                .slice(0, 1)
-                .map((session) => (
-                  <details className="album" key={session.date}>
-                    <summary className="album__summary">
-                      {/* Back to front, so the cover on top is the session's
-                          first photo. Reversed here rather than in CSS because
-                          z-index would have to fight the DOM order anyway.
-
-                          Small files: every visitor downloads these, which
-                          makes them the images on the page most worth keeping
-                          small — see the cover/back split below. Not lazy for
-                          the same reason — they are the section's content, not
-                          something below it. */}
-                      <div className="album__stack" aria-hidden="true">
-                        {session.photos
-                          .slice(0, 3)
-                          .reverse()
-                          .map((photo, i, stack) => {
-                            /* Only the cover — last in this reversed list —
-                               gets an 800w candidate. It is drawn up to ~22rem
-                               wide, so on a 2x screen the 400 was being
-                               upscaled and looked soft (2026-09-25). The two
-                               behind are darkened to half brightness and mostly
-                               hidden; nobody can see their resolution, so they
-                               stay at 400 and cost nothing extra. */
-                            const cover = i === stack.length - 1;
-                            const set = (ext: string) =>
-                              cover
-                                ? `${photo.src}-400.${ext} 400w, ${photo.src}-800.${ext} 800w`
-                                : `${photo.src}-400.${ext}`;
-                            const sizes = cover ? "(max-width: 48rem) 80vw, 22rem" : undefined;
-                            return (
-                              /* <picture>, not srcSet, because this is a format
-                                 choice and srcset does not make one: it picks by
-                                 width and assumes every candidate is decodable,
-                                 so an AVIF listed there reaches browsers that
-                                 cannot read it. Only <source type> negotiates. */
-                              <picture key={photo.src}>
-                                <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
-                                <img
-                                  src={`${photo.src}-400.jpg`}
-                                  srcSet={cover ? set("jpg") : undefined}
-                                  sizes={sizes}
-                                  alt=""
-                                  decoding="async"
-                                />
-                              </picture>
-                            );
-                          })}
-                      </div>
-
-                      <div className="album__meta">
-                        <span className="album__title">
-                          {session.title} · {session.date}
-                        </span>
-                        <span className="album__note">{session.note}</span>
-                        <span className="album__count">
-                          {c.gallery.photoCount(session.photos.length)}
-                        </span>
-                      </div>
-                    </summary>
-
-                    <div className="gallery">
-                      {session.photos.map((photo) => (
-                        <figure className="gallery__item" key={photo.src}>
-                          {/* Still no next/image: these are static local assets
-                              and `scripts/build-photos.mts` has already done the
-                              resizing and re-encoding at author time, so an
-                              optimiser at request time would repeat the work on
-                              every deploy for nothing.
-
-                              `sizes` describes the CSS width, not the file: the
-                              gallery is one column on a phone and columns of at
-                              least 20rem inside an 880px shell above that, so
-                              440px is the widest a photo is ever drawn on a
-                              desktop. A phone at 2x therefore wants the 800, and
-                              only a retina desktop showing one photo full width
-                              reaches for the 1600.
-
-                              Real width/height per photo, not a hard-coded 4:3:
-                              two of these are portrait, and declaring the wrong
-                              ratio makes the page jump when they load. */}
-                          <picture>
-                            <source
-                              type="image/avif"
-                              srcSet={`${photo.src}-800.avif 800w, ${photo.src}-1200.avif 1200w, ${photo.src}-1600.avif 1600w`}
-                              sizes="(max-width: 48rem) 100vw, 440px"
-                            />
-                            <img
-                              src={`${photo.src}-1600.jpg`}
-                              srcSet={`${photo.src}-800.jpg 800w, ${photo.src}-1600.jpg 1600w`}
-                              sizes="(max-width: 48rem) 100vw, 440px"
-                              alt={photo.alt}
-                              loading="lazy"
-                              decoding="async"
-                              width={photo.width}
-                              height={photo.height}
-                            />
-                          </picture>
-                        </figure>
-                      ))}
-                    </div>
-                  </details>
-                ))}
-            </div>
-
-            <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap" }}>
-              <Link className="btn btn--secondary" href={langHref("/sessions", lang)}>
-                {c.gallery.archiveCta}
-              </Link>
-            </div>
-          </div>
-        </section>
-
         {/* ── NSW Small Business Month 2026 thank-you ─────────────── */}
         <section className="section" id="nsw-thanks">
           <div className="shell stack-8">
@@ -585,6 +548,7 @@ export default async function Page({ searchParams }: PageProps) {
               ].map((doc) => (
                 <figure className="stack-2" style={{ margin: 0 }} key={doc.src}>
                   <a className="gallery__item" href={doc.src} target="_blank" rel="noopener">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={doc.src} alt={doc.alt} width={doc.width} height={doc.height} loading="lazy" decoding="async" />
                   </a>
                   <figcaption className="body-sm">{doc.label}</figcaption>
@@ -602,7 +566,7 @@ export default async function Page({ searchParams }: PageProps) {
         <section className="section">
           <div className="shell stack-8">
             <div className="stack-4">
-              <span className="eyebrow">{c.faq.eyebrow}</span>
+              <span className="eyebrow eyebrow--pi">{c.faq.eyebrow}</span>
               <h2>{c.faq.title}</h2>
             </div>
 
@@ -653,7 +617,7 @@ export default async function Page({ searchParams }: PageProps) {
         <section className="section" id="contact">
           <div className="shell stack-8">
             <div className="stack-4">
-              <span className="eyebrow">{c.contact.eyebrow}</span>
+              <span className="eyebrow eyebrow--pi">{c.contact.eyebrow}</span>
               <h2>{c.contact.title}</h2>
               <p className="body-lg" style={{ maxWidth: "62ch" }}>
                 {c.contact.lede}
@@ -683,6 +647,7 @@ export default async function Page({ searchParams }: PageProps) {
         {/* The way in, a tap away from anywhere on the page (2026-11-02).
             Hidden while the first screen's button or the form is in view. */}
         {nextSession && <StickyCta href="#signup" label={c.hero.stickyLabel} cta={c.hero.cta} />}
+        {!nextSession && LAST_OPEN_THURSDAY && <StickyCta href="#tickets" label={c.tickets.stickyLabel} cta={c.hero.ticketButton} />}
       </main>
 
       <SiteFooter lang={lang} copy={c} support />

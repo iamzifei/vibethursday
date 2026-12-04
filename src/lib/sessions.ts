@@ -91,6 +91,14 @@ export const SKIPPED_THURSDAYS: readonly string[] = ["2026-12-17", "2026-12-24",
 export const TICKETS_URL = "https://events.humanitix.com/vibe-thursday-ai-coffee-chat-sydney";
 
 /**
+ * The ticket price for the Thursdays from 2027-02-18, as shown next to the
+ * ticket button (James 2026-12-03: A$39, includes a drink and a snack). The
+ * ticketing site is what charges; this is only the label, kept in one place
+ * so a price change is one edit.
+ */
+export const TICKET_PRICE_LABEL = "A$39";
+
+/**
  * The last Thursday the public site offers, or null for no limit. From
  * 18 February 2027 Thursdays are ticketed and booked at TICKETS_URL (James
  * 2026-12-03), so the free sign-up here offers nothing after this date.
