@@ -10,7 +10,7 @@ import { buildArchive } from "@/lib/archive";
 import { buildWall, isSessionDate, type WallCheckin } from "@/lib/checkin";
 import { type Copy, getCopy, type Lang, resolveLang } from "@/lib/content";
 import { JsonLd } from "@/components/JsonLd";
-import { eventJsonLd, pageAlternates } from "@/lib/seo";
+import { clipDescription, eventJsonLd, pageAlternates } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { countBookings, countCheckins, listApprovedSessionPhotos, listCheckins, listWallMembers, listWharfQuestions } from "@/lib/db";
 import { canUploadTo } from "@/lib/session-photos";
@@ -35,10 +35,16 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const written = c.gallery.sessions.find((session) => session.date === date);
   const title = `${written?.title ?? formatSession(date, lang)} · Vibe Thursday`;
 
+  const note = (written as { note?: string } | undefined)?.note;
+
   // A Thursday that has not happened yet describes itself as such.
   const description = openThursdays(6).includes(date)
     ? a.upcomingDescription.replace("{date}", formatSession(date, lang))
-    : a.detailDescription.replace("{title}", written?.title ?? formatSession(date, lang));
+    : note
+      ? clipDescription(
+          a.detailDescriptionNote.replace("{title}", () => written?.title ?? formatSession(date, lang)).replace("{note}", () => note),
+        )
+      : a.detailDescription.replace("{title}", written?.title ?? formatSession(date, lang));
 
   return {
     alternates: pageAlternates(`/sessions/${date}`, lang),

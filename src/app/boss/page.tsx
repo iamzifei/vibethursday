@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "我是老板 · Vibe Thursday",
-  description: "悉尼做生意的老板：留下你这一行和最想让 AI 帮的一件事，James 会告诉你同行在怎么用 AI。",
+  description: "悉尼做生意的老板：留下你做哪一行，和最想让 AI 帮你做的一件事，比如多找客户、回客户消息、做报价和文书。James 会告诉你同行在怎么用 AI。",
 };
 
 const ERRORS: Record<string, string> = {

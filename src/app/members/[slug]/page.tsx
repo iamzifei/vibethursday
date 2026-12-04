@@ -14,6 +14,7 @@ const getMemberBySlug = cache(readMemberBySlug);
 import { currentMemberId } from "@/lib/member-auth";
 import { formatSession, nextThursdays } from "@/lib/sessions";
 import { JsonLd } from "@/components/JsonLd";
+import { clipDescription } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import { listWorks } from "@/lib/works";
 import { OG_IMAGE } from "@/lib/image-version";
@@ -33,7 +34,16 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 
   // The headline is what the person chose to say about themselves, so it is a
   // better description than anything assembled from their fields.
-  const description = member.headline ?? getCopy(lang).members.meta.description;
+  // A headline alone can be two words ("连续创业者"), so the bio and who they
+  // are follow it, clipped to what a results page shows (SEO audit 2026-12-05).
+  const description = member.headline || member.bio
+    ? clipDescription(
+        [member.headline, member.bio, getCopy(lang).members.meta.memberOf.replace("{name}", () => member.display_name)]
+          .filter(Boolean)
+          .map((part) => String(part).trim().replace(/[。.]?$/, lang === "en" ? "." : "。"))
+          .join(lang === "en" ? " " : ""),
+      )
+    : getCopy(lang).members.meta.memberOnly.replace("{name}", () => member.display_name);
 
   // Only a card that shows a piece of work is offered to search (2026-12-04).
   // The site audit found 109 member pages at about a hundred words each, all

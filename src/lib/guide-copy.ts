@@ -17,7 +17,7 @@ export const GUIDE_COPY = {
   zh: {
     meta: {
       title: "社区攻略 · Vibe Thursday",
-      description: "悉尼每周四上午的 AI 聚会怎么玩：一个上午三段，四种参与方式，八条约定。一分钟看完。",
+      description: "悉尼每周四上午的 AI 聚会 Vibe Thursday 怎么玩：一个上午三段，四种参与方式，八条约定。聊 AI 在生意里的真实用法。一分钟看完。",
     },
     eyebrow: "Vibe Thursday · 社区攻略",
     title: ["我们", "这样过", "周四"],

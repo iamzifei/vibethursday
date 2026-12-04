@@ -149,11 +149,11 @@ export const copy = {
     // (lib/keywords.ts): a highlighter brushes in, the old way is struck.
     value: {
       eyebrow: "02 AI 能帮上什么",
-      titleLine: "不~~讲技术~~，不~~推销~~，",
-      inkLine: "只讲 AI 在生意里[[帮上了什么]]。",
+      titleLine: "不用~~自己摸索~~，",
+      inkLine: "看同行用 AI 在生意里[[帮上了什么]]。",
       // The Thursday format, folded under the heading (2026 plan: one theme
-      // per Thursday, cut by a shared problem; situations and results only).
-      lede: "每周四一个主题，围着大家共同的难处聊。两三位成员讲自己真实的用法，只讲场景和结果；轮到你时说一句你做哪一行，带着问题来。",
+      // per Thursday, cut by a shared problem).
+      lede: "每周四一个主题，围着大家共同的难处聊。两三位成员讲自己真实的用法：什么场景、做成了什么；轮到你时说一句你做哪一行，带着问题来。",
       // The three most common needs among people who signed up (获客, 省人省时间,
       // 做出来卖不出去), each a kind of Thursday theme.
       items: [
@@ -1041,6 +1041,11 @@ export const copy = {
         title: "成员目录：悉尼做 AI 的人 · Vibe Thursday",
         description:
           "悉尼 AI 社群 Vibe Thursday 的成员目录：独立开发者、老板、顾问、自媒体人，各自在做什么、在找什么、能帮什么。按角色和标签（AI Agent、自媒体、出海、电商……）筛选，找合作、找客户、找同行。",
+        // One member's page: appended to their headline and bio.
+        memberOf: "{name} 是悉尼 AI 社群 Vibe Thursday 的成员",
+        // A card with no headline or bio: still its own sentence, never the
+        // directory's description (the audit found those duplicated).
+        memberOnly: "{name} 是悉尼 AI 社群 Vibe Thursday 的成员。名片上写着在做什么、在找什么、能帮什么，周四上午在悉尼的 AI 聚会上可以当面聊。",
       },
       eyebrow: "成员",
       title: "来过的人，和他们在做的事。",
@@ -1145,7 +1150,7 @@ export const copy = {
       meta: {
         title: "码头 · Vibe Thursday",
         description:
-          "来 Vibe Thursday 的人带着什么问题。报名时写的那句「最想问什么」都挂在这儿——周四之前就能知道该找谁聊。",
+          "来悉尼周四 AI 聚会 Vibe Thursday 的人带着什么问题：报名时写的那句「最想问什么」都挂在这儿，多是想用 AI 解决的生意难处。周四之前就能知道该找谁聊。",
       },
       eyebrow: "码头",
       title: "大家想问什么。",
@@ -1299,7 +1304,7 @@ export const copy = {
       meta: {
         title: "场次 · Vibe Thursday",
         description:
-          "每一场 Vibe Thursday：那天的照片、那天大家想问什么、那天来了谁。",
+          "悉尼周四 AI 聚会 Vibe Thursday 从 2026 年 8 月第一场起的每一场：那天的照片、大家带来的 AI 问题、聊了什么、那天来了谁。",
       },
       eyebrow: "场次",
       title: "每一场，和那天发生的事。",
@@ -1351,6 +1356,9 @@ export const copy = {
       detailCta: "这一场的页面 →",
       backToArchive: "← 全部场次",
       detailDescription: "{title}：那天来了谁、那天的照片和问题。",
+      // With that morning's own note (gallery.sessions[].note), so each
+      // session page has a description of its own (SEO audit 2026-12-05).
+      detailDescriptionNote: "悉尼周四 AI 聚会 Vibe Thursday · {title}：{note}",
       // ── 还没到那天 ──
       // 同一个地址在三个时态里各是一样东西：那天之前是介绍，当天是「现在谁在
       // 房间里」，之后是记录。之前第一个时态是 404，「下一场」在站上没有自己
@@ -1422,7 +1430,7 @@ export const copy = {
       detail: {
         metaTitle: "{title}：{tagline} · Vibe Thursday 作品",
         metaTitleBare: "{title} · Vibe Thursday 作品",
-        metaDescription: "{title}，{maker} 做的。{tagline}来自悉尼 AI 社群 Vibe Thursday 的作品目录。",
+        metaDescription: "{title}，{maker} 做的。{tagline}{facts}来自悉尼 AI 社群 Vibe Thursday 的作品目录，收录成员自己在做的产品和服务。",
         back: "← 所有作品",
         maker: "做的人",
         stage: "阶段",
@@ -1716,7 +1724,7 @@ export const copy = {
     changelog: {
       meta: {
         title: "更新记录 · Vibe Thursday",
-        description: "这个活动每一次变化的记录：换了场地、改了形式、多了什么。像软件更新一样，带版本号。",
+        description: "悉尼周四 AI 聚会 Vibe Thursday 每一次变化的记录：换了场地、改了形式、网站多了什么。像软件更新一样，每一版都有版本号和日期。",
       },
       eyebrow: "更新记录",
       title: "这个活动也有版本号。",
@@ -2168,8 +2176,8 @@ export const copy = {
 
     value: {
       eyebrow: "02 What AI can do for you",
-      titleLine: "No ~~tech talk~~, no ~~selling~~.",
-      inkLine: "Just what AI [[actually helped with]].",
+      titleLine: "No more ~~figuring it out alone~~.",
+      inkLine: "See what AI [[actually did]] for others' businesses.",
       lede: "Each Thursday has one theme, built around a problem many of us share. Two or three members show how they really use AI: the situation and the result. When it comes round, say what line of work you're in, and bring your question.",
       items: [
         { title: "Find [[more customers]] with AI", body: "No time for content, ads getting dearer, enquiries answered too slowly. See which step others have handed to AI.", scene: "scene-3" },
@@ -2916,6 +2924,8 @@ export const copy = {
         title: "Member directory: people building with AI in Sydney · Vibe Thursday",
         description:
           "The member directory of Vibe Thursday, a Sydney AI community: indie builders, business owners, advisors and creators — what each is working on, looking for and can help with. Filter by role and tag (AI agents, content, going global, e-commerce) to find partners, customers and peers.",
+        memberOf: "{name} is a member of Vibe Thursday, a Sydney AI community",
+        memberOnly: "{name} is a member of Vibe Thursday, a Sydney AI community. Their card says what they are working on, looking for and can help with; meet in person at the Thursday morning AI meetup in Sydney.",
       },
       eyebrow: "Members",
       title: "Who comes, and what they are working on.",
@@ -3138,6 +3148,7 @@ export const copy = {
       detailCta: "This session’s page →",
       backToArchive: "← All sessions",
       detailDescription: "{title}: who was there, the photos and the questions from that morning.",
+      detailDescriptionNote: "Vibe Thursday, Sydney's Thursday AI meetup · {title}: {note}",
       upcomingEyebrow: "Next session",
       upcomingTitle: "{date}. Not yet.",
       upcomingLede: "On the day this page becomes \"who is here today\"; until then it is that session's introduction. Time, place and run of show are below; sign up on the home page.",
@@ -3193,7 +3204,7 @@ export const copy = {
       detail: {
         metaTitle: "{title}: {tagline} · Vibe Thursday works",
         metaTitleBare: "{title} · Vibe Thursday works",
-        metaDescription: "{title}, made by {maker}. {tagline} From the works directory of Vibe Thursday, a Sydney AI community.",
+        metaDescription: "{title}, made by {maker}. {tagline} {facts}From the works directory of Vibe Thursday, a Sydney AI community.",
         back: "← All works",
         maker: "Made by",
         stage: "Stage",

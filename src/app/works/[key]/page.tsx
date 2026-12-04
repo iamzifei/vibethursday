@@ -7,12 +7,12 @@ import { langSuffix } from "@/components/MemberCard";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WorkIcon } from "@/components/WorkIcon";
-import { getCopy, resolveLang } from "@/lib/content";
+import { type Copy, getCopy, type Lang, resolveLang } from "@/lib/content";
 import { getMemberBySlug as readMemberBySlug, listProgress } from "@/lib/db";
 import { publicTimeline } from "@/lib/progress";
-import { pageAlternates } from "@/lib/seo";
+import { clipDescription, pageAlternates } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
-import { findWork, listWorks } from "@/lib/works";
+import { findWork, listWorks, type Work } from "@/lib/works";
 import { OG_IMAGE } from "@/lib/image-version";
 
 const getMemberBySlug = cache(readMemberBySlug);
@@ -47,22 +47,43 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   if (!found) return { title: getCopy(lang).works.meta.title, robots: { index: false } };
 
   const { work } = found;
+  const c = getCopy(lang);
   // Replacer functions, not strings: a "$&" in someone's title must stay text.
-  const tagline = work.tagline ? work.tagline.slice(0, 80) : "";
+  // The title carries only the tagline's first clause, so it stays inside
+  // what a results page shows (some taglines are a whole paragraph).
+  const tagline = work.tagline ? shortTagline(work.tagline) : "";
   const title = (work.tagline ? d.metaTitle : d.metaTitleBare)
     .replace("{title}", () => work.title)
     .replace("{tagline}", () => tagline);
   const description = d.metaDescription
     .replace("{title}", () => work.title)
     .replace("{maker}", () => work.maker)
-    .replace("{tagline}", () => (work.tagline ? `${work.tagline}${/[。.!?！？]$/.test(work.tagline) ? "" : lang === "en" ? "." : "。"}` : ""));
+    .replace("{tagline}", () => (work.tagline ? `${work.tagline}${/[。.!?！？]$/.test(work.tagline) ? "" : lang === "en" ? "." : "。"}` : ""))
+    .replace("{facts}", () => workFacts(work, c, lang));
 
   return {
     title,
-    description,
+    description: clipDescription(description),
     alternates: pageAlternates(`/works/${work.key}`, lang),
     openGraph: { title, description, images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: work.title }] },
   };
+}
+
+/** A tagline's first clause, at most 28 characters: the part that fits a title. */
+function shortTagline(tagline: string): string {
+  const first = tagline.split(/[，。,.;；:：!?！？（(]/)[0].trim();
+  const pick = first.length >= 4 ? first : tagline.trim();
+  return pick.length > 28 ? `${pick.slice(0, 27)}…` : pick;
+}
+
+/** "阶段：已上线；领域：地产、AI。" — the facts the page lists, for the description. */
+function workFacts(work: Work, c: Copy, lang: Lang): string {
+  const parts: string[] = [];
+  const d = c.works.detail;
+  if (work.stage) parts.push(`${d.stage}${lang === "en" ? ": " : "："}${c.members.stages[work.stage]}`);
+  if (work.fields.length) parts.push(`${d.fields}${lang === "en" ? ": " : "："}${work.fields.slice(0, 3).join(lang === "en" ? ", " : "、")}`);
+  if (!parts.length) return "";
+  return lang === "en" ? `${parts.join("; ")}. ` : `${parts.join("；")}。`;
 }
 
 /**

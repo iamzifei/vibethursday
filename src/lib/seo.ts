@@ -352,3 +352,18 @@ export function faqJsonLd(c: Copy) {
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+/**
+ * Keep a meta description inside what search results show (~160 characters).
+ * Cuts at the last sentence end that fits, so the snippet never stops
+ * mid-sentence; with no sentence end in range it cuts at a word and adds "…".
+ */
+export function clipDescription(text: string, max = 160): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const head = clean.slice(0, max);
+  const end = Math.max(...["。", "！", "？", ". ", "! ", "? "].map((mark) => head.lastIndexOf(mark)));
+  if (end >= max * 0.5) return head.slice(0, end + 1).trim();
+  const space = head.lastIndexOf(" ");
+  return `${(space >= max * 0.6 ? head.slice(0, space) : head.slice(0, max - 1)).trim()}…`;
+}
