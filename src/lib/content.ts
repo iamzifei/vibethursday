@@ -148,13 +148,18 @@ export const copy = {
     // Thursday runs today (社群规则 v12). [[x]] / ~~x~~ are keyword markers
     // (lib/keywords.ts): a highlighter brushes in, the old way is struck.
     value: {
-      eyebrow: "02 来了能得到什么",
-      titleLine: "不~~讲课~~，不~~推销~~，",
-      inkLine: "只聊 [[AI 在生意里怎么用]]。",
+      eyebrow: "02 AI 能帮上什么",
+      titleLine: "不~~讲技术~~，不~~推销~~，",
+      inkLine: "只讲 AI 在生意里[[帮上了什么]]。",
+      // The Thursday format, folded under the heading (2026 plan: one theme
+      // per Thursday, cut by a shared problem; situations and results only).
+      lede: "每周四一个主题，围着大家共同的难处聊。两三位成员讲自己真实的用法，只讲场景和结果；轮到你时说一句你做哪一行，带着问题来。",
+      // The three most common needs among people who signed up (获客, 省人省时间,
+      // 做出来卖不出去), each a kind of Thursday theme.
       items: [
-        { title: "认识[[同城做事的人]]", body: "轮到你时说一句：你做哪一行。散场后想合作，直接私聊。", scene: "scene-3" },
-        { title: "听[[真实的用法]]", body: "每场两三位成员分享，只讲场景和结果，不讲技术。", scene: "scene-4" },
-        { title: "[[带着问题]]来", body: "卡在哪就问哪。散场前每人说一句：最想让 AI 帮你做的一件事。", scene: "scene-2" },
+        { title: "用 AI [[多找客户]]", body: "内容没时间做，广告越来越贵，客户来问了回得慢。看别人用 AI 把哪一步接了过去。", scene: "scene-3" },
+        { title: "用 AI [[省人省时间]]", body: "报价、表格、文书、客服里那些重复的活：哪些今天就能交给 AI，哪些还不行。", scene: "scene-4" },
+        { title: "做出来，还要[[卖出去]]", body: "用 AI 做出了 App 或小工具，下一步是第一批用户。听做过的人讲真实的路。", scene: "scene-2" },
       ],
     },
 
@@ -2162,13 +2167,14 @@ export const copy = {
     },
 
     value: {
-      eyebrow: "02 What you get",
-      titleLine: "No ~~lectures~~, no ~~selling~~.",
-      inkLine: "Just how AI is used in [[real work]].",
+      eyebrow: "02 What AI can do for you",
+      titleLine: "No ~~tech talk~~, no ~~selling~~.",
+      inkLine: "Just what AI [[actually helped with]].",
+      lede: "Each Thursday has one theme, built around a problem many of us share. Two or three members show how they really use AI: the situation and the result. When it comes round, say what line of work you're in, and bring your question.",
       items: [
-        { title: "Meet [[people doing things]]", body: "When it comes round, say what line of work you're in. Want to work together? Talk after.", scene: "scene-3" },
-        { title: "Hear [[real use]]", body: "Two or three members share each morning: the situation and the result. No tech deep-dives.", scene: "scene-4" },
-        { title: "Bring [[a question]]", body: "Ask about wherever you're stuck. Before we wrap up, everyone names one thing they want AI to do for them.", scene: "scene-2" },
+        { title: "Find [[more customers]] with AI", body: "No time for content, ads getting dearer, enquiries answered too slowly. See which step others have handed to AI.", scene: "scene-3" },
+        { title: "[[Save hours]] with AI", body: "Quotes, spreadsheets, paperwork, customer questions: which repetitive work AI can take today, and which it can't yet.", scene: "scene-4" },
+        { title: "Built it? Now [[sell it]]", body: "Made an app or a small tool with AI? Next come the first users. Hear the real route from people who've done it.", scene: "scene-2" },
       ],
     },
 

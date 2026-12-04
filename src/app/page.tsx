@@ -293,9 +293,10 @@ export default async function Page({ searchParams }: PageProps) {
           </div>
         </section>
 
-        {/* ── 02 What you get (2026-12-04) ─────────────────────────────
-            Three things, each true of how a Thursday runs today (rules v12):
-            one line on what you do, a talk on real use, questions after. */}
+        {/* ── 02 What AI can do for you (2026-12-05) ──────────────────
+            The page's value proposition: what AI does in a business, cut by
+            the needs people bring (more customers, fewer hours, selling what
+            they built). The format of a Thursday is the lede under it. */}
         <section className="section section--pi" id="value">
           <div className="shell stack-8">
             <div className="stack-4 reveal">
@@ -304,6 +305,7 @@ export default async function Page({ searchParams }: PageProps) {
                 <span><Keywords text={c.value.titleLine} /></span>
                 <span className="ink-line"><Keywords text={c.value.inkLine} /></span>
               </h2>
+              <p className="body-lg" style={{ maxWidth: "40ch" }}>{c.value.lede}</p>
             </div>
             <div className="pi-cards">
               {c.value.items.map((item, index) => (
