@@ -8,6 +8,10 @@ import { BLOG_AUTHOR, blogPosts } from "@/lib/blog";
 import { getCopy } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
+// Rebuilt at most hourly so the header's sign-up button turns into the ticket
+// button by itself after the last free Thursday.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "博客 · 悉尼华人 AI 聚会的经验与问答 · Vibe Thursday",
   description: "悉尼每周四 AI 聚会 Vibe Thursday 的博客：往期场次的要点，和大家最常问的 AI 问题——普通人怎么开始用 AI、不会写代码怎么做产品、澳洲做自媒体、小生意怎么让 ChatGPT 推荐你。",

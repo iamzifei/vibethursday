@@ -10,6 +10,7 @@ import { BLOG_AUTHOR, blogPost, blogPosts, relatedPosts, splitFaq } from "@/lib/
 import { getCopy } from "@/lib/content";
 import { parseMiniMarkdown, tableOfContents } from "@/lib/mini-markdown";
 import { siteUrl } from "@/lib/site";
+import { LAST_OPEN_THURSDAY, openThursdays, TUESDAY_PAUSED } from "@/lib/sessions";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -18,6 +19,11 @@ export function generateStaticParams() {
 }
 
 export const dynamicParams = false;
+
+// Posts are built ahead of time; rebuild each at most hourly so the sign-up
+// card below (and the header) switch to tickets on their own once the last
+// free Thursday has passed, without waiting for a deploy.
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const post = blogPost((await params).slug);
@@ -139,10 +145,15 @@ export default async function BlogPostPage({ params }: PageProps) {
             )}
 
             <div className="card card--accent stack-3">
-              <p style={{ margin: 0 }}>想当面聊这些：每周四上午 10:30，悉尼 Chatswood，免费。手上有项目想推进，来周二。</p>
+              <p style={{ margin: 0 }}>想当面聊这些：每周四上午 10:30，在悉尼。12 月 10 日是 2026 年最后一场免费场，2027 年 2 月 18 日起买票入场。</p>
               <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap" }}>
-                <Link className="btn btn--primary" href="/#signup">报名周四</Link>
-                <Link className="btn btn--secondary" href="/tuesday">看看周二</Link>
+                {/* No free Thursday left to sign up for: point at tickets instead. */}
+                {openThursdays(1).length === 0 && LAST_OPEN_THURSDAY !== null ? (
+                  <Link className="btn btn--primary" href="/#tickets">买票</Link>
+                ) : (
+                  <Link className="btn btn--primary" href="/#signup">报名周四</Link>
+                )}
+                {!TUESDAY_PAUSED && <Link className="btn btn--secondary" href="/tuesday">看看周二</Link>}
               </div>
             </div>
 
