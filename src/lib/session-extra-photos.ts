@@ -16,6 +16,10 @@ export const EXTRA_SESSION_PHOTOS: Readonly<Record<string, readonly SessionPhoto
     { src: "/photos/s-20261203-3", alt: { zh: "几个人凑在一台电脑前，一起看怎么做", en: "A few people leaning in around one laptop, working it out together" }, width: 1600, height: 2143 },
     { src: "/photos/s-20261203-4", alt: { zh: "两个人背对镜头，在明亮的落地窗边长桌上用电脑", en: "Two people seen from behind working on laptops at a long table by big bright windows" }, width: 1600, height: 2143 },
   ],
+  // Thursday, 12 November (2026-12-04): the group photo, redrawn like the rest.
+  "2026-11-12": [
+    { src: "/photos/s-20261112-1", alt: { zh: "藤蔓棚下的现场大合影，大家坐着笑着看镜头", en: "The group photo under the vine pergola, everyone seated and smiling at the camera" }, width: 1600, height: 1195 },
+  ],
   // Build Tuesday, 3 November (2026-11-04): five of the day's photos, redrawn
   // like the rest. One with a product's revenue numbers on screen was left out.
   "2026-11-03": [
