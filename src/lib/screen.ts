@@ -61,7 +61,7 @@ export type ScreenDay = {
 export function screenFor(tuesday: boolean): ScreenDay {
   if (!tuesday) {
     return {
-      eyebrow: "§ Vibe Thursday · 疯狂星期四",
+      eyebrow: "Vibe Thursday · 疯狂星期四",
       title: "一群用 AI 做事的人，每周四聚一次。",
       lead: "这不是课。每人一句自己做哪一行，再听一两位成员讲他那一行怎么用 AI。",
       schedule: SCREEN_SCHEDULE,
@@ -70,7 +70,7 @@ export function screenFor(tuesday: boolean): ScreenDay {
     };
   }
   return {
-    eyebrow: "§ Build Tuesday · 周二动手局",
+    eyebrow: "Build Tuesday · 周二动手局",
     title: "今天周二：两个案例，散场前配对。",
     lead: "按自己的节奏推进手上的项目，导师团和共建者在旁边陪跑，不讲课。卡住了随时问。",
     schedule: [

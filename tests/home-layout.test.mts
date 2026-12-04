@@ -23,8 +23,11 @@ const at = (needle: string) => {
 // house rules section, "what has accumulated" and "who it is for" left the home
 // page; three ways in come before the form, three steps after it, and the run
 // of show and the rules are folded inside the steps.
-test("order: picture, three ways in, form, first-time steps, photos", () => {
-  const order = ["<SceneImage", 'id="paths"', 'id="signup"', 'id="schedule"', 'id="rules"', "c.gallery.title"].map(at);
+// 2026-12-04 (James: full redesign, Paper & Ink): the picture moved into the
+// first screen, the room's photos and what-you-get come before the ways in,
+// and the single album further down was replaced by the room band.
+test("order: picture, the room, what you get, ways in, tickets or form, first-time steps", () => {
+  const order = ["<SceneImage", 'id="live"', 'id="value"', 'id="paths"', 'id="tickets"', 'id="signup"', 'id="schedule"', 'id="rules"'].map(at);
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
   assert.ok(at("c.rules.items") > at('id="rules"'));
 });

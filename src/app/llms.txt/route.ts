@@ -87,7 +87,7 @@ export async function GET(): Promise<Response> {
 
 > ${en.meta.description}
 
-${next ? `- **下一场 / Next session**: ${next} (${formatSession(next, "zh")} · ${formatSession(next, "en")}) · ${SESSION_START}–${SESSION_END} Australia/Sydney · ${address} · 免费 / free` : "- **下一场 / Next session**: none announced / 暂无"}${LAST_OPEN_THURSDAY ? `\n- **暂停 / Break**: ${zh.hero.breakNote} ${en.hero.breakNote} ${TICKETS_URL}` : ""}
+${next ? `- **下一场 / Next session**: ${next} (${formatSession(next, "zh")} · ${formatSession(next, "en")}) · ${SESSION_START}–${SESSION_END} Australia/Sydney · ${address} · 免费 / free` : "- **下一场 / Next session**: none announced / 暂无"}${LAST_OPEN_THURSDAY ? `\n- **暂停 / Break**: ${zh.hero.breakNote} ${en.hero.breakNote} ${TICKETS_URL}` : ""}${LAST_OPEN_THURSDAY ? `\n- **2027-02-18 起购票 / Tickets from 18 Feb 2027**: ${zh.tickets.points.map((p) => `${p.title}：${p.body}`).join(" ")} ${en.tickets.points.map((p) => `${p.title}: ${p.body}`).join(" ")} ${TICKETS_URL} · 退款 / Refunds: ${base}/refunds` : ""}
 
 ## 页面 · Pages
 

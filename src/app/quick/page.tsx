@@ -56,7 +56,7 @@ export default async function QuickPage({ searchParams }: PageProps) {
         <section className="section">
           <div className="shell stack-6" style={{ maxWidth: "520px" }}>
             <div className="stack-3">
-              <span className="eyebrow">§ 快速报名</span>
+              <span className="eyebrow">快速报名</span>
               <h1 className="h2" style={{ margin: 0 }}>{day === "tue" ? "报名周二 Build Tuesday" : "报名周四 Vibe Thursday"}</h1>
               {session && (
                 <p className="body-lg" style={{ margin: 0 }}>

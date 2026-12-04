@@ -45,6 +45,7 @@ export const copy = {
       // bare "sign up" read as signing up for that page.
       cta: "报名周四",
       ctaTuesday: "报名周二",
+      ctaTickets: "买票",
       my: "我的",
       members: "成员",
       wharf: "码头",
@@ -111,6 +112,49 @@ export const copy = {
       // The bar pinned to the bottom of the page (2026-11-02).
       stickyLabel: "每周四上午 · 免费",
       sceneAlt: "周四上午的现场：长桌坐满，电脑都打开着（现场照片转绘，人物已替换）",
+      // Paper & Ink headline (2026-12-04): the fact, then the ink line.
+      titleLine: "Vibe Thursday 疯狂星期四",
+      inkLine: "悉尼华人的 AI 局，每周四上午。",
+      ledePre: "一群做生意、做东西的人，",
+      ledeMark: "喝着咖啡聊 AI 在生意里怎么用",
+      ledePost: "。只想听也完全没问题。",
+      ticketButton: "2 月 18 日起买票",
+    },
+
+    // Home page, 2026-12-04: pictures of the room and three public numbers.
+    live: {
+      eyebrow: "01 现场",
+      titleLine: "每一场都留了几张。",
+      inkLine: "人物的脸都换成了手绘。",
+      stats: { sessions: "办过的周四", cards: "张成员名片", questions: "个码头上的问题" },
+    },
+
+    // Home page, shown in place of the sign-up form once no free Thursday is
+    // left (2026-12-04). Every line is decided (James 2026-12-03).
+    tickets: {
+      eyebrow: "报名",
+      titleLine: "2 月 18 日起，每周四买票来。",
+      inkLine: "一张票，一杯喝的，一份点心。",
+      points: [
+        { title: "39 澳元", body: "含一杯喝的和一份点心。时间和地点以购票页为准。" },
+        { title: "只要邮箱", body: "在购票网站买，填邮箱就行，不用注册。" },
+        { title: "能退能转", body: "活动前 7 天全额退；7 天内可以转给别人。" },
+      ],
+      refundLink: "退款规则",
+      stickyLabel: "2 月 18 日起每周四",
+    },
+
+    // Home page, 2026-12-04: what a morning gives you, each true of how a
+    // Thursday runs today (社群规则 v12).
+    value: {
+      eyebrow: "02 来了能得到什么",
+      titleLine: "不讲课，不推销，",
+      inkLine: "只聊 AI 在生意里怎么用。",
+      items: [
+        { title: "认识同城做事的人", body: "轮到你时说一句：你做哪一行。散场后想合作，直接私聊。", scene: "scene-3" },
+        { title: "听真实的用法", body: "每场两三位成员分享，只讲场景和结果，不讲技术。", scene: "scene-4" },
+        { title: "带着问题来", body: "卡在哪就问哪。散场前每人说一句：最想让 AI 帮你做的一件事。", scene: "scene-2" },
+      ],
     },
 
     // Home page, right after the first picture (2026-11-02 simplification).
@@ -118,7 +162,7 @@ export const copy = {
     // the people who ever signed up came for Thursday and most came once, so
     // Thursday is the default and is the only card styled as the primary.
     paths: {
-      eyebrow: "§ 01 — 四种来法",
+      eyebrow: "03 四种来法",
       title: "你是哪一种？",
       items: [
         {
@@ -167,7 +211,7 @@ export const copy = {
     // Three steps instead of the old "what this is", "who it is for" and the
     // six-slot run of show; the full run of show and the rules are folded below.
     howto: {
-      eyebrow: "§ 02 — 第一次来怎么走",
+      eyebrow: "04 第一次来怎么走",
       title: "三步，不用准备任何东西。",
       steps: [
         { title: "报个名", body: "只要名字和微信号，一分钟填完。报名只是为了知道订几个位子。" },
@@ -180,7 +224,7 @@ export const copy = {
 
 
     who: {
-      eyebrow: "§ 谁适合来",
+      eyebrow: "谁适合来",
       title: "只要你真的在用 AI 做点什么，或者真的想开始。",
       groups: [
         // 2026-11-08: Thursday is about how AI is used in each industry, so the
@@ -199,7 +243,7 @@ export const copy = {
     },
 
     schedule: {
-      eyebrow: "§ 流程",
+      eyebrow: "流程",
       // Kept coarse on purpose: the detailed timings change week to week and
       // the room does not always run them the same way. Only the doors, the
       // start and the hard noon finish are promises.
@@ -229,7 +273,7 @@ export const copy = {
     },
 
     gallery: {
-      eyebrow: "§ 03 — 现场",
+      eyebrow: "现场",
       title: "每一场都留了几张。",
       lede: "这里的照片都转绘过，人物的脸都换掉了。这里是最近一场，点开看那天的全部照片；之前每一场都在下面的完整记录里。",
       archiveCta: "每一场的完整记录",
@@ -369,7 +413,7 @@ export const copy = {
 
 
     rules: {
-      eyebrow: "§ 几条规矩",
+      eyebrow: "几条规矩",
       title: "就这五条。",
       // 2026-11-01：以 /guide「八条约定」为准，这里放最要紧的五条，全文链过去。
       items: [
@@ -383,7 +427,7 @@ export const copy = {
     },
 
     signup: {
-      eyebrow: "§ 报名",
+      eyebrow: "报名",
       title: "报个名，我好知道订几个位子。",
       // Shown instead of the identity fields when this browser has signed up
       // before, so a regular only picks a session.
@@ -746,7 +790,7 @@ export const copy = {
     // NSW Small Business Month 2026: the certificate and thank-you letter. The
     // images are flattened and masked; the copy never names the legal entity.
     thanks: {
-      eyebrow: "§ NSW 小企业月 2026",
+      eyebrow: "NSW 小企业月 2026",
       title: "收到了 NSW 小企业专员的感谢信。",
       lede: "2026 年 10 月，我们作为合作伙伴（Collaboration Partner）参加了 NSW 小企业月。活动结束后，NSW Small Business Commission 寄来了证书和感谢信。",
       certificate: "感谢证书",
@@ -757,7 +801,7 @@ export const copy = {
     },
 
     faq: {
-      eyebrow: "§ 04 — 常见问题",
+      eyebrow: "05 常见问题",
       title: "先回答几个大概率会问的。",
       items: [
         {
@@ -834,7 +878,7 @@ export const copy = {
     },
 
     contact: {
-      eyebrow: "§ 05 — 联系",
+      eyebrow: "06 联系",
       title: "找不到人？加我微信。",
       lede: "场地临时变动、来之前想先问点什么、或者当天在楼下迷路了——扫码直接找我，比发邮件快。",
       caption: "微信扫码加我",
@@ -860,7 +904,7 @@ export const copy = {
         description:
           "10 月 8 日与 15 日，Chatswood，免费。NSW 小企业月官方活动，全程中文，专为做生意的人。现场不推销任何产品或服务。",
       },
-      eyebrow: "§ NSW 小企业月 2026",
+      eyebrow: "NSW 小企业月 2026",
       title: "两个上午，讲 AI 对做生意的人真正有用的部分",
       lede:
         "这是 2026 年 NSW 小企业月（NSW Small Business Month）的官方活动之一，由新南威尔士州政府主办的项目。免费、线下、全程中文。",
@@ -919,7 +963,7 @@ export const copy = {
         description:
           "12 月 10 日及之前的周四免费。但它不是零成本——场地每周有最低消费或场地费，通常一两百澳元。想搭把手的话，入口在这儿。",
       },
-      eyebrow: "§ 开销",
+      eyebrow: "开销",
       title: "到 12 月 10 日，周四免费。但它不是零成本。",
       lede: "先把最要紧的说完：12 月 10 日及之前的周四免费，没有门票；2027 年 2 月 18 日起要买票。这一页不是在卖什么。",
 
@@ -992,7 +1036,7 @@ export const copy = {
         description:
           "悉尼 AI 社群 Vibe Thursday 的成员目录：独立开发者、老板、顾问、自媒体人，各自在做什么、在找什么、能帮什么。按角色和标签（AI Agent、自媒体、出海、电商……）筛选，找合作、找客户、找同行。",
       },
-      eyebrow: "§ 成员",
+      eyebrow: "成员",
       title: "来过的人，和他们在做的事。",
       lede: "以前这些都发在群里，翻两天就没了。现在它们在这儿。没有产品也可以有名片——「想找什么」比「做过什么」更有用。",
       claimCta: "认领我的名片",
@@ -1097,7 +1141,7 @@ export const copy = {
         description:
           "来 Vibe Thursday 的人带着什么问题。报名时写的那句「最想问什么」都挂在这儿——周四之前就能知道该找谁聊。",
       },
-      eyebrow: "§ 码头",
+      eyebrow: "码头",
       title: "大家想问什么。",
       lede: "这儿挂的都是有人真的想问、但周四那一个多小时不一定问得完的东西。看到你答得上来的，当天找他聊十分钟就完了。",
       // 原来这儿写的是「因为我们真的在码头上——35 Wheat Road, Darling Harbour」。
@@ -1251,7 +1295,7 @@ export const copy = {
         description:
           "每一场 Vibe Thursday：那天的照片、那天大家想问什么、那天来了谁。",
       },
-      eyebrow: "§ 场次",
+      eyebrow: "场次",
       title: "每一场，和那天发生的事。",
       lede: "照片、那天挂在码头上的问题、那天来的人——之前它们在三个页面上，现在在一条线上。",
       totals: {
@@ -1306,7 +1350,7 @@ export const copy = {
       // 房间里」，之后是记录。之前第一个时态是 404，「下一场」在站上没有自己
       // 的页面——而搜索引擎和回答引擎恰恰只认「一场一页」（2026-09-18 实测：
       // ChatGPT 转述的是首页正文，Google 的活动结果要求每场有独立地址）。
-      upcomingEyebrow: "§ 下一场",
+      upcomingEyebrow: "下一场",
       upcomingTitle: "{date}，还没到。",
       upcomingLede: "到了那天，这一页会变成「今天来了谁」；现在它是那一场的介绍。时间、地点、流程都在下面，报名在首页。",
       upcomingCta: "报名这一场",
@@ -1350,7 +1394,7 @@ export const copy = {
         title: "作品目录：悉尼 AI 社群成员做的产品 · Vibe Thursday",
         description: "悉尼 Vibe Thursday 成员做的 AI 产品和工具：AI 智能体、自媒体、出海、电商、效率工具……已上线、内测中、已有收入的都在这里，可以按领域和阶段筛选、搜索。",
       },
-      eyebrow: "§ 作品",
+      eyebrow: "作品",
       title: "这些人做出来的东西。",
       lede: "全部来自成员墙上的卡片。顺序跟墙一样——最近来过的在前面，不按做到哪一步排：卡在某个地方往往比已经上线更有的聊。",
       countLabel: "{n} 件",
@@ -1409,7 +1453,7 @@ export const copy = {
         title: "认领名片 · Vibe Thursday",
         description: "报过名就能认领你的成员名片。",
       },
-      eyebrow: "§ 认领",
+      eyebrow: "认领",
       title: "认领你的名片",
       lede: "报过名就能认领。用报名时写的名字和微信号（或邮箱）对一下就行——资料已经按你当时写的内容预填好了，改两个字就能发布。",
       nameLabel: "报名时写的名字",
@@ -1430,7 +1474,7 @@ export const copy = {
 
     editor: {
       meta: { title: "我的名片 · Vibe Thursday" },
-      eyebrow: "§ 我的名片",
+      eyebrow: "我的名片",
       title: "我的名片",
       lede: "下面这些是按你报名时写的内容预填的，改成你想让别人看到的样子。除了名字全都选填，留空就不显示。",
       draftNote: "还没发布，现在只有你自己看得到。",
@@ -1508,7 +1552,7 @@ export const copy = {
 
     checkin: {
       meta: { title: "签到 · Vibe Thursday" },
-      eyebrow: "§ 签到",
+      eyebrow: "签到",
       title: "找到你的名字，点一下。",
       lede: "报了名的人都在这儿。名字一样的，后面带了一句在做什么。",
       count: "已到 {n} 人",
@@ -1566,7 +1610,7 @@ export const copy = {
      */
     feedback: {
       meta: { title: "说两句 · Vibe Thursday" },
-      eyebrow: "§ 说两句",
+      eyebrow: "说两句",
       title: "今天这一场，你觉得怎么样？",
       lede: "六格，都能跳过，一分钟。匿名的——除非你自己在最后写下名字或微信号。",
       closedTitle: "这一场的反馈已经收完了。",
@@ -1610,7 +1654,7 @@ export const copy = {
     go: {
       meta: { title: "本周 · Vibe Thursday" },
       footerLink: "本周",
-      eyebrow: "§ 本周",
+      eyebrow: "本周",
       titleBefore: "这周四见。",
       titleDay: "今天见。",
       titleAfter: "这一场结束了，谢谢来。",
@@ -1668,7 +1712,7 @@ export const copy = {
         title: "更新记录 · Vibe Thursday",
         description: "这个活动每一次变化的记录：换了场地、改了形式、多了什么。像软件更新一样，带版本号。",
       },
-      eyebrow: "§ 更新记录",
+      eyebrow: "更新记录",
       title: "这个活动也有版本号。",
       lede: "它一直在改。换过形式、换过场地、加过东西——下面是每一次改动，最新的在最上面。",
       current: "当前版本",
@@ -1720,7 +1764,7 @@ export const copy = {
     // 只用服务号，不用开放平台网站应用。
     login: {
       meta: { title: "微信登录 / 注册 · Vibe Thursday" },
-      eyebrow: "§ 微信登录 / 注册",
+      eyebrow: "微信登录 / 注册",
       title: "微信登录 / 注册",
       entry: "微信登录 / 注册",
       entryHint: "报过名的自动填好；第一次来，登录后接着往下填。",
@@ -1794,7 +1838,7 @@ export const copy = {
         title: "Build Tuesday · 周二动手局 · Vibe Thursday",
         description: "Build Tuesday 每周二线上，10:30–12:00（悉尼时间）：看 James 用 AI 现场做一个真实的产品，也讲哪些产品能赚钱、为什么。共创会员和导师团参加，没有单次票。Vibe Thursday 的姊妹场。",
       },
-      eyebrow: "§ Build Tuesday · 周二动手局",
+      eyebrow: "Build Tuesday · 周二动手局",
       title: "每周二线上，看 James 用 AI 做一个产品。",
       lede: "一个上午，线上。James 拿一个真实的产品从头做，边做边讲；也讲为什么有的产品能赚钱、有的不能。共创会员和导师团参加。",
       chips: [`每周二 ${TUESDAY_ONLINE.start}–${TUESDAY_ONLINE.end}`, TUESDAY_ONLINE.zh.where, "共创会员参加", "4 周一期"],
@@ -1843,7 +1887,7 @@ export const copy = {
     // 网站两件都做不到：场次只能加不能减，也没有地方看自己报了哪几场。
     my: {
       meta: { title: "我的 · Vibe Thursday" },
-      eyebrow: "§ 我的",
+      eyebrow: "我的",
       title: "报了哪几场、我的名片、我的身份，都在这一页。",
       lede: "填报名时用的名字和微信号，就能看到你报了哪几场，也能改时间、取消、写名片。",
       nameLabel: "名字",
@@ -2024,15 +2068,19 @@ export const copy = {
   en: {
     htmlLang: "en-AU",
     meta: {
-      title: "Vibe Thursday · Sydney's weekly AI meetup",
+      // 2026-12-04: "sydney ai meetup" is what people type (live check: not in
+      // Google's first 20 for it, while the Luma listing ranked #4), and from
+      // February the mornings are open to English speakers (James 2026-12-03).
+      title: "Vibe Thursday · Sydney AI Meetup · Thursday mornings",
       description:
-        "Sydney's most popular in-person AI meetup for Chinese-speaking builders: every Thursday at 10:30am in Chatswood since August 2026. A table of people who build things, talking about what they are doing with AI and where they are stuck. Show something if you want to, or just listen.",
+        "A weekly in-person AI meetup in Sydney since August 2026, on Thursday mornings: Chinese-speaking business owners and builders talking over coffee about how they use AI and where they are stuck. English speakers welcome. Ticketed from 18 February 2027.",
     },
 
     nav: {
       brand: "Vibe Thursday",
       cta: "Join Thursday",
       ctaTuesday: "Join Tuesday",
+      ctaTickets: "Tickets",
       my: "Mine",
       members: "Members",
       wharf: "The Wharf",
@@ -2084,10 +2132,47 @@ export const copy = {
       cta: "Sign up for the next one",
       stickyLabel: "Thursday mornings · free",
       sceneAlt: "A Thursday morning: a long table, laptops open (redrawn from a photo, faces replaced)",
+      titleLine: "Vibe Thursday",
+      inkLine: "Sydney's AI morning, every Thursday.",
+      ledePre: "People who run businesses and build things, ",
+      ledeMark: "talking over coffee about how they use AI",
+      ledePost: ". Only want to listen? Also fine.",
+      ticketButton: "Tickets from 18 Feb",
+    },
+
+    live: {
+      eyebrow: "01 The room",
+      titleLine: "Every morning left a few pictures.",
+      inkLine: "Faces redrawn by hand.",
+      stats: { sessions: "Thursdays so far", cards: "member cards", questions: "questions on the Wharf" },
+    },
+
+    tickets: {
+      eyebrow: "Tickets",
+      titleLine: "From 18 February, Thursdays are ticketed.",
+      inkLine: "One ticket, one drink, one snack.",
+      points: [
+        { title: "A$39", body: "Includes a drink and a snack. Time and place as on the ticket page." },
+        { title: "Just an email", body: "Bought on a ticketing site with your email. No account." },
+        { title: "Refund or transfer", body: "Full refund up to 7 days before; inside 7 days, transfer it to someone." },
+      ],
+      refundLink: "Refund policy",
+      stickyLabel: "Thursdays from 18 Feb",
+    },
+
+    value: {
+      eyebrow: "02 What you get",
+      titleLine: "No lectures, no selling.",
+      inkLine: "Just how AI is used in real work.",
+      items: [
+        { title: "Meet people doing things", body: "When it comes round, say what line of work you're in. Want to work together? Talk after.", scene: "scene-3" },
+        { title: "Hear real use", body: "Two or three members share each morning: the situation and the result. No tech deep-dives.", scene: "scene-4" },
+        { title: "Bring a question", body: "Ask about wherever you're stuck. Before we wrap up, everyone names one thing they want AI to do for them.", scene: "scene-2" },
+      ],
     },
 
     paths: {
-      eyebrow: "§ 01 — Four ways in",
+      eyebrow: "03 Four ways in",
       title: "Which one are you?",
       items: [
         {
@@ -2130,7 +2215,7 @@ export const copy = {
     },
 
     howto: {
-      eyebrow: "§ 02 — Your first time",
+      eyebrow: "04 Your first time",
       title: "Three steps. Nothing to prepare.",
       steps: [
         { title: "Sign up", body: "Just your name and WeChat ID, about a minute. It only tells us how many seats to book." },
@@ -2143,7 +2228,7 @@ export const copy = {
 
 
     who: {
-      eyebrow: "§ Who it is for",
+      eyebrow: "Who it is for",
       title: "Anyone actually building with AI, or seriously about to start.",
       groups: [
         "Business owners who want AI to bring in customers or save staff time — hospitality, property, e-commerce, trade, any industry",
@@ -2159,7 +2244,7 @@ export const copy = {
     },
 
     schedule: {
-      eyebrow: "§ Run of show",
+      eyebrow: "Run of show",
       // Kept coarse on purpose, mirroring zh: only the doors, the start and
       // the noon finish are promises.
       title: "Roughly how the morning goes.",
@@ -2188,7 +2273,7 @@ export const copy = {
     },
 
     gallery: {
-      eyebrow: "§ 03 — The room",
+      eyebrow: "The room",
       title: "A few shots from every session.",
       lede: "The photos here are redrawn, with faces replaced, to protect the people who came. This is the latest session — open it for everything from that morning; every earlier one is in the full record below.",
       archiveCta: "The full record of each session",
@@ -2320,7 +2405,7 @@ export const copy = {
 
 
     rules: {
-      eyebrow: "§ House rules",
+      eyebrow: "House rules",
       title: "All five of them.",
       items: [
         "10 December is free: signing up is only so we know how many chairs, and you order a drink or something to eat at the venue. From 18 February 2027 you need a ticket, which includes one drink and a snack.",
@@ -2333,7 +2418,7 @@ export const copy = {
     },
 
     signup: {
-      eyebrow: "§ Sign up",
+      eyebrow: "Sign up",
       title: "Sign up so I know how many seats to book.",
       coach: {
         coachNote: "Only pressing it sends this line to DeepSeek for one follow-up question.",
@@ -2596,7 +2681,7 @@ export const copy = {
     },
 
     thanks: {
-      eyebrow: "§ NSW Small Business Month 2026",
+      eyebrow: "NSW Small Business Month 2026",
       title: "A thank-you from the NSW Small Business Commissioner.",
       lede: "In October 2026 we took part in NSW Small Business Month as a Collaboration Partner. Afterwards the NSW Small Business Commission sent us a certificate and a letter.",
       certificate: "Certificate of Appreciation",
@@ -2607,7 +2692,7 @@ export const copy = {
     },
 
     faq: {
-      eyebrow: "§ 04 — Questions",
+      eyebrow: "05 Questions",
       title: "The ones people ask first.",
       items: [
         {
@@ -2684,7 +2769,7 @@ export const copy = {
     },
 
     contact: {
-      eyebrow: "§ 05 — Contact",
+      eyebrow: "06 Contact",
       title: "Can't find us? Add me on WeChat.",
       lede: "Venue changes, questions before you come, or you're lost downstairs on the day — scan and message me directly. Faster than email.",
       caption: "Scan with WeChat",
@@ -2700,7 +2785,7 @@ export const copy = {
         description:
           "8 and 15 October, Chatswood, free. An official NSW Small Business Month event, run in Mandarin, for people who run a business. Nothing is sold.",
       },
-      eyebrow: "§ NSW Small Business Month 2026",
+      eyebrow: "NSW Small Business Month 2026",
       title: "Two mornings on the part of AI that is useful if you run a business",
       lede:
         "These are official events of NSW Small Business Month 2026, a program run by the NSW Government. Free, in person, and run in Mandarin.",
@@ -2759,7 +2844,7 @@ export const copy = {
         description:
           "Thursdays up to 10 December are free. They are not costless though — a venue charges a minimum spend or a room fee each week, usually a hundred or two. If you ever want to help carry that, this is where.",
       },
-      eyebrow: "§ Costs",
+      eyebrow: "Costs",
       title: "Free up to 10 December. Not costless.",
       lede: "The important part first: Thursdays up to 10 December are free, with no ticket. From 18 February 2027 you need one. This page is not selling anything.",
 
@@ -2825,7 +2910,7 @@ export const copy = {
         description:
           "The member directory of Vibe Thursday, a Sydney AI community: indie builders, business owners, advisors and creators — what each is working on, looking for and can help with. Filter by role and tag (AI agents, content, going global, e-commerce) to find partners, customers and peers.",
       },
-      eyebrow: "§ Members",
+      eyebrow: "Members",
       title: "Who comes, and what they are working on.",
       lede: "This all used to live in a WeChat group and vanish within days. Now it is here. You do not need a product to have a card — what you are looking for is more useful than what you have shipped.",
       claimCta: "Claim my card",
@@ -2906,7 +2991,7 @@ export const copy = {
         description:
           "What people are bringing to Vibe Thursday. The one line everyone writes on the sign-up form — what they most want to ask — all in one place, so you know who to talk to before Thursday.",
       },
-      eyebrow: "§ The Wharf",
+      eyebrow: "The Wharf",
       title: "What people are asking.",
       lede: "Things somebody genuinely wants to ask, and that one morning on a Thursday will not always get to. See one you can answer, and Thursday is ten minutes with that person.",
       place: "Down the wharf for a serve of chips.",
@@ -3006,7 +3091,7 @@ export const copy = {
         description:
           "Every Vibe Thursday: the photos from that morning, what people wanted to ask, and who was there.",
       },
-      eyebrow: "§ Sessions",
+      eyebrow: "Sessions",
       title: "Every session, and what happened.",
       lede: "The photos, the questions that were on the Wharf that week, and who came. They used to live on three different pages.",
       totals: {
@@ -3046,7 +3131,7 @@ export const copy = {
       detailCta: "This session’s page →",
       backToArchive: "← All sessions",
       detailDescription: "{title}: who was there, the photos and the questions from that morning.",
-      upcomingEyebrow: "§ Next session",
+      upcomingEyebrow: "Next session",
       upcomingTitle: "{date}. Not yet.",
       upcomingLede: "On the day this page becomes \"who is here today\"; until then it is that session's introduction. Time, place and run of show are below; sign up on the home page.",
       upcomingCta: "Sign up for this one",
@@ -3080,7 +3165,7 @@ export const copy = {
         title: "Works directory: products built by a Sydney AI community · Vibe Thursday",
         description: "AI products and tools built by people at Vibe Thursday in Sydney: agents, content tools, going global, e-commerce, productivity — shipped, in beta or already earning, filterable by field and stage, and searchable.",
       },
-      eyebrow: "§ Works",
+      eyebrow: "Works",
       title: "What this room has built.",
       lede: "All of it comes off the member wall. Ordered the way the wall is — most recently around first — and not by how far along it is: being stuck somewhere is usually the more interesting conversation.",
       countLabel: "{n}",
@@ -3136,7 +3221,7 @@ export const copy = {
         title: "Claim your card · Vibe Thursday",
         description: "Sign up once and your member card is waiting for you.",
       },
-      eyebrow: "§ Claim",
+      eyebrow: "Claim",
       title: "Claim your card",
       lede: "If you have signed up before, it is already yours. Match the name and email (or WeChat ID) you used — the card is prefilled from what you wrote then, so it is a two-word edit away from being ready.",
       nameLabel: "The name you signed up with",
@@ -3157,7 +3242,7 @@ export const copy = {
 
     editor: {
       meta: { title: "My card · Vibe Thursday" },
-      eyebrow: "§ My card",
+      eyebrow: "My card",
       title: "My card",
       lede: "This is prefilled from what you wrote when you signed up. Make it say what you want people to see. Everything except your name is optional; anything left blank is simply not shown.",
       draftNote: "Not published yet — only you can see this.",
@@ -3227,7 +3312,7 @@ export const copy = {
 
     checkin: {
       meta: { title: "Check in · Vibe Thursday" },
-      eyebrow: "§ Check in",
+      eyebrow: "Check in",
       title: "Find your name and tap it.",
       lede: "Everyone who signed up is here. Where two people share a name, a few words on what they are building tells them apart.",
       count: "{n} here so far",
@@ -3273,7 +3358,7 @@ export const copy = {
 
     feedback: {
       meta: { title: "Say something · Vibe Thursday" },
-      eyebrow: "§ Feedback",
+      eyebrow: "Feedback",
       title: "How was this one?",
       lede: "Six boxes, all skippable, about a minute. Anonymous — unless you put your name or WeChat ID in the last two.",
       closedTitle: "Feedback for this session has closed.",
@@ -3313,7 +3398,7 @@ export const copy = {
     go: {
       meta: { title: "This week · Vibe Thursday" },
       footerLink: "This week",
-      eyebrow: "§ This week",
+      eyebrow: "This week",
       titleBefore: "See you Thursday.",
       titleDay: "See you today.",
       titleAfter: "That one is done — thanks for coming.",
@@ -3357,7 +3442,7 @@ export const copy = {
         title: "Changelog · Vibe Thursday",
         description: "Every change to this meetup: the venue, the format, whatever was added. Versioned, like software.",
       },
-      eyebrow: "§ Changelog",
+      eyebrow: "Changelog",
       title: "This meetup has version numbers.",
       lede: "It keeps changing — the format, the room, the things it does. Here is every change, newest first. This tracks the meetup itself, not the website's commits.",
       current: "Running now",
@@ -3404,7 +3489,7 @@ export const copy = {
 
     login: {
       meta: { title: "Continue with WeChat · Vibe Thursday" },
-      eyebrow: "§ Continue with WeChat",
+      eyebrow: "Continue with WeChat",
       title: "Continue with WeChat",
       entry: "Continue with WeChat",
       entryHint: "Signed up before? It fills itself in. First time? Log in, then keep going below.",
@@ -3473,7 +3558,7 @@ export const copy = {
         title: "Build Tuesday · Vibe Thursday",
         description: "Build Tuesday, online every Tuesday, 10:30–12:00 Sydney time: watch James build a real product live with AI, and hear which products make money and why. For co-creator members and mentors; no single tickets. A sister session of Vibe Thursday.",
       },
-      eyebrow: "§ Build Tuesday",
+      eyebrow: "Build Tuesday",
       title: "Every Tuesday, online: watch James build a product with AI.",
       lede: "One morning, online. James builds a real product from scratch and talks through it as he goes, and why some products make money and others do not. For co-creator members and mentors.",
       chips: [`Tuesdays ${TUESDAY_ONLINE.start}–${TUESDAY_ONLINE.end}`, TUESDAY_ONLINE.en.where, "For members", "Four weeks a block"],
@@ -3518,7 +3603,7 @@ export const copy = {
 
     my: {
       meta: { title: "Mine · Vibe Thursday" },
-      eyebrow: "§ Mine",
+      eyebrow: "Mine",
       title: "Your sign-ups, your card and who you are here, on one page.",
       lede: "Enter the name and WeChat ID you signed up with to see your sessions, change or cancel them, and write your card.",
       nameLabel: "Name",

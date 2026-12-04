@@ -136,7 +136,10 @@ test("the home page's section numbers are 01..N with no gaps or repeats", () => 
 
     const walk = (value: unknown): void => {
       if (typeof value === "string") {
-        const match = value.match(/^§ (\d+) —/);
+        // 2026-12-04 (Paper & Ink redesign): section labels are "01 现场",
+        // a two-digit number then a space, no "§ … —". Only 01–09, so dates
+        // like "12 月 10 日" are not read as section numbers.
+        const match = value.match(/^(0[1-9]) [^\d]/);
         if (match) found.push(Number(match[1]));
       } else if (Array.isArray(value)) value.forEach(walk);
       else if (value && typeof value === "object") Object.values(value).forEach(walk);

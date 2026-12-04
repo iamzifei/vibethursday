@@ -18,6 +18,7 @@ import type { ProgressEntry, ProgressInput } from "./progress.ts";
 import type { DeskRow } from "./desk.ts";
 import type { OwnerLeadRecord } from "./owner-lead.ts";
 import type { PersonRoleKind } from "./person-roles.ts";
+import { emptyTrialRecord, TRIAL_THURSDAYS, type TrialCounts, type TrialRecord } from "./trial.ts";
 
 /**
  * The SQL list of orders that make a 共创会员 for a year
@@ -943,6 +944,28 @@ export function ensureSchema(): Promise<void> {
     await pool.query(
       `ALTER TABLE person_roles DROP CONSTRAINT IF EXISTS person_roles_role_check, ADD CONSTRAINT person_roles_role_check CHECK (role IN ('builder', 'mentor', 'volunteer', 'assistant'))`,
     );
+
+    // ── The ticketed trial Thursdays (2026-12-04, trial.ts) ──────────
+    // What the organiser types in by hand for each of the four: tickets per
+    // outside platform, refunds, the hand count of the room, how many lines
+    // went into the need ledger, the review, and who was on the door. NULL
+    // counts mean "not entered yet", never zero. Everything else on
+    // /admin/trial is counted from checkins, feedback and the /admin/tag notes.
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS trial_sessions (
+        session             date PRIMARY KEY,
+        tickets_humanitix   integer CHECK (tickets_humanitix >= 0),
+        tickets_luma        integer CHECK (tickets_luma >= 0),
+        tickets_eventbrite  integer CHECK (tickets_eventbrite >= 0),
+        tickets_other       integer CHECK (tickets_other >= 0),
+        refunds             integer CHECK (refunds >= 0),
+        headcount           integer CHECK (headcount >= 0),
+        needs_logged        integer CHECK (needs_logged >= 0),
+        review_note         text,
+        volunteer_ids       bigint[] NOT NULL DEFAULT '{}',
+        updated_at          timestamptz NOT NULL DEFAULT now()
+      )
+    `);
   })().catch((error) => {
     // Clear the cache so a transient failure (database still booting) is
     // retried on the next request instead of being remembered forever.
@@ -5913,4 +5936,107 @@ export async function clearFeeHold(session: string, signupId: string): Promise<v
     `UPDATE session_fees SET hold_until = NULL WHERE session = $1::date AND signup_id = $2::bigint AND status = 'pending'`,
     [session, signupId],
   );
+}
+
+
+/* ── The ticketed trial Thursdays (2026-12-04, trial.ts) ────────────────── */
+
+type TrialRow = {
+  session: string;
+  tickets_humanitix: number | null;
+  tickets_luma: number | null;
+  tickets_eventbrite: number | null;
+  tickets_other: number | null;
+  refunds: number | null;
+  headcount: number | null;
+  needs_logged: number | null;
+  review_note: string | null;
+  volunteer_ids: string[];
+};
+
+/** What has been typed in for each trial Thursday; an empty record for any not yet saved. */
+export async function getTrialRecords(sessions: readonly string[] = TRIAL_THURSDAYS): Promise<TrialRecord[]> {
+  await ensureSchema();
+  const result = await getPool().query<TrialRow>(
+    `SELECT to_char(session, 'YYYY-MM-DD') AS session, tickets_humanitix, tickets_luma, tickets_eventbrite, tickets_other,
+            refunds, headcount, needs_logged, review_note,
+            COALESCE((SELECT array_agg(x::text) FROM unnest(volunteer_ids) AS x), '{}') AS volunteer_ids
+       FROM trial_sessions
+      WHERE session = ANY($1::date[])`,
+    [sessions],
+  );
+  const saved = new Map(result.rows.map((row) => [row.session, row]));
+  return sessions.map((session) => {
+    const row = saved.get(session);
+    if (!row) return emptyTrialRecord(session);
+    return {
+      session,
+      tickets: { humanitix: row.tickets_humanitix, luma: row.tickets_luma, eventbrite: row.tickets_eventbrite, other: row.tickets_other },
+      refunds: row.refunds,
+      headcount: row.headcount,
+      needsLogged: row.needs_logged,
+      reviewNote: row.review_note,
+      volunteerIds: row.volunteer_ids,
+    };
+  });
+}
+
+/** Saves the whole form for one trial Thursday: last save wins, as with every admin form. */
+export async function saveTrialRecord(record: TrialRecord): Promise<void> {
+  await ensureSchema();
+  await getPool().query(
+    `INSERT INTO trial_sessions (session, tickets_humanitix, tickets_luma, tickets_eventbrite, tickets_other,
+                                 refunds, headcount, needs_logged, review_note, volunteer_ids)
+     VALUES ($1::date, $2, $3, $4, $5, $6, $7, $8, $9, $10::bigint[])
+     ON CONFLICT (session) DO UPDATE SET
+       tickets_humanitix = EXCLUDED.tickets_humanitix, tickets_luma = EXCLUDED.tickets_luma,
+       tickets_eventbrite = EXCLUDED.tickets_eventbrite, tickets_other = EXCLUDED.tickets_other,
+       refunds = EXCLUDED.refunds, headcount = EXCLUDED.headcount, needs_logged = EXCLUDED.needs_logged,
+       review_note = EXCLUDED.review_note, volunteer_ids = EXCLUDED.volunteer_ids, updated_at = now()`,
+    [
+      record.session,
+      record.tickets.humanitix,
+      record.tickets.luma,
+      record.tickets.eventbrite,
+      record.tickets.other,
+      record.refunds,
+      record.headcount,
+      record.needsLogged,
+      record.reviewNote,
+      record.volunteerIds,
+    ],
+  );
+}
+
+/**
+ * What the site itself recorded on each of `sessions`, in one query. See
+ * `TrialCounts` for what each number counts. "Returning" asks for an earlier
+ * check-in or an earlier booked session, because the first sessions predate
+ * check-ins and a booking was all that was kept.
+ */
+export async function getTrialCounts(sessions: readonly string[] = TRIAL_THURSDAYS): Promise<Map<string, TrialCounts>> {
+  await ensureSchema();
+  const result = await getPool().query<{ session: string } & Record<keyof TrialCounts, number>>(
+    `SELECT to_char(s.session, 'YYYY-MM-DD') AS session,
+            (SELECT count(*) FROM checkins c WHERE c.session = s.session)::int AS "checkedIn",
+            (SELECT count(*) FROM checkins c
+               JOIN signups g ON g.id = c.signup_id
+               LEFT JOIN person_profiles p ON p.signup_id = g.id
+              WHERE c.session = s.session
+                AND COALESCE(nullif(btrim(p.industry), ''), nullif(btrim(g.industry), '')) IS NOT NULL)::int AS "saidIndustry",
+            (SELECT count(*) FROM person_session_notes n WHERE n.session = s.session AND btrim(n.note) <> '')::int AS "sessionNotes",
+            (SELECT count(*) FROM feedback f WHERE f.session = s.session)::int AS feedback,
+            (SELECT count(*) FROM feedback f WHERE f.session = s.session AND f.wants_call)::int AS "wantsCall",
+            (SELECT count(*) FROM checkins c
+               JOIN signups g ON g.id = c.signup_id
+              WHERE c.session = s.session
+                AND (EXISTS (SELECT 1 FROM checkins e WHERE e.signup_id = c.signup_id AND e.session < s.session)
+                     OR EXISTS (SELECT 1 FROM unnest(g.sessions) AS x WHERE x < s.session)))::int AS returning,
+            (SELECT count(*) FROM checkins c
+               JOIN signups g ON g.id = c.signup_id
+              WHERE c.session = s.session AND g.lang = 'en')::int AS english
+       FROM unnest($1::date[]) AS s(session)`,
+    [sessions],
+  );
+  return new Map(result.rows.map(({ session, ...counts }) => [session, counts]));
 }

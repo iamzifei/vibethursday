@@ -7,7 +7,7 @@
 一群在做东西的人围一张桌子喝咖啡，聊各自在用 AI 干什么、卡在哪。不是分享会，
 没人讲课。这个仓库是它的站点：[vibethursday.com](https://vibethursday.com)
 
-活动本身免费，不卖票，也没有会员费。
+2026 年 12 月 10 日之前免费；2027 年 2 月 18 日起每周四买票参加（在购票网站买），没有会员费。
 
 **这个仓库里有两样东西**：网站的代码，和一套[办活动的方法](#顺便一套办活动的方法)——
 后者跟这个活动无关也能用。
@@ -36,13 +36,13 @@
 - **能不用客户端 JS 的地方都没用。** 相册的堆叠和展开是 `<details>`，没有一行脚本；
   报名表是个 client component（要做 Turnstile 和「这个浏览器来过」的记忆），其余页面
   基本是静态渲染的 HTML
-- **没有 webfont。** 全系统字体栈，中文优先，省掉一次字体加载抖动
+- **几乎没有 webfont。** 中文和正文全用系统字体栈；只有标题第二行的西文墨水体（Instrument Serif 斜体，16 KB）自托管
 - **没有第三方统计、没有 cookie 横幅**
 
 ## 技术栈
 
 Next.js 16（App Router）· React 19 · Postgres（`pg`，不用 ORM）· Tailwind v4 ·
-Cloudflare Turnstile · 部署在 Zeabur。
+Cloudflare Turnstile · 部署在自管的 Coolify（推到 master 自动上线）。
 
 测试用 Node 内置 runner，零新依赖。
 

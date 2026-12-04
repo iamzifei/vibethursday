@@ -115,7 +115,7 @@ export default async function JoinPage({ searchParams }: PageProps) {
             {order ? (
               <>
                 <div className="stack-3">
-                  <span className="eyebrow">§ {MEMBERSHIP.title}</span>
+                  <span className="eyebrow">{MEMBERSHIP.title}</span>
                   <h1>{order.status === "paid" ? `${order.name}，欢迎加入！` : "最后一步：付款"}</h1>
                 </div>
                 {order.status === "paid" ? (
@@ -167,7 +167,7 @@ export default async function JoinPage({ searchParams }: PageProps) {
                     room looks like and what people said — the proof is there
                     for whoever scrolls, the form never waits behind it. */}
                 <div className="stack-3">
-                  <span className="eyebrow">§ {MEMBERSHIP.title}</span>
+                  <span className="eyebrow">{MEMBERSHIP.title}</span>
                   <h1>4 个周二，看 James 用 AI 做出一个产品。</h1>
                   <p className="body-lg" style={{ margin: 0 }}>{MEMBERSHIP.priceLabel} 一期 {MEMBERSHIP.weeks} 周，刷卡一次付清，之后不会再扣款。</p>
                   <p className="body" style={{ margin: 0 }}>

@@ -144,6 +144,25 @@
   --chip-subtle: rgba(255, 201, 61, 0.09);
   --chip-muted: rgba(255, 201, 61, 0.24);
   --gull: #ef4a2e;
+
+  /* ── Paper & Ink layer (2026-12-04) ─────────────────────────────────
+     The layout language of the Paper & Ink design system — a two-line
+     headline whose second line is "written in ink", highlighter bands inside
+     sentences, hand-drawn underlines, numbered sections, one motion curve —
+     drawn in Vibe Thursday's own colours (James 12-04: keep the site's
+     theme palette). So the "paper" here is the dark ink ground, and the pen
+     colour is the lime:
+       --brand   fills that carry no text: dots, underlines, arrows
+       --mark    the highlighter band behind words (text stays --fg1)
+       --font-serif  the ink line. Latin: Instrument Serif italic, self-hosted
+                 (OFL, 16 KB); Chinese: the system Song face, no download. */
+  --brand: var(--accent);
+  --mark: rgba(198, 255, 61, 0.26);
+  --font-serif: "Instrument Serif", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-pop: cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  /* Stagger index for .write lines; set per element inline. */
+  --i: 0;
 }
 
 /* =============================================================================
@@ -5795,3 +5814,207 @@ h4, .h4 { font-size: var(--text-lg); font-weight: var(--weight-semibold); line-h
   font-size: var(--text-xs); text-align: center; pointer-events: none;
 }
 .grid-tool__steps { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--space-2); color: var(--fg2); }
+
+/* =============================================================================
+   Paper & Ink layer (2026-12-04)
+   =============================================================================
+   The Paper & Ink design system's signatures, in Vibe Thursday's colours:
+
+     .ink-line    the second line of a headline, "written in ink" (serif)
+     .write       a line that appears the way handwriting does, left to right
+     .mark        a highlighter band brushed across words as they scroll in
+     .scribble    a hand-drawn lime underline under one word
+     .eyebrow     numbered section label with a short rule that draws itself
+     .reveal      a block that rises as it scrolls into view
+     .ink-bloom   a picture that spreads in like ink on wet paper
+
+   Every one of these is CSS only. Scroll-linked ones use
+   `animation-timeline: view()` inside @supports, so a browser without it
+   (and WeChat's older WebView) simply shows the final state: no animation is
+   ever a precondition for seeing content. Only opacity, transform, clip-path,
+   filter and background-size move — nothing that triggers layout.
+============================================================================= */
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+/* ── Headline: fact on the first line, ink on the second ───────────── */
+.pi-title {
+  margin: 0;
+  font-size: clamp(2.375rem, 6.4vw, 3.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: var(--weight-semibold);
+  color: var(--fg1);
+}
+.pi-title > span { display: block; }
+/* Chinese breaks only at punctuation and spaces in a headline, so "疯狂星期四"
+   never splits across lines. A run too long for the line still wraps (body
+   sets overflow-wrap: break-word). */
+.pi-title, .pi-h2 { word-break: keep-all; }
+@media (max-width: 480px) { .pi-title { font-size: clamp(2rem, 8.6vw, 2.5rem); } }
+.pi-h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5.6vw, 2.75rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  font-weight: var(--weight-semibold);
+}
+.pi-h2 > span { display: block; }
+.ink-line {
+  font-family: var(--font-serif);
+  /* Chinese has no true italic: a slanted Song face is a synthesised
+     oblique and reads as a rendering error. Only Latin is set italic. */
+  font-style: normal;
+  font-weight: 700;
+  color: var(--fg1);
+  letter-spacing: -0.01em;
+}
+/* Latin serif is drawn larger than its x-height suggests next to CJK. */
+:lang(en) .ink-line { font-style: italic; font-weight: 400; font-size: 1.08em; letter-spacing: -0.02em; }
+
+/* ── Handwriting reveal (load) ─────────────────────────────────────── */
+.write {
+  clip-path: inset(0 100% 0 0);
+  filter: blur(4px);
+  animation: pi-write 1.1s var(--ease-spring) forwards;
+  animation-delay: calc(var(--i, 0) * 160ms + 80ms);
+}
+@keyframes pi-write {
+  to { clip-path: inset(0 -2% 0 0); filter: none; }
+}
+
+/* ── Highlighter ───────────────────────────────────────────────────── */
+.mark {
+  background-image: linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat;
+  background-position: 0 85%;
+  background-size: 100% 0.5em;
+  padding-inline: 0.08em;
+  color: var(--fg1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.mark--now { background-size: 0 0.5em; animation: pi-brush 0.9s var(--ease-spring) 0.9s forwards; }
+@keyframes pi-brush { to { background-size: 100% 0.5em; } }
+
+/* ── Hand-drawn underline under one word ───────────────────────────── */
+.scribble {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C30 2 60 9 118 4' stroke='%23c6ff3d' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") 0 100% / 0 0.32em no-repeat;
+  padding-bottom: 0.12em;
+  animation: pi-scribble 0.8s var(--ease-spring) 1.3s forwards;
+}
+@keyframes pi-scribble { to { background-size: 100% 0.32em; } }
+
+/* ── Numbered section label with a rule that draws itself ──────────── */
+.eyebrow--pi { display: inline-flex; align-items: center; gap: var(--space-3); text-transform: none; letter-spacing: 0.02em; }
+.eyebrow--pi::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+}
+
+/* ── Pictures that spread in like ink ──────────────────────────────── */
+.ink-bloom { border-radius: var(--radius-xl); overflow: hidden; }
+
+/* ── Value cards, stats, photo mosaic ──────────────────────────────── */
+.pi-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-3); }
+.pi-card {
+  background: var(--bg-secondary);
+  border-radius: 28px;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.pi-card:hover { transform: translateY(-3px); }
+.pi-card__num { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--spark); }
+.pi-card h3 { font-size: var(--text-lg); font-weight: var(--weight-semibold); margin: 0; color: var(--fg1); }
+.pi-card p { font-size: var(--text-base); line-height: 1.55; }
+.pi-card__img { margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) var(--space-2); border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 10; }
+.pi-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.pi-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); border-top: 1px solid var(--border-default); padding-top: var(--space-4); }
+.pi-stat__value { display: block; font-size: clamp(1.75rem, 7vw, 2.75rem); font-weight: var(--weight-semibold); letter-spacing: -0.03em; color: var(--fg1); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pi-stats > div { display: flex; flex-direction: column-reverse; }
+.pi-stat__label { display: block; font-size: var(--text-sm); color: var(--fg3); margin-top: var(--space-1); }
+
+.pi-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.pi-mosaic > a, .pi-mosaic > figure { margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; display: block; background: var(--bg-secondary); }
+.pi-mosaic > :first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.pi-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms var(--ease-spring); }
+.pi-mosaic a:hover img { transform: scale(1.03); }
+@media (min-width: 48rem) {
+  .pi-mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pi-mosaic > :first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+}
+
+/* ── Hero, Paper & Ink version ─────────────────────────────────────── */
+.hero--pi::before { display: none; }
+.hero--pi .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.hero--pi .hero__visual { margin-top: var(--space-4); }
+.btn__tag {
+  display: inline-block;
+  margin-inline-start: var(--space-2);
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--bg-tertiary);
+  color: var(--fg1);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.btn--primary .btn__tag { background: rgba(10, 11, 13, 0.14); color: var(--accent-contrast); }
+
+/* Section rhythm: more air, a hairline between. */
+.section--pi { padding-block: clamp(72px, 11vw, 140px); }
+
+/* ── Scroll-linked motion (progressive) ────────────────────────────── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: pi-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes pi-rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: none; }
+    }
+    .mark--scroll {
+      background-size: 0 0.5em;
+      animation: pi-brush linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 40%;
+    }
+    .eyebrow--pi::after {
+      animation: pi-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 80%;
+    }
+    @keyframes pi-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .ink-bloom {
+      animation: pi-bloom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    @keyframes pi-bloom {
+      from { clip-path: circle(12% at 50% 60%); filter: saturate(0.2) blur(6px); }
+      to { clip-path: circle(110% at 50% 60%); filter: none; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .write { clip-path: none; filter: none; animation: none; }
+  .mark--now { background-size: 100% 0.5em; animation: none; }
+  .scribble { background-size: 100% 0.32em; animation: none; }
+}

@@ -65,7 +65,7 @@ export default async function TuesdayPayPage({ searchParams }: PageProps) {
                 {/* Straight from checking in at the door (2026-11-02). */}
                 {params.in === "1" && <p className="alert" role="status">✓ 已签到。还差门票，付完就好。</p>}
                 <div className="stack-3">
-                  <span className="eyebrow">§ Build Tuesday · {formatSession(fee.session, "zh")}</span>
+                  <span className="eyebrow">Build Tuesday · {formatSession(fee.session, "zh")}</span>
                   <h1>
                     {lapsed
                       ? "超时没付，位子已经释放"

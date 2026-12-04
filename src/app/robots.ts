@@ -48,6 +48,13 @@ export default function robots(): MetadataRoute.Robots {
         // A speaker's hand-in page (2026-11-19): one person's link, nothing to index.
         "/speak/",
         "/api/",
+        // Filtered views of the member wall and the works directory
+        // (2026-12-04). Every combination of tag, role, field and stage is its
+        // own URL, each already noindex — but Search Console showed Google
+        // spending its visits on them (they were the referring pages for the
+        // home page). The unfiltered /members and /works stay crawlable.
+        "/members?*tag=", "/members?*role=", "/members?*who=", "/members?*works=",
+        "/works?*field=", "/works?*stage=",
       ],
     },
     sitemap: `${siteUrl()}/sitemap.xml`,

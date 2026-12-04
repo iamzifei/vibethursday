@@ -72,6 +72,15 @@ export type Release = {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: "5.17",
+    date: "2026-12-04",
+    kind: "minor",
+    scope: "site",
+    zh: "网站改版：标题改成两行，第二行像手写；句子里加了荧光笔；首页先放现场照片和几个能查的数，再讲来了能得到什么。12 月 10 日之后，首页报名表的位置换成买票。",
+    en: "A redesign: headlines in two lines, the second as if written by hand; highlighter marks inside sentences; the home page leads with pictures of the room and a few countable numbers, then what you get from a morning. After 10 December the sign-up form on the home page gives way to tickets.",
+    link: { href: "/", zh: "首页 →", en: "Home →" },
+  },
+  {
     version: "5.16",
     date: "2026-12-03",
     kind: "minor",

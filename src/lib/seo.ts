@@ -254,6 +254,10 @@ export function eventJsonLd(
     eventAttendanceMode: online ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
     location: online ? { "@type": "VirtualLocation", url: `${base}/tuesday${langQuery(lang)}` } : place(),
     organizer: organizer(),
+    // Search Console flags every Event without a performer (2026-12-04,
+    // URL inspection on / and /sessions/*). The morning has no single act:
+    // the people who run it are the honest answer.
+    performer: organizer(),
     // A paid Build Tuesday (2026-10-14) says so. The price is the one the
     // page shows, before GST (2026-11-02): structured data must match it.
     isAccessibleForFree: !online && feeFor(isoDate) === null,

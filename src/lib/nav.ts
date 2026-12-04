@@ -67,9 +67,12 @@ export const NAV_CTA_TUESDAY = { href: "/tuesday#signup", label: "ctaTuesday" } 
  * "sign up for Thursday", so someone reading about Tuesday had to scroll past
  * the button to find Tuesday's form. On /tuesday and below it now goes there.
  */
-export function navCtaFor(path: string): { href: string; label: "cta" | "ctaTuesday" } {
+export function navCtaFor(path: string, ticketsOnly = false): { href: string; label: "cta" | "ctaTuesday" | "ctaTickets" } {
   const tuesday = path === "/tuesday" || path.startsWith("/tuesday/");
-  return tuesday ? { ...NAV_CTA_TUESDAY } : { ...NAV_CTA };
+  if (tuesday) return { ...NAV_CTA_TUESDAY };
+  // Once no free Thursday is open (after LAST_OPEN_THURSDAY), the home page
+  // has no form: its place is the ticket section (2026-12-04).
+  return ticketsOnly ? { href: "/#tickets", label: "ctaTickets" } : { ...NAV_CTA };
 }
 
 /**

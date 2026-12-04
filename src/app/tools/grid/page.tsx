@@ -26,7 +26,7 @@ export default function GridToolPage() {
         <section className="section">
           <div className="shell stack-8" style={{ maxWidth: "560px" }}>
             <div className="stack-3">
-              <span className="eyebrow">§ 小工具</span>
+              <span className="eyebrow">小工具</span>
               <h1>朋友圈九宫格切图</h1>
               <p className="body-lg" style={{ margin: 0 }}>
                 传一张图，切成九张正方形。发朋友圈时九张拼回一张大图。

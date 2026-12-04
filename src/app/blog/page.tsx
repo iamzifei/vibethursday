@@ -40,7 +40,7 @@ export default function BlogIndexPage() {
         <section className="section">
           <div className="shell stack-8">
             <div className="stack-3" style={{ maxWidth: "720px" }}>
-              <span className="eyebrow">§ 博客</span>
+              <span className="eyebrow">博客</span>
               <h1 style={{ margin: 0 }}>聚会上聊过的，写成文章。</h1>
               <p className="body-lg" style={{ margin: 0 }}>
                 往期场次的要点，和大家最常问的 AI 问题。想当面聊，<Link href="/#signup">每周四上午来 Chatswood</Link>。
