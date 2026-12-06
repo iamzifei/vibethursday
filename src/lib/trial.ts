@@ -2,9 +2,9 @@
 import { estimateTurnout } from "./archive.ts";
 
 /**
- * The ticketed trial Thursdays (2026-12-03): from 18 February 2027 four
+ * The ticketed trial Thursdays (2026-12-03): from 4 March 2027 two
  * Thursdays are sold on outside ticketing sites (TICKETS_URL in sessions.ts),
- * and after the fourth the organiser looks back at all four side by side on
+ * and after the second the organiser looks back at both side by side on
  * /admin/trial.
  *
  * Nothing here talks to a ticketing site. There is no integration: ticket
@@ -16,8 +16,8 @@ import { estimateTurnout } from "./archive.ts";
  * `getTrialCounts` in db.ts read the rows.
  */
 
-/** The four trial Thursdays, in order. */
-export const TRIAL_THURSDAYS = ["2027-02-18", "2027-02-25", "2027-03-04", "2027-03-11"] as const;
+/** The two trial Thursdays, in order (2026-12-07: 18 and 25 February dropped). */
+export const TRIAL_THURSDAYS = ["2027-03-04", "2027-03-11"] as const;
 
 export function isTrialThursday(value: unknown): value is (typeof TRIAL_THURSDAYS)[number] {
   return typeof value === "string" && (TRIAL_THURSDAYS as readonly string[]).includes(value);

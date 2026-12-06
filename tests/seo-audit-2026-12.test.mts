@@ -42,6 +42,6 @@ test("a member card is indexable only when it shows a work", () => {
 
 test("llms.txt states the ticketed Thursdays and links the refund policy", () => {
   const route = read("src/app/llms.txt/route.ts");
-  assert.match(route, /Tickets from 18 Feb 2027/);
+  assert.match(route, /Tickets from 4 Mar 2027/);
   assert.match(route, /\/refunds/);
 });

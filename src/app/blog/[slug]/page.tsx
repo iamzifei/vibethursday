@@ -145,7 +145,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             )}
 
             <div className="card card--accent stack-3">
-              <p style={{ margin: 0 }}>想当面聊这些：每周四上午 10:30，在悉尼。12 月 10 日是 2026 年最后一场免费场，2027 年 2 月 18 日起买票入场。</p>
+              <p style={{ margin: 0 }}>想当面聊这些：每周四上午 10:30，在悉尼。12 月 10 日是 2026 年最后一场免费场，2027 年 3 月 4 日起买票入场。</p>
               <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap" }}>
                 {/* No free Thursday left to sign up for: point at tickets instead. */}
                 {openThursdays(1).length === 0 && LAST_OPEN_THURSDAY !== null ? (

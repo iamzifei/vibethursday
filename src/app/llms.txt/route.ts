@@ -87,7 +87,7 @@ export async function GET(): Promise<Response> {
 
 > ${en.meta.description}
 
-${next ? `- **下一场 / Next session**: ${next} (${formatSession(next, "zh")} · ${formatSession(next, "en")}) · ${SESSION_START}–${SESSION_END} Australia/Sydney · ${address} · 免费 / free` : "- **下一场 / Next session**: none announced / 暂无"}${LAST_OPEN_THURSDAY ? `\n- **暂停 / Break**: ${zh.hero.breakNote} ${en.hero.breakNote} ${TICKETS_URL}` : ""}${LAST_OPEN_THURSDAY ? `\n- **2027-02-18 起购票 / Tickets from 18 Feb 2027**: ${zh.tickets.points.map((p) => `${p.title}：${p.body}`).join(" ")} ${en.tickets.points.map((p) => `${p.title}: ${p.body}`).join(" ")} ${TICKETS_URL} · 退款 / Refunds: ${base}/refunds` : ""}
+${next ? `- **下一场 / Next session**: ${next} (${formatSession(next, "zh")} · ${formatSession(next, "en")}) · ${SESSION_START}–${SESSION_END} Australia/Sydney · ${address} · 免费 / free` : "- **下一场 / Next session**: none announced / 暂无"}${LAST_OPEN_THURSDAY ? `\n- **暂停 / Break**: ${zh.hero.breakNote} ${en.hero.breakNote} ${TICKETS_URL}` : ""}${LAST_OPEN_THURSDAY ? `\n- **2027-03-04 起购票 / Tickets from 4 Mar 2027**: ${zh.tickets.points.map((p) => `${p.title}：${p.body}`).join(" ")} ${en.tickets.points.map((p) => `${p.title}: ${p.body}`).join(" ")} ${TICKETS_URL} · 退款 / Refunds: ${base}/refunds` : ""}
 
 ## 页面 · Pages
 
@@ -121,8 +121,8 @@ ${section(en, false)}
 
 ## 说明 · Notes
 
-- 12 月 10 日的报名在首页首屏下方（${base}/#signup），免费。2027 年 2 月 18 日起买票：${TICKETS_URL}
-- Signing up for 10 December is free and happens on the home page (${base}/#signup). From 18 February 2027, tickets: ${TICKETS_URL}. Refunds: ${base}/refunds
+- 12 月 10 日的报名在首页首屏下方（${base}/#signup），免费。2027 年 3 月 4 日起买票：${TICKETS_URL}
+- Signing up for 10 December is free and happens on the home page (${base}/#signup). From 4 March 2027, tickets: ${TICKETS_URL}. Refunds: ${base}/refunds
 `;
 
   return new Response(body, {

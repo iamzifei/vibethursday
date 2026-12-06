@@ -1,6 +1,6 @@
 /**
  * The ticketed trial Thursdays (2026-12-04, src/lib/trial.ts, /admin/trial):
- * four Thursdays from 18 February 2027, ticket counts typed in by hand from
+ * two Thursdays from 4 March 2027, ticket counts typed in by hand from
  * outside ticketing sites, the rest counted from what the site records.
  *
  * DB part against a throwaway local Postgres:
@@ -45,13 +45,14 @@ function form(fields: Record<string, string | string[]>) {
   };
 }
 
-test("the four trial Thursdays are Thursdays, after the break, none of them skipped", () => {
-  assert.deepEqual([...TRIAL_THURSDAYS], ["2027-02-18", "2027-02-25", "2027-03-04", "2027-03-11"]);
+test("the two trial Thursdays are Thursdays, after the break, none of them skipped", () => {
+  assert.deepEqual([...TRIAL_THURSDAYS], ["2027-03-04", "2027-03-11"]);
   for (const date of TRIAL_THURSDAYS) {
     assert.equal(new Date(`${date}T00:00:00Z`).getUTCDay(), 4, date);
     assert.ok(!SKIPPED_THURSDAYS.includes(date), `${date} is skipped`);
   }
-  assert.ok(isTrialThursday("2027-02-18"));
+  assert.ok(isTrialThursday("2027-03-04"));
+  assert.ok(!isTrialThursday("2027-02-18"), "18 February is no longer held");
   assert.ok(!isTrialThursday("2026-12-10"), "the last free Thursday is not a trial one");
   assert.ok(!isTrialThursday(undefined));
 });
@@ -68,7 +69,7 @@ test("a typed count: blank is not entered (null), not zero; junk is refused", ()
 
 test("★ the form: a trial date, whole counts, a trimmed note, digit volunteer ids once each", () => {
   const filled = form({
-        session: "2027-02-25",
+        session: "2027-03-11",
         tickets_humanitix: "20",
         tickets_luma: "",
         tickets_eventbrite: "3",
@@ -81,7 +82,7 @@ test("★ the form: a trial date, whole counts, a trimmed note, digit volunteer 
       });
   const record = parseTrialForm(filled.get, filled.getAll);
   assert.ok(record);
-  assert.equal(record.session, "2027-02-25");
+  assert.equal(record.session, "2027-03-11");
   assert.deepEqual(record.tickets, { humanitix: 20, luma: null, eventbrite: 3, other: null });
   assert.equal(record.refunds, 2);
   assert.equal(record.headcount, null);
@@ -91,20 +92,20 @@ test("★ the form: a trial date, whole counts, a trimmed note, digit volunteer 
 
   const reader = form({ session: "2026-12-10" });
   assert.equal(parseTrialForm(reader.get, reader.getAll), undefined, "not a trial Thursday");
-  const junk = form({ session: "2027-02-18", refunds: "-3" });
+  const junk = form({ session: "2027-03-04", refunds: "-3" });
   assert.equal(parseTrialForm(junk.get, junk.getAll), undefined, "a bad count refuses the whole form");
-  const blank = form({ session: "2027-02-18", review_note: "   " });
+  const blank = form({ session: "2027-03-04", review_note: "   " });
   assert.equal(parseTrialForm(blank.get, blank.getAll)?.reviewNote, null);
 });
 
 test("tickets sold: the platforms typed in, added; nothing typed is null, not 0", () => {
-  assert.equal(ticketsSold(emptyTrialRecord("2027-02-18").tickets), null);
+  assert.equal(ticketsSold(emptyTrialRecord("2027-03-04").tickets), null);
   assert.equal(ticketsSold({ humanitix: 0, luma: null, eventbrite: null, other: null }), 0);
   assert.equal(ticketsSold({ humanitix: 10, luma: 5, eventbrite: null, other: 1 }), 16);
 });
 
 test("★ metrics: kept = sold − refunds; the hand count wins over the estimate; rates against targets", () => {
-  const record = { ...emptyTrialRecord("2027-02-18"), tickets: { humanitix: 30, luma: 10, eventbrite: null, other: null }, refunds: 4 };
+  const record = { ...emptyTrialRecord("2027-03-04"), tickets: { humanitix: 30, luma: 10, eventbrite: null, other: null }, refunds: 4 };
   const counts = { ...ZERO, checkedIn: 20, saidIndustry: 18, feedback: 6 };
 
   const estimated = trialMetrics(record, counts);
@@ -163,7 +164,7 @@ test(
     const { ensureSchema, getPool, getSessionTheme, getTrialCounts, getTrialRecords, saveTrialRecord, setSessionTheme } = await import("../src/lib/db.ts");
     await ensureSchema();
     const pool = getPool();
-    const session = "2027-02-18";
+    const session = "2027-03-04";
     const stamp = Date.now();
     const ids: string[] = [];
     const insert = async (name: string, lang: string, industry: string | null, sessions: string[]) =>

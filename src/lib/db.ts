@@ -946,7 +946,7 @@ export function ensureSchema(): Promise<void> {
     );
 
     // ── The ticketed trial Thursdays (2026-12-04, trial.ts) ──────────
-    // What the organiser types in by hand for each of the four: tickets per
+    // What the organiser types in by hand for each of them: tickets per
     // outside platform, refunds, the hand count of the room, how many lines
     // went into the need ledger, the review, and who was on the door. NULL
     // counts mean "not entered yet", never zero. Everything else on

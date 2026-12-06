@@ -80,18 +80,18 @@ export function nextThursdays(count = 6): string[] {
 }
 
 /**
- * Thursdays that are not held. Paused from 15 December 2026 to 15 February
- * 2027 (James 2026-12-03): the last Thursday of 2026 is 10 December. Add a date here to take a
+ * Thursdays that are not held. Paused from 15 December 2026 to 3 March
+ * 2027 (James 2026-12-03, extended 2026-12-07): the last Thursday of 2026 is 10 December. Add a date here to take a
  * Thursday off the calendar everywhere at once (signup, /go, the bot, the
  * sitemap).
  */
-export const SKIPPED_THURSDAYS: readonly string[] = ["2026-12-17", "2026-12-24", "2026-12-31", "2027-01-07", "2027-01-14", "2027-01-21", "2027-01-28", "2027-02-04", "2027-02-11"];
+export const SKIPPED_THURSDAYS: readonly string[] = ["2026-12-17", "2026-12-24", "2026-12-31", "2027-01-07", "2027-01-14", "2027-01-21", "2027-01-28", "2027-02-04", "2027-02-11", "2027-02-18", "2027-02-25"];
 
-/** Where tickets for the sessions from 18 February 2027 are sold. An email address is enough to buy one. */
+/** Where tickets for the sessions from 4 March 2027 are sold. An email address is enough to buy one. */
 export const TICKETS_URL = "https://events.humanitix.com/vibe-thursday-ai-coffee-chat-sydney";
 
 /**
- * The ticket price for the Thursdays from 2027-02-18, as shown next to the
+ * The ticket price for the Thursdays from 2027-03-04, as shown next to the
  * ticket button (James 2026-12-03: A$39, includes a drink and a snack). The
  * ticketing site is what charges; this is only the label, kept in one place
  * so a price change is one edit.
@@ -100,7 +100,7 @@ export const TICKET_PRICE_LABEL = "A$39";
 
 /**
  * The last Thursday the public site offers, or null for no limit. From
- * 18 February 2027 Thursdays are ticketed and booked at TICKETS_URL (James
+ * 4 March 2027 Thursdays are ticketed and booked at TICKETS_URL (James
  * 2026-12-03), so the free sign-up here offers nothing after this date.
  */
 export const LAST_OPEN_THURSDAY: string | null = "2026-12-10";

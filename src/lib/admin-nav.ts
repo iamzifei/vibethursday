@@ -56,7 +56,7 @@ export const ADMIN_NAV: AdminGroup[] = [
       { href: "/admin/followup?day=thu", label: "周四会后跟进" },
       { href: "/admin/owners", label: "老板名单", hint: "/boss 登记、反馈表举手的、报名选了做生意的；附微信备注" },
       { href: "/admin?view=community", label: "社群：码头、名片" },
-      { href: "/admin/trial", label: "收费试点", hint: "2027 年 2–3 月四场买票的周四：票数、主题、复盘" },
+      { href: "/admin/trial", label: "收费试点", hint: "2027 年 3 月两场买票的周四：票数、主题、复盘" },
     ],
   },
   {

@@ -360,7 +360,7 @@ export default async function Page({ searchParams }: PageProps) {
         {/* ── Tickets (2026-12-04) ──────────────────────────────────
             When no free Thursday is left to sign up for, the form has nothing
             to offer, so its place goes to the one thing that is open: the
-            ticketed mornings from 18 February. Every line here is a decided
+            ticketed mornings from 4 March. Every line here is a decided
             fact (James 2026-12-03); the refund rules are their own page. */}
         {!nextSession && LAST_OPEN_THURSDAY && (
           <section className="section section--pi" id="tickets">

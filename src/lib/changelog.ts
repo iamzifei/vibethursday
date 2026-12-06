@@ -72,6 +72,15 @@ export type Release = {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: "5.18",
+    date: "2026-12-07",
+    kind: "minor",
+    scope: "room",
+    zh: "周四收费场改到 2027 年 3 月 4 日开始，先办两场：3 月 4 日、11 日。2 月 18 日、25 日不办。12 月 15 日到 3 月 3 日暂停。",
+    en: "The ticketed Thursdays now start on 4 March 2027, with two sessions to begin: 4 and 11 March. 18 and 25 February are off. Thursdays are paused from 15 December to 3 March.",
+    link: { href: "/refunds", zh: "退款政策 →", en: "Refund policy →" },
+  },
+  {
     version: "5.17",
     date: "2026-12-04",
     kind: "minor",

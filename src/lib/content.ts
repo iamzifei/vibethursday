@@ -103,8 +103,8 @@ export const copy = {
       ],
       nextPrefix: "下一场 ",
       // Shown while LAST_OPEN_THURSDAY (sessions.ts) is set.
-      breakNote: "12 月 10 日是今年最后一场，免费。12 月 15 日到 2 月 15 日暂停。2027 年 2 月 18 日恢复，改成小桌 coffee chat，39 澳元，含一杯喝的和一份点心，场地暂定达令港 Vogue Cafe。",
-      ticketCta: "买 2 月 18 日起的票 →",
+      breakNote: "12 月 10 日是今年最后一场，免费。12 月 15 日到 3 月 3 日暂停。2027 年 3 月 4 日恢复，改成小桌 coffee chat，39 澳元，含一杯喝的和一份点心，场地暂定达令港 Vogue Cafe。",
+      ticketCta: "买 3 月 4 日起的票 →",
       capacityFull: "下一场的 40 个座位已满，再报名会进候补——没报上的请优先选下一场",
       // 群公告里只放 /go。首屏也给它一个入口，从网站进来的人找得到同一个地方。
       goLink: "本周要做的事都在这里：vibethursday.com/go →",
@@ -118,7 +118,7 @@ export const copy = {
       ledePre: "一群做生意、做东西的人，",
       ledeMark: "喝着咖啡聊 AI 在生意里怎么用",
       ledePost: "。只想听也完全没问题。",
-      ticketButton: "2 月 18 日起买票",
+      ticketButton: "3 月 4 日起买票",
     },
 
     // Home page, 2026-12-04: pictures of the room and three public numbers.
@@ -133,7 +133,7 @@ export const copy = {
     // left (2026-12-04). Every line is decided (James 2026-12-03).
     tickets: {
       eyebrow: "报名",
-      titleLine: "2 月 18 日起，每周四买票来。",
+      titleLine: "3 月 4 日起，每周四买票来。",
       inkLine: "一张票，一杯喝的，一份点心。",
       points: [
         { title: "39 澳元", body: "含一杯喝的和一份点心。时间和地点以购票页为准。" },
@@ -141,7 +141,7 @@ export const copy = {
         { title: "能退能转", body: "活动前 7 天全额退；7 天内可以转给别人。" },
       ],
       refundLink: "退款规则",
-      stickyLabel: "2 月 18 日起每周四",
+      stickyLabel: "3 月 4 日起每周四",
     },
 
     // Home page, 2026-12-04: what a morning gives you, each true of how a
@@ -175,7 +175,7 @@ export const copy = {
           key: "thursday",
           tag: "第一次来选这个",
           title: "先来周四坐坐",
-          body: "周四上午，12 月 10 日这场免费，2 月起买票。喝杯咖啡，听大家聊在用 AI 做什么。不用上台，轮到你时说一句做哪一行就行。",
+          body: "周四上午，12 月 10 日这场免费，3 月起买票。喝杯咖啡，听大家聊在用 AI 做什么。不用上台，轮到你时说一句做哪一行就行。",
           cta: "报名周四",
           href: "#signup",
           scene: "scene-3",
@@ -423,8 +423,8 @@ export const copy = {
       title: "就这五条。",
       // 2026-11-01：以 /guide「八条约定」为准，这里放最要紧的五条，全文链过去。
       items: [
-        "12 月 10 日这场免费，报名只是为了估人数，到了在店里点一份喝的或吃的。2027 年 2 月 18 日起要买票，票里含一杯喝的和一份点心。",
-        "时间雷打不动，每周四上午同一时段。12 月 10 日在 Chatswood 的 The Avenue，Chatswood 火车站出来就到。2027 年 2 月 18 日起的收费场，场地暂定达令港 Vogue Cafe，以购票页为准；换场地的话购票的人都会收到邮件。",
+        "12 月 10 日这场免费，报名只是为了估人数，到了在店里点一份喝的或吃的。2027 年 3 月 4 日起要买票，票里含一杯喝的和一份点心。",
+        "时间雷打不动，每周四上午同一时段。12 月 10 日在 Chatswood 的 The Avenue，Chatswood 火车站出来就到。2027 年 3 月 4 日起的收费场，场地暂定达令港 Vogue Cafe，以购票页为准；换场地的话购票的人都会收到邮件。",
         "讲真做过的。做成了讲结果，没做成讲卡在哪。上去分享永远是可选的，只来听的人一样欢迎。",
         "台上不卖东西。讲做法，不打广告，不拉人报课。只来收名单、抓人、拉客的，会被请出去。",
         "听到的留在屋里。别人讲到的客户名字、生意数字，不往外传。",
@@ -833,14 +833,14 @@ export const copy = {
         },
         {
           q: "具体在哪？",
-          a: "The Avenue，465 Victoria Avenue, Chatswood NSW 2067——Brown St 和 Railway St 转角那栋圆形的楼，Chatswood 火车站出来就是，从院子那边进。这是 12 月 10 日那场的地址；2 月 18 日起的收费场，地址以购票页为准。",
+          a: "The Avenue，465 Victoria Avenue, Chatswood NSW 2067——Brown St 和 Railway St 转角那栋圆形的楼，Chatswood 火车站出来就是，从院子那边进。这是 12 月 10 日那场的地址；3 月 4 日起的收费场，地址以购票页为准。",
           href: null,
           linkLabel: null,
           aTail: null,
         },
         {
           q: "要钱吗？",
-          a: "12 月 10 日这场不要钱。2027 年 2 月 18 日起要买票，39 澳元，含一杯喝的和一份点心。12 月 10 日每人点一杯，咖啡、茶、饮料都行，不一定得是咖啡，各自买单。想给这个局搭把手的话，",
+          a: "12 月 10 日这场不要钱。2027 年 3 月 4 日起要买票，39 澳元，含一杯喝的和一份点心。12 月 10 日每人点一杯，咖啡、茶、饮料都行，不一定得是咖啡，各自买单。想给这个局搭把手的话，",
           href: "/support",
           linkLabel: "这儿有个入口",
           aTail: "；不搭把手照样来，也没人会知道谁给了谁没给。另外不接「花钱换讲话时间」那种赞助：台上的时间靠做出东西来换，不靠掏钱换。将来如果有人白提供场地、不要求宣讲时间，那是另一回事。",
@@ -971,7 +971,7 @@ export const copy = {
       },
       eyebrow: "开销",
       title: "到 12 月 10 日，周四免费。但它不是零成本。",
-      lede: "先把最要紧的说完：12 月 10 日及之前的周四免费，没有门票；2027 年 2 月 18 日起要买票。这一页不是在卖什么。",
+      lede: "先把最要紧的说完：12 月 10 日及之前的周四免费，没有门票；2027 年 3 月 4 日起要买票。这一页不是在卖什么。",
 
       costTitle: "每周的开销",
       costItems: [
@@ -2084,10 +2084,10 @@ export const copy = {
     meta: {
       // 2026-12-04: "sydney ai meetup" is what people type (live check: not in
       // Google's first 20 for it, while the Luma listing ranked #4), and from
-      // February the mornings are open to English speakers (James 2026-12-03).
+      // March the mornings are open to English speakers (James 2026-12-03).
       title: "Vibe Thursday · Sydney AI Meetup · Thursday mornings",
       description:
-        "A weekly in-person AI meetup in Sydney since August 2026, on Thursday mornings: Chinese-speaking business owners and builders talking over coffee about how they use AI and where they are stuck. English speakers welcome. Ticketed from 18 February 2027.",
+        "A weekly in-person AI meetup in Sydney since August 2026, on Thursday mornings: Chinese-speaking business owners and builders talking over coffee about how they use AI and where they are stuck. English speakers welcome. Ticketed from 4 March 2027.",
     },
 
     nav: {
@@ -2139,8 +2139,8 @@ export const copy = {
         },
       ],
       nextPrefix: "Next · ",
-      breakNote: "10 December is the last one this year, and free. Paused from 15 December to 15 February. Back on 18 February 2027 as a small-table coffee chat: $39 including one drink and a snack, venue provisionally Vogue Cafe, Darling Harbour.",
-      ticketCta: "Get tickets from 18 February →",
+      breakNote: "10 December is the last one this year, and free. Paused from 15 December to 3 March. Back on 4 March 2027 as a small-table coffee chat: $39 including one drink and a snack, venue provisionally Vogue Cafe, Darling Harbour.",
+      ticketCta: "Get tickets from 4 March →",
       capacityFull: "The next one's 40 seats are taken; signing up joins the waitlist — if you are not booked, please pick the following week",
       goLink: "Everything for this week is here: vibethursday.com/go →",
       cta: "Sign up for the next one",
@@ -2151,7 +2151,7 @@ export const copy = {
       ledePre: "People who run businesses and build things, ",
       ledeMark: "talking over coffee about how they use AI",
       ledePost: ". Only want to listen? Also fine.",
-      ticketButton: "Tickets from 18 Feb",
+      ticketButton: "Tickets from 4 Mar",
     },
 
     live: {
@@ -2163,7 +2163,7 @@ export const copy = {
 
     tickets: {
       eyebrow: "Tickets",
-      titleLine: "From 18 February, Thursdays are ticketed.",
+      titleLine: "From 4 March, Thursdays are ticketed.",
       inkLine: "One ticket, one drink, one snack.",
       points: [
         { title: "A$39", body: "Includes a drink and a snack. Time and place as on the ticket page." },
@@ -2171,7 +2171,7 @@ export const copy = {
         { title: "Refund or transfer", body: "Full refund up to 7 days before; inside 7 days, transfer it to someone." },
       ],
       refundLink: "Refund policy",
-      stickyLabel: "Thursdays from 18 Feb",
+      stickyLabel: "Thursdays from 4 Mar",
     },
 
     value: {
@@ -2194,7 +2194,7 @@ export const copy = {
           key: "thursday",
           tag: "First time? Start here",
           title: "Drop in on a Thursday",
-          body: "Thursday mornings. 10 December is free, ticketed from February. Grab a coffee and hear what people are building with AI. You don't have to present; when it comes round, just say what line of work you're in.",
+          body: "Thursday mornings. 10 December is free, ticketed from March. Grab a coffee and hear what people are building with AI. You don't have to present; when it comes round, just say what line of work you're in.",
           cta: "Join Thursday",
           href: "#signup",
           scene: "scene-3",
@@ -2423,8 +2423,8 @@ export const copy = {
       eyebrow: "House rules",
       title: "All five of them.",
       items: [
-        "10 December is free: signing up is only so we know how many chairs, and you order a drink or something to eat at the venue. From 18 February 2027 you need a ticket, which includes one drink and a snack.",
-        "The time never moves — Thursday mornings, always. 10 December is at The Avenue in Chatswood, right by the station. The ticketed sessions from 18 February 2027 are provisionally at Vogue Cafe, Darling Harbour; the ticket page has the final venue, and everyone who booked gets an email if it changes.",
+        "10 December is free: signing up is only so we know how many chairs, and you order a drink or something to eat at the venue. From 4 March 2027 you need a ticket, which includes one drink and a snack.",
+        "The time never moves — Thursday mornings, always. 10 December is at The Avenue in Chatswood, right by the station. The ticketed sessions from 4 March 2027 are provisionally at Vogue Cafe, Darling Harbour; the ticket page has the final venue, and everyone who booked gets an email if it changes.",
         "Talk about what you actually did: the result if it worked, where you got stuck if it did not. Sharing is always optional; people who only come to listen are just as welcome.",
         "Nothing is sold from the floor. Show how, no ads, no pitching courses. People here only to harvest contacts or hunt will be asked to leave.",
         "What is said in the room stays there. Client names and business numbers someone mentions do not go further.",
@@ -2733,14 +2733,14 @@ export const copy = {
         },
         {
           q: "Where exactly?",
-          a: "The Avenue, 465 Victoria Avenue, Chatswood NSW 2067 — the round building on the corner of Brown and Railway Streets, right by Chatswood station; come in through the courtyard. That is where 10 December is. For the ticketed sessions from 18 February, the ticket page has the address.",
+          a: "The Avenue, 465 Victoria Avenue, Chatswood NSW 2067 — the round building on the corner of Brown and Railway Streets, right by Chatswood station; come in through the courtyard. That is where 10 December is. For the ticketed sessions from 4 March, the ticket page has the address.",
           href: null,
           linkLabel: null,
           aTail: null,
         },
         {
           q: "Does it cost anything?",
-          a: "10 December is free. From 18 February 2027 you need a ticket: $39, including one drink and a snack. On 10 December everyone at the table orders a drink — coffee, tea, whatever you like — and that is your own tab. If you ever want to help keep it going, ",
+          a: "10 December is free. From 4 March 2027 you need a ticket: $39, including one drink and a snack. On 10 December everyone at the table orders a drink — coffee, tea, whatever you like — and that is your own tab. If you ever want to help keep it going, ",
           href: "/support",
           linkLabel: "there is a page for it",
           aTail: ". Chipping in is entirely optional, with nobody able to see who did and who did not. Separately, there is no pay-for-stage-time sponsorship: floor time is earned by building something, not bought. Someone offering a room with no strings attached is a different question.",
@@ -2861,7 +2861,7 @@ export const copy = {
       },
       eyebrow: "Costs",
       title: "Free up to 10 December. Not costless.",
-      lede: "The important part first: Thursdays up to 10 December are free, with no ticket. From 18 February 2027 you need one. This page is not selling anything.",
+      lede: "The important part first: Thursdays up to 10 December are free, with no ticket. From 4 March 2027 you need one. This page is not selling anything.",
 
       costTitle: "What a week costs",
       costItems: [

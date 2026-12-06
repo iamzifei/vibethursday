@@ -32,7 +32,7 @@ const ATTENDANCE_FROM: Record<NonNullable<TrialMetrics["attendanceFrom"]>, strin
 };
 
 /**
- * The four ticketed trial Thursdays (2026-12-04, trial.ts), side by side:
+ * The two ticketed trial Thursdays (2026-12-04, trial.ts; two since 2026-12-07), side by side:
  * what was typed in from the ticketing sites, and what the site itself
  * recorded on the day. One form per Thursday for the hand-typed part.
  * Organiser-only, like /admin/roles.
@@ -63,15 +63,15 @@ export default async function TrialPage({ searchParams }: PageProps) {
   return (
     <main className="shell section stack-6 trial">
       <div className="stack-2">
-        <h1 className="h2" style={{ margin: 0 }}>收费试点 · 4 场周四</h1>
+        <h1 className="h2" style={{ margin: 0 }}>收费试点 · 2 场周四</h1>
         <p className="body-sm" style={{ margin: 0, color: "var(--fg3)" }}>
           票数、退款从售票网站后台抄过来，手填；签到、行业、反馈、想一对一、回头客、英文报名者由网站自己数。没填的显示「—」，不当 0 算。
         </p>
       </div>
       {saved && <p className="alert alert--success" role="status">已保存 {saved}。</p>}
 
-      <section className="stack-3" aria-label="四场对比">
-        <h2 className="h3" style={{ margin: 0 }}>四场对比</h2>
+      <section className="stack-3" aria-label="两场对比">
+        <h2 className="h3" style={{ margin: 0 }}>两场对比</h2>
         <div className="trial-table-wrap">
           <table className="trial-table">
             <thead>
