@@ -9,6 +9,14 @@
 export type SessionPhoto = { src: string; alt: { zh: string; en: string }; width: number; height: number };
 
 export const EXTRA_SESSION_PHOTOS: Readonly<Record<string, readonly SessionPhoto[]>> = {
+  // Thursday, 10 December (2026-12-11): the last free morning of 2026. Four
+  // photos, redrawn like the rest.
+  "2026-12-10": [
+    { src: "/photos/s-20261210-1", alt: { zh: "藤蔓棚下的年底大合影，大家挥手笑着看镜头", en: "The end-of-year group photo under the vine pergola, everyone waving and smiling at the camera" }, width: 1600, height: 2143 },
+    { src: "/photos/s-20261210-2", alt: { zh: "有人站在易拉宝前讲话，大家围坐着听", en: "Someone speaking in front of the banner while everyone sits around and listens" }, width: 1600, height: 2143 },
+    { src: "/photos/s-20261210-3", alt: { zh: "有人坐在窗边拿着话筒讲自己在做什么", en: "Someone by the window with a microphone, talking about what they are working on" }, width: 1600, height: 2143 },
+    { src: "/photos/s-20261210-4", alt: { zh: "一张长桌坐满了人，有人拿着话筒在讲，大家边听边看手机", en: "A long table full of people, one with a microphone talking while the others listen" }, width: 1600, height: 1195 },
+  ],
   // Thursday, 3 December (2026-12-04): four photos, redrawn like the rest.
   "2026-12-03": [
     { src: "/photos/s-20261203-1", alt: { zh: "两个人在咖啡馆木桌前对着笔记本电脑聊", en: "Two people talking over their laptops at a wooden cafe table" }, width: 1600, height: 2143 },
