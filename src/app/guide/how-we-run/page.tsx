@@ -73,9 +73,9 @@ export default function HowWeRunPage() {
               }
             })}
             <div className="card card--accent stack-3">
-              <p style={{ margin: 0 }}>{parseInline("想先来看看一场是什么样子：每周四上午，免费。").map((part) => part.text).join("")}</p>
+              <p style={{ margin: 0 }}>{parseInline("想先来看看一场是什么样子：2027 年 3 月 4 日起，周四上午，买票入场。").map((part) => part.text).join("")}</p>
               <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap" }}>
-                <Link className="btn btn--primary" href="/#signup">报名周四</Link>
+                <Link className="btn btn--primary" href="/#tickets">买周四的票</Link>
                 <Link className="btn btn--secondary" href="/guide">回社区攻略</Link>
               </div>
             </div>

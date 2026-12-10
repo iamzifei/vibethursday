@@ -65,7 +65,7 @@ export function screenFor(tuesday: boolean): ScreenDay {
       title: "一群用 AI 做事的人，每周四聚一次。",
       lead: "这不是课。每人一句自己做哪一行，再听一两位成员讲他那一行怎么用 AI。",
       schedule: SCREEN_SCHEDULE,
-      signupCaption: "每周四免费 · 下周也能报",
+      signupCaption: "每周四 · 下周也能报",
       second: TUESDAY_PAUSED ? null : { eyebrow: SCREEN_TUESDAY.when, title: SCREEN_TUESDAY.title, price: SCREEN_TUESDAY.price, points: SCREEN_TUESDAY.points, href: SCREEN_LINKS.tuesday, caption: "扫码报周二 · vibethursday.com/tuesday" },
     };
   }

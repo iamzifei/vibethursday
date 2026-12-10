@@ -121,8 +121,8 @@ ${section(en, false)}
 
 ## 说明 · Notes
 
-- 12 月 10 日的报名在首页首屏下方（${base}/#signup），免费。2027 年 3 月 4 日起买票：${TICKETS_URL}
-- Signing up for 10 December is free and happens on the home page (${base}/#signup). From 4 March 2027, tickets: ${TICKETS_URL}. Refunds: ${base}/refunds
+- 2026 年的免费场办到 12 月 10 日，网站报名已关闭。2027 年 3 月 4 日起买票：${TICKETS_URL}
+- The free Thursdays of 2026 ran until 10 December; sign-up on the site is closed. From 4 March 2027, tickets: ${TICKETS_URL}. Refunds: ${base}/refunds
 `;
 
   return new Response(body, {

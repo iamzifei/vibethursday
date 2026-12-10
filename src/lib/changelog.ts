@@ -72,6 +72,14 @@ export type Release = {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: "5.19",
+    date: "2026-12-11",
+    kind: "minor",
+    scope: "site",
+    zh: "12 月 10 日那场办完了。首页、常见问题、新手指南、开销页、周二页和博客改成：2026 年的免费场办到 12 月 10 日，2027 年 3 月 4 日起买票入场。",
+    en: "10 December has happened. The home page, FAQ, guide, costs page, Tuesday page and blog now say the free Thursdays of 2026 ran until 10 December, and tickets start on 4 March 2027.",
+  },
+  {
     version: "5.18",
     date: "2026-12-07",
     kind: "minor",

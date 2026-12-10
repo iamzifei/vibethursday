@@ -47,7 +47,7 @@ export default function BlogIndexPage() {
               <span className="eyebrow">博客</span>
               <h1 style={{ margin: 0 }}>聚会上聊过的，写成文章。</h1>
               <p className="body-lg" style={{ margin: 0 }}>
-                往期场次的要点，和大家最常问的 AI 问题。想当面聊，<Link href="/#signup">每周四上午来 Chatswood</Link>。
+                往期场次的要点，和大家最常问的 AI 问题。想当面聊，<Link href="/#tickets">2027 年 3 月 4 日起周四上午买票来</Link>。
               </p>
             </div>
             <ul className="blog-list">

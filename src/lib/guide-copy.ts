@@ -40,7 +40,7 @@ export const GUIDE_COPY = {
 
     principlesTitle: "八条约定",
     principles: [
-      { id: "p1", head: "12 月 10 日免费，3 月起买票。", text: "12 月 10 日到了在店里点一份喝的或吃的。2027 年 3 月 4 日起要买票，票里含一杯喝的和一份点心。" },
+      { id: "p1", head: "3 月起买票入场。", text: "2027 年 3 月 4 日起要买票，39 澳元，票里含一杯喝的和一份点心。2026 年的免费场办到 12 月 10 日为止。" },
       { id: "p2", head: "不懂也欢迎。", text: "谁都有过第一次打开 AI、不知道该问什么的时候。这里没有傻问题。" },
       { id: "p3", head: "讲真做过的。", text: "做成了讲结果，没做成讲卡在哪。少用术语，屋里有程序员，也有开店的老板。" },
       { id: "p4", head: "需求说出口，才有人接。", text: "说得越具体，越容易遇到对的人。" },
@@ -51,8 +51,8 @@ export const GUIDE_COPY = {
     ],
 
     closeTitle: "想讲讲你那一行怎么用 AI？",
-    closeText: "报名周四时选「想，我来分享」，或者私信主理人。讲你那一行真交给 AI 做过的一件事：以前怎么做，现在省了多少，哪些试过不行。",
-    cta: "报名周四",
+    closeText: "想上台分享，私信主理人。讲你那一行真交给 AI 做过的一件事：以前怎么做，现在省了多少，哪些试过不行。",
+    cta: "买周四的票",
     tuesdayLink: "周二是什么",
     anchorLabel: (n: string) => `第 ${n} 条的链接`,
   },
@@ -84,7 +84,7 @@ export const GUIDE_COPY = {
 
     principlesTitle: "Eight things we ask",
     principles: [
-      { id: "p1", head: "Free on 10 December, ticketed from March.", text: "On 10 December, order one thing from the venue when you arrive. From 4 March 2027 you need a ticket, which includes one drink and a snack." },
+      { id: "p1", head: "Ticketed from March.", text: "From 4 March 2027 you need a ticket: $39, which includes one drink and a snack. The free Thursdays of 2026 ran until 10 December." },
       { id: "p2", head: "Beginners welcome.", text: "Everyone once opened an AI app with no idea what to type. There are no silly questions here." },
       { id: "p3", head: "Talk about what you actually did.", text: "If it worked, show the result. If it didn't, show where it got stuck. Go easy on jargon: the room has developers and shop owners." },
       { id: "p4", head: "Say what you need.", text: "The more specific you are, the likelier you meet the right person." },
@@ -95,8 +95,8 @@ export const GUIDE_COPY = {
     ],
 
     closeTitle: "Want to show how your industry uses AI?",
-    closeText: "Pick “Yes, I'll share” when you sign up for a Thursday, or message the host. One thing your line of work really handed to AI: how it was done before, what it saves now, and what didn't work.",
-    cta: "Sign up for Thursday",
+    closeText: "To share, message the host. One thing your line of work really handed to AI: how it was done before, what it saves now, and what didn't work.",
+    cta: "Get a Thursday ticket",
     tuesdayLink: "What's Tuesday?",
     anchorLabel: (n: string) => `Link to point ${n}`,
   },

@@ -140,7 +140,7 @@ export default async function GuidePage({ searchParams }: PageProps) {
               <h2 className="h3">{g.closeTitle}</h2>
               <p>{g.closeText}</p>
               <div className="guide__actions">
-                <Link className="btn btn--primary" href={langHref("/#signup", lang)}>
+                <Link className="btn btn--primary" href={langHref("/#tickets", lang)}>
                   {g.cta}
                 </Link>
                 {!TUESDAY_PAUSED && <Link href={langHref("/tuesday", lang)}>{g.tuesdayLink} →</Link>}
