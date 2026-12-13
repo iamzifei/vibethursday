@@ -18,6 +18,7 @@
  */
 
 import { MEDIA_LESSONS } from "./academy-media.ts";
+import { USE_LESSONS } from "./academy-use.ts";
 
 /** When the facts in these lessons (prices, availability) were last checked. */
 export const ACADEMY_CHECKED = "2026-12-13";
@@ -32,7 +33,9 @@ export type AcademyPart =
   | { box: { center: string; inside: string[]; insideLabel: string; outside: string[]; outsideLabel: string } }
   | { table: { head: string[]; rows: string[][] } }
   | { figure: { src: string; alt: string } }
-  | { tools: string[] };
+  | { tools: string[] }
+  /** Real screenshots with the thing to tap boxed in red, each with one sentence (phone-shaped, not 3:2). */
+  | { shots: { img: string; text: string }[] };
 
 export type CompareSide = { tag: string; text: string; good?: boolean };
 
@@ -55,6 +58,70 @@ export type Lesson = {
 export const ACADEMY_IMAGE_DIR = "/academy";
 
 export const LESSONS: Lesson[] = [
+  {
+    slug: "start-here",
+    short: "用 AI 之前的 5 个动作",
+    title: "零号课：用 AI 之前，手机和电脑的 5 个基本动作",
+    description: "用 AI 之前先会这 5 个动作：截图、复制粘贴、找到下载的文件、切换窗口、把字放大。苹果和安卓手机、Mac 和 Windows 电脑各自怎么按。",
+    oneLiner: "截图、复制粘贴、找下载、切窗口、放大字。会这 5 个，后面的课都跟得上。",
+    coverAlt: "一位戴老花镜的长者在咖啡桌前一手拿手机、面前开着笔记本电脑，旁边一个年轻人凑过来教他",
+    body: [
+      "上课时大家最常卡住的，往往不是 AI，而是这几个小动作。先把它们练熟，后面会轻松很多。",
+      "## ① 截图：把屏幕上的东西拍下来",
+      {
+        table: {
+          head: ["设备", "怎么按"],
+          rows: [
+            ["iPhone（没有圆形主屏幕键的）", "右边的侧边键 + 左边的音量加，同时按一下"],
+            ["iPhone（有圆形主屏幕键的）", "主屏幕键 + 侧边键，同时按一下"],
+            ["安卓手机", "多数是电源键 + 音量减，同时按一下"],
+            ["Mac 电脑", "⌘ + Shift + 4，再用鼠标框出要截的地方"],
+            ["Windows 电脑", "Windows 键 + Shift + S，再框出要截的地方"],
+          ],
+        },
+      },
+      "## ② 复制、粘贴：把一段话搬到别处",
+      {
+        cards: [
+          { title: "手机", text: "按住文字不放 → 拖动两头的蓝色小把手选中 → 点「拷贝」。到要放的地方，按住空白处 → 点「粘贴」。" },
+          { title: "电脑", text: "用鼠标选中文字，按 Ctrl + C 复制，到要放的地方按 Ctrl + V 粘贴。Mac 把 Ctrl 换成 ⌘。" },
+        ],
+      },
+      "## ③ 下载的文件去哪了",
+      {
+        table: {
+          head: ["设备", "去这里找"],
+          rows: [
+            ["iPhone", "打开「文件」App → 找「下载」文件夹"],
+            ["安卓手机", "打开「文件管理」→「Download」或「下载」"],
+            ["电脑", "打开文件夹，左边找「下载」（Downloads）"],
+            ["Chrome 浏览器", "右上角的向下箭头图标，点开就是刚下载的东西"],
+          ],
+        },
+      },
+      "## ④ 在几个 App、几个窗口之间切换",
+      {
+        table: {
+          head: ["设备", "怎么切"],
+          rows: [
+            ["iPhone", "从屏幕最底下往上滑，停一下，左右滑动选 App"],
+            ["安卓手机", "点屏幕下方的方块键，或者从底部往上滑停一下"],
+            ["Mac 电脑", "按住 ⌘，再按 Tab"],
+            ["Windows 电脑", "按住 Alt，再按 Tab"],
+          ],
+        },
+      },
+      "## ⑤ 字太小，放大",
+      {
+        cards: [
+          { title: "整个手机的字", text: "设置 → 显示 / 显示与亮度 → 字体大小，往大调。" },
+          { title: "网页上的字", text: "手机上用两根手指往外撑开；电脑上按 Ctrl + 加号（Mac 是 ⌘ + 加号），按 Ctrl + 0 恢复。" },
+        ],
+      },
+      { tip: "把这一页截图存在手机里，忘了就翻出来看。", tone: "ok" },
+    ],
+    recap: ["截图、复制粘贴，是跟 AI 交流最常用的两个动作。", "下载的东西在「下载」文件夹里。", "字小就放大，别硬看。"],
+  },
   {
     slug: "ai-basics",
     short: "AI 到底是什么",
@@ -533,12 +600,28 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
-/** Every lesson page: the AI basics and the 自媒体 branch (2026-12-13), one URL space under /academy. */
-export const ALL_LESSONS: Lesson[] = [...LESSONS, ...MEDIA_LESSONS];
+/** Every lesson page: the AI basics, 用好 AI and the 自媒体 branch (2026-12-13), one URL space under /academy. */
+export const ALL_LESSONS: Lesson[] = [...LESSONS, ...USE_LESSONS, ...MEDIA_LESSONS];
 
 /** The series a lesson belongs to: numbering and next/previous stay inside it. */
-export function track(slug: string): { id: "ai" | "media"; lessons: Lesson[] } {
-  return MEDIA_LESSONS.some((item) => item.slug === slug) ? { id: "media", lessons: MEDIA_LESSONS } : { id: "ai", lessons: LESSONS };
+export function track(slug: string): { id: "ai" | "use" | "media"; lessons: Lesson[] } {
+  if (MEDIA_LESSONS.some((item) => item.slug === slug)) return { id: "media", lessons: MEDIA_LESSONS };
+  if (USE_LESSONS.some((item) => item.slug === slug)) return { id: "use", lessons: USE_LESSONS };
+  return { id: "ai", lessons: LESSONS };
+}
+
+/**
+ * The AI basics open with lesson 00 (start-here, 2026-12-13), so the ten that
+ * were published first keep the numbers 01–10 already printed in handouts.
+ */
+function firstNumber(id: string): number {
+  return id === "ai" ? 0 : 1;
+}
+
+/** How many numbered lessons a series has (lesson 00 is not counted). */
+export function seriesLength(slug: string): number {
+  const t = track(slug);
+  return t.lessons.length - (firstNumber(t.id) === 0 ? 1 : 0);
 }
 
 /** A lesson by its slug, or undefined. */
@@ -556,11 +639,13 @@ export function neighbours(slug: string): { prev?: Lesson; next?: Lesson } {
 
 /** "01" for the first lesson of its series. */
 export function lessonNumber(slug: string): string {
-  return String(track(slug).lessons.findIndex((item) => item.slug === slug) + 1).padStart(2, "0");
+  const t = track(slug);
+  return String(t.lessons.findIndex((item) => item.slug === slug) + firstNumber(t.id)).padStart(2, "0");
 }
 
 /** The learning path on the index: which lessons make up each stage. */
 export const ACADEMY_PATH: { title: string; text: string; slugs: string[] }[] = [
+  { title: "开始之前", text: "手机和电脑的 5 个基本动作", slugs: ["start-here"] },
   { title: "认识 AI", text: "它是什么、有什么脾气", slugs: ["ai-basics"] },
   { title: "管好你的资料", text: "知识库，用 Obsidian 搭一个", slugs: ["knowledge-base", "obsidian"] },
   { title: "让 AI 替你干活", text: "智能体、技能、马具、Codex", slugs: ["agent", "skills", "harness", "codex-vs-chatgpt"] },

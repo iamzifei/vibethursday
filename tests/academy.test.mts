@@ -15,15 +15,16 @@ import path from "node:path";
 
 import { ACADEMY_IMAGE_DIR, ACADEMY_PATH, ALL_LESSONS, LESSONS, lessonNumber, neighbours, type AcademyPart } from "../src/lib/academy.ts";
 import { MEDIA_LESSONS, MEDIA_PATH } from "../src/lib/academy-media.ts";
+import { USE_LESSONS, USE_PATH } from "../src/lib/academy-use.ts";
 import { ACADEMY_TOOLS, TOOL_GROUPS } from "../src/lib/academy-tools.ts";
 import { NAV_LINKS } from "../src/lib/nav.ts";
 
 const publicFile = (url: string) => path.join(process.cwd(), "public", url);
 
-test("lesson slugs are the stable ten, in teaching order", () => {
+test("lesson slugs are lesson 00 and the stable ten, in teaching order", () => {
   assert.deepEqual(
     LESSONS.map((item) => item.slug),
-    ["ai-basics", "knowledge-base", "obsidian", "agent", "skills", "harness", "codex-vs-chatgpt", "which-ai", "tools-map", "free-vs-paid"],
+    ["start-here", "ai-basics", "knowledge-base", "obsidian", "agent", "skills", "harness", "codex-vs-chatgpt", "which-ai", "tools-map", "free-vs-paid"],
   );
 });
 
@@ -34,6 +35,20 @@ test("自媒体 branch slugs are the stable eight, and no slug is used twice", (
   );
   const all = ALL_LESSONS.map((item) => item.slug);
   assert.equal(new Set(all).size, all.length);
+});
+
+test("用好 AI slugs are the stable ten", () => {
+  assert.deepEqual(
+    USE_LESSONS.map((item) => item.slug),
+    ["prompts", "voice-and-photo", "memory", "privacy", "scams", "web-search", "deep-thinking", "ai-search", "api-key", "automation"],
+  );
+});
+
+test("lesson 00 does not renumber the AI basics already printed in handouts", () => {
+  assert.equal(lessonNumber("start-here"), "00");
+  assert.equal(lessonNumber("ai-basics"), "01");
+  assert.equal(lessonNumber("free-vs-paid"), "10");
+  assert.equal(lessonNumber("prompts"), "01");
 });
 
 test("each series numbers from 01 and walks only inside itself", () => {
@@ -53,6 +68,8 @@ test("tool slugs are unique and every group has a tool", () => {
 test("the learning path lists every lesson exactly once", () => {
   const onPath = ACADEMY_PATH.flatMap((stage) => stage.slugs);
   assert.deepEqual([...onPath].sort(), LESSONS.map((item) => item.slug).sort());
+  const onUse = USE_PATH.flatMap((stage) => stage.slugs);
+  assert.deepEqual([...onUse].sort(), USE_LESSONS.map((item) => item.slug).sort());
   const onMedia = MEDIA_PATH.flatMap((stage) => stage.slugs);
   assert.deepEqual([...onMedia].sort(), MEDIA_LESSONS.map((item) => item.slug).sort());
 });
@@ -63,6 +80,7 @@ test("every lesson has its cover and share image, and every figure exists", () =
     assert.ok(existsSync(publicFile(`${ACADEMY_IMAGE_DIR}/${item.slug}-og.jpg`)), `${item.slug}-og.jpg missing`);
     for (const part of item.body) {
       if (typeof part === "object" && "figure" in part) assert.ok(existsSync(publicFile(part.figure.src)), `${part.figure.src} missing`);
+      if (typeof part === "object" && "shots" in part) for (const shot of part.shots) assert.ok(existsSync(publicFile(shot.img)), `${shot.img} missing`);
     }
   }
   assert.ok(existsSync(publicFile(`${ACADEMY_IMAGE_DIR}/academy.webp`)));
@@ -132,7 +150,7 @@ test("★ nothing private or off-limits appears in the academy", () => {
 });
 
 test("parts are one of the known shapes", () => {
-  const known = ["tip", "compare", "cards", "flow", "box", "table", "figure", "tools"];
+  const known = ["tip", "compare", "cards", "flow", "box", "table", "figure", "tools", "shots"];
   for (const item of ALL_LESSONS) {
     for (const part of item.body as AcademyPart[]) {
       if (typeof part === "string") continue;
@@ -142,7 +160,8 @@ test("parts are one of the known shapes", () => {
 });
 
 test("neighbours walk the lessons in order", () => {
-  assert.equal(neighbours("ai-basics").prev, undefined);
+  assert.equal(neighbours("start-here").prev, undefined);
+  assert.equal(neighbours("start-here").next?.slug, "ai-basics");
   assert.equal(neighbours("ai-basics").next?.slug, "knowledge-base");
   assert.equal(neighbours("free-vs-paid").next, undefined);
 });

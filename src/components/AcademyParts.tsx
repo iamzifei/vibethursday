@@ -148,6 +148,23 @@ export function AcademyParts({
           );
         }
 
+        if ("shots" in part) {
+          return (
+            <ol key={index} className="academy-manual">
+              {part.shots.map((shot, n) => (
+                <li key={shot.img}>
+                  <p className="academy-manual__text">
+                    <span className="academy-manual__num" aria-hidden="true">{n + 1}</span>
+                    <Rich text={shot.text} />
+                  </p>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- our own screenshots, phone-shaped */}
+                  <img src={shot.img} alt={shot.text} loading="lazy" decoding="async" />
+                </li>
+              ))}
+            </ol>
+          );
+        }
+
         if ("tools" in part) {
           return (
             <ul key={index} className="academy-chips">

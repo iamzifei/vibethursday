@@ -72,6 +72,15 @@ export type Release = {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: "5.22",
+    date: "2026-12-13",
+    kind: "minor",
+    scope: "site",
+    zh: "疯四AI学院加了零号课（用 AI 之前，手机和电脑的 5 个基本动作）和新系列「用好 AI」十课：怎么跟 AI 说话、不会打字就说话、它为什么会忘事、什么能发给 AI、防骗、联网搜索、深度思考、客户用 AI 找商家、API 钥匙、自动化和智能体。",
+    en: "The AI Academy adds lesson 00, five basic phone and computer moves before using AI, and a new ten-lesson series on using AI well (in Chinese): how to ask, talking instead of typing, why it forgets, what not to send it, scams, web search, deep thinking, being found by AI search, API keys, and automation versus agents.",
+    link: { href: "/academy/start-here", zh: "零号课 →", en: "Lesson 00 →" },
+  },
+  {
     version: "5.21",
     date: "2026-12-13",
     kind: "minor",
