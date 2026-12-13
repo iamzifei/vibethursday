@@ -348,6 +348,7 @@ export const LESSONS: Lesson[] = [
       "## 哪里能用到智能体？",
       "- **豆包电脑版**的「工作任务」：国内新手首选\n- **Codex**（ChatGPT 家的）、**Claude Code**（Claude 家的）：能直接操作你电脑里的文件\n- 很多 App 里叫「Agent 模式」「任务」「深度研究」的功能，也是智能体",
       { tools: ["codex", "doubao", "chatgpt", "claude"] },
+      { tip: "给智能体装上技能，它就会按你的方法干活。动手装一套：[AI 钥匙安装和使用](/academy/aikey-install)。", tone: "ok" },
     ],
     recap: [
       "智能体 = 脑子 + 箱子里的东西 + 伸出去的手脚。",
@@ -396,6 +397,7 @@ export const LESSONS: Lesson[] = [
       },
       { tip: "一个好习惯：**同一个要求说到第二遍，就把它写进技能。**", tone: "ok" },
       "技能这种写法是 Anthropic（Claude 的公司）在 2025 年底推出的，后来成了一个开放标准，Codex、Cursor 等工具都在用。",
+      { tip: "想马上动手装一套？看[动手装一个技能：AI 钥匙](/academy/aikey-install)，Windows 和 Mac 一步一步写好了，没有 npx、不能联网也有办法。", tone: "ok" },
     ],
     recap: [
       "技能 = 岗位手册：一个文件夹 + 一份 SKILL.md。",
@@ -478,6 +480,7 @@ export const LESSONS: Lesson[] = [
       "## 怎么开始用 Codex",
       "1. 用你的 ChatGPT 账号（建议 Plus 会员，免费版只有很少的额度）。\n2. 打开 chatgpt.com/codex，下载**电脑版 App**（苹果和 Windows 都有），用 ChatGPT 账号登录。\n3. 选一个文件夹给它（比如你的 Obsidian 仓库），用大白话说你要它做什么。\n4. 它做的每一步都会给你看，要改文件前会问你。看完再确认。",
       { tip: "先给它一个**复制出来的**文件夹练手，别一上来就把唯一的一份重要资料交给它。", tone: "warn" },
+      { tip: "装好 Codex 以后，可以马上给它装一套技能试试：[AI 钥匙安装和使用](/academy/aikey-install)。", tone: "ok" },
       "## 别家也有一样的组合",
       "Claude 家也是这样：**Claude** 负责聊天，**Claude Code** 负责干活。豆包电脑版里的「工作任务」也是同一个思路。",
       { tools: ["chatgpt", "codex", "claude", "doubao"] },

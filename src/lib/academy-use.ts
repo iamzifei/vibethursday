@@ -368,6 +368,114 @@ export const USE_LESSONS: Lesson[] = [
     ],
     recap: ["自动化：规则固定、每次一样。", "智能体：要看情况判断。", "两个合起来用，最后拍板的是你。"],
   },
+  {
+    slug: "aikey-install",
+    short: "动手：装上 AI 钥匙技能",
+    title: "动手装一个技能：AI 钥匙（aikey）安装和使用，Windows 和 Mac 都有",
+    description: "一步一步安装 AI 钥匙（aikey）技能：让 Codex 自己装、一行命令装、没有 npx 或不能联网时手动装、豆包和 WorkBuddy 怎么装，Windows 和 Mac 分开写，附常见报错怎么办。",
+    oneLiner: "先让 AI 自己装；装不了就一行命令；还不行就手动把文件夹放进去。三条路总有一条走得通。",
+    coverAlt: "咖啡桌上一串形状各异的黄铜钥匙，其中一把发着光，旁边是笔记本电脑和一张打勾清单",
+    body: [
+      "第 5 课讲了技能是什么。这一课动手装一套：**AI 钥匙（英文 AI KEY，命令是 aikey）**。它是 29 个中文技能，管「今天拍什么」「这稿子能不能发」「这个月钱去哪了」这类事。免费，开源在 GitHub 上。",
+      { tip: "技能只能装在**会干活的 AI** 里：Codex、Claude Code、豆包电脑版的「工作任务」、WorkBuddy。普通聊天窗口装不了。", tone: "warn" },
+      "## 先看你用的是哪个",
+      {
+        table: {
+          head: ["你用的是", "走哪条路"],
+          rows: [
+            ["Codex（推荐，在澳洲直接能用）", "方法一 → 不行就方法二 → 再不行方法三"],
+            ["Claude Code、Cursor", "方法二；不行就方法三"],
+            ["豆包电脑版、WorkBuddy", "方法四"],
+          ],
+        },
+      },
+      "## 方法一：让 Codex 自己装（最省事）",
+      "打开 Codex 电脑版（没有的话先看[ Codex 那一页](/academy/tools/codex)），选一个文件夹，把下面整段复制进去，回车：",
+      "```\n请帮我安装「AI 钥匙（AI KEY）」这套技能，来源是 GitHub 仓库 iamzifei/aikey。\n执行：npx skills add iamzifei/aikey -g --all\n装完告诉我装了多少个、装在哪个文件夹。\n```",
+      "它会自己跑命令。中间问你「是否允许」，点**允许**。",
+      {
+        cards: [
+          { title: "它说「网络被禁止」「无法访问 GitHub」", text: "Codex 默认可能不让命令联网。它问你要不要放开网络时选「允许」；还是不行，就走方法三，手动装。" },
+          { title: "它说「找不到 npx」「npx 不是命令」", text: "说明你的电脑没装 Node.js。看方法二里「先装 Node.js」，装好再让它重试；或者直接走方法三。" },
+        ],
+      },
+      "## 方法二：自己在「终端」里敲一行命令",
+      "### 第 1 步：打开终端",
+      {
+        table: {
+          head: ["电脑", "怎么打开"],
+          rows: [
+            ["Mac", "按 ⌘ + 空格，输入「终端」，回车"],
+            ["Windows", "点开始菜单，输入「PowerShell」，点「Windows PowerShell」"],
+          ],
+        },
+      },
+      "### 第 2 步：看看有没有 Node.js",
+      "在终端里输入这句，回车：",
+      "```\nnode -v\n```",
+      "出现 v22、v24 这样的版本号，就是有了，直接跳到第 3 步。出现「找不到命令」「不是内部或外部命令」，就是没有，先装：",
+      {
+        shots: [
+          { img: `${G}/aikey-node-1.webp`, text: "打开 nodejs.org，点绿色的「获取 Node.js」，下载 LTS（长期支持）版，双击安装，一路「下一步」。" },
+        ],
+      },
+      { tip: "装完 Node.js 后，**一定要把终端关掉、重新打开**，再输 node -v 确认。不重开，它还是找不到。", tone: "warn" },
+      "### 第 3 步：复制这一行，回车",
+      "```\nnpx skills add iamzifei/aikey -g --all\n```",
+      "第一次会问「是否安装 skills」，输入 y 回车。看到 **Done** 就装好了。",
+      {
+        cards: [
+          { title: "Windows 报错「禁止运行脚本」", text: "PowerShell 的安全设置挡住了。不用改设置，把命令里的 npx 换成 npx.cmd，用下面这一行再跑一次。" },
+          { title: "卡住很久不动 / 报网络错误", text: "多半是连不上 GitHub。换个网络（比如手机热点）再试；还不行就走方法三。" },
+        ],
+      },
+      "Windows 用这一行：",
+      "```\nnpx.cmd skills add iamzifei/aikey -g --all\n```",
+      "## 方法三：不能联网、没有 npx，手动放文件夹",
+      "AI 不能联网、电脑装不了 Node.js，都可以用这个办法。就三件事：**下载、解压、放进技能文件夹**。",
+      "### 第 1 步：用浏览器下载",
+      {
+        shots: [
+          { img: `${G}/aikey-install-1.webp`, text: "电脑浏览器打开 github.com/iamzifei/aikey，点绿色的「Code」。" },
+          { img: `${G}/aikey-install-2.webp`, text: "点最下面的「Download ZIP」，下载一个压缩包。" },
+        ],
+      },
+      "### 第 2 步：解压",
+      "Mac 双击压缩包；Windows 右键压缩包 →「全部解压缩」。打开解压出来的 aikey-main 文件夹，里面有一个 **skills** 文件夹，里面是 aikey、aikey-topic 这样一排文件夹。",
+      "### 第 3 步：放进技能文件夹",
+      "技能文件夹的名字以「.」开头，平时是隐藏的。用下面的办法打开它（没有就会自动建好）：",
+      "**Mac**：打开终端（⌘ + 空格，输入「终端」），整段复制进去，回车：",
+      "```\nmkdir -p ~/.agents/skills\nopen ~/.agents/skills\n```",
+      "**Windows**：打开 PowerShell（开始菜单输入「PowerShell」），整段复制进去，回车：",
+      "```\nmkdir $HOME\\.agents\\skills -Force\nexplorer $HOME\\.agents\\skills\n```",
+      "这两行**不需要 Node.js，也不需要联网**。会弹出一个文件夹窗口，把 skills 里面**那一排文件夹全部**拖进去。",
+      {
+        cards: [
+          { title: "用 Codex、Cursor", text: "放进 .agents/skills 就行。如果重开以后 Codex 还是说找不到，再复制一份到 .codex/skills（同样的方法，把命令里的 .agents 换成 .codex）。" },
+          { title: "用 Claude Code", text: "放进 .claude/skills（把命令里的 .agents 换成 .claude）。" },
+        ],
+      },
+      { tip: "一定是把 skills **里面的**文件夹拖进去，不是把 skills 这个文件夹本身拖进去，也不是把整个 aikey-main 拖进去。", tone: "warn" },
+      "## 方法四：豆包电脑版、WorkBuddy",
+      "在豆包的「工作任务」里发这一句，它会自己下载、安装：",
+      "```\n帮我创建技能：https://github.com/iamzifei/aikey/releases/latest/download/aikey-toolbox.zip\n```",
+      "豆包说下载不了：先用浏览器打开上面这个地址，下载 aikey-toolbox.zip（**不用解压**）。然后豆包左侧点「技能·连接器·伙伴」→ 右上角「+ 新建」→「上传技能」，把 zip 拖进去。WorkBuddy 是「专家·技能·连接器」→「添加技能」→「上传本地技能包」，选同一个 zip。",
+      { tip: "豆包在澳洲网页版会被拦，注册也要中国手机号。在澳洲优先用 Codex。另外这个 zip 只给豆包和 WorkBuddy 用，Codex、Claude Code 用方法一到三。", tone: "warn" },
+      "## 装好了吗？第一次怎么用",
+      "1. **完全退出**那个 AI 软件再打开：Mac 按 ⌘ + Q；Windows 在右下角托盘里右键它的图标 →「退出」。\n2. 新开一个对话，输入：",
+      "```\n/aikey 新手指南\n```",
+      "它会问你两三个问题，用你自己的一件真事带你走一遍，大约 10 分钟。豆包里输入的是 /key 新手指南。",
+      "以后不用记命令，**直接说人话**就行：",
+      "```\n今天拍什么？\n这条稿子能不能发？\n这个月营收掉了，帮我看看为什么\n```",
+      { tip: "它不认 /aikey？直接说「请用 aikey 技能带我走一遍新手指南」。还是不行，问它：「你现在装了哪些技能？装在哪个文件夹？」", tone: "ok" },
+      "## 以后怎么更新",
+      "技能会更新。方法一、二：同样那句话、同样那行命令再跑一次。方法三：重新下载 ZIP，把新的文件夹拖进去，选「替换」。方法四：同样那句「帮我创建技能」再发一次。",
+      "## 卡住了，请人帮忙前准备好这三样",
+      "- 你用的是哪个软件、哪种电脑（Mac 还是 Windows）\n- 做到哪个方法的第几步\n- **完整的报错截图**（不会截图看零号课）",
+      "只说「装不上」，别人没法帮你。也可以把报错原样复制给 AI，问它「这是什么意思，我下一步怎么办」。",
+    ],
+    recap: ["先让 Codex 自己装；不行就一行命令；再不行就手动放文件夹。", "没有 npx 就先装 Node.js，装完重开终端；Windows 报「禁止运行脚本」就用 npx.cmd。", "装完完全退出再打开，输入 /aikey 新手指南。"],
+  },
 ];
 
 /** The 用好 AI series on the academy index. */
@@ -376,4 +484,5 @@ export const USE_PATH: { title: string; text: string; slugs: string[] }[] = [
   { title: "用得更放心", text: "什么能发给 AI、怎么防骗", slugs: ["privacy", "scams"] },
   { title: "用得更聪明", text: "联网搜索、深度思考和深度研究", slugs: ["web-search", "deep-thinking"] },
   { title: "用在生意上", text: "被 AI 找到、API 钥匙、自动化", slugs: ["ai-search", "api-key", "automation"] },
+  { title: "动手装一个技能", text: "AI 钥匙（aikey）安装和使用，Windows 和 Mac", slugs: ["aikey-install"] },
 ];

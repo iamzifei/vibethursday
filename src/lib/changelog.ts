@@ -72,6 +72,15 @@ export type Release = {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: "5.23",
+    date: "2026-12-13",
+    kind: "minor",
+    scope: "site",
+    zh: "疯四AI学院加了一课「动手装一个技能：AI 钥匙」：Windows 和 Mac 分开写，让 Codex 自己装、一行命令装、不能联网或没有 npx 时手动装、豆包和 WorkBuddy 怎么装。学院页面的字和按钮也放大了，手机上更好点、更好看。",
+    en: "The AI Academy adds a hands-on lesson on installing the AI KEY skills (in Chinese), for Windows and Mac: let Codex do it, one command, by hand with no internet or npx, and Doubao or WorkBuddy. Academy labels and buttons are also larger and easier to tap on a phone.",
+    link: { href: "/academy/aikey-install", zh: "动手装一个技能 →", en: "Install a skill →" },
+  },
+  {
     version: "5.22",
     date: "2026-12-13",
     kind: "minor",

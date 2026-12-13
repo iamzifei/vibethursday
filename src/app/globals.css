@@ -6191,3 +6191,7 @@ h4, .h4 { font-size: var(--text-lg); font-weight: var(--weight-semibold); line-h
 /* The flow and the picture manual are <ol>s that draw their own numbers; the
    lesson body's list indent and decimal markers must not apply to them. */
 .academy-body ol.academy-flow, .academy-body ol.academy-manual { list-style: none; padding-left: 0; }
+
+/* Commands and sentences to copy in a lesson: big, wrapped, easy to select
+   with a long press. */
+.academy-body pre { margin: 0; padding: var(--space-4); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--bg-tertiary); color: var(--fg1); font-family: var(--font-mono); font-size: var(--text-base); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }

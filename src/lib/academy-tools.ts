@@ -220,7 +220,7 @@ export const ACADEMY_TOOLS: Tool[] = [
     guide: [
       { img: "/academy/tools/codex-1.webp", text: "在电脑上打开 chatgpt.com/codex，点这个按钮下载电脑版（Windows 电脑会显示 Windows 版）。" },
     ],
-    watchOut: "它会真的改你电脑里的文件。第一次一定用空文件夹或复制出来的资料练手。",
+    watchOut: "它会真的改你电脑里的文件。第一次一定用空文件夹或复制出来的资料练手。想给它装技能，看学院里「动手装一个技能：AI 钥匙」那一课。",
     lesson: "codex-vs-chatgpt",
   },
   {
