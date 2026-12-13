@@ -72,6 +72,15 @@ export type Release = {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: "5.24",
+    date: "2026-12-13",
+    kind: "minor",
+    scope: "site",
+    zh: "疯四AI学院加了一课「ChatCut 电脑版 + 你的 Codex / Claude」：怎么装 ChatCut 电脑版；怎么在 ChatCut 里换成你自己的 Codex 或 Claude Code 来剪，用你 ChatGPT、Claude 会员的额度；怎么在 Codex、Claude 里直接叫 ChatCut 剪视频；哪些免费、哪些还要扣积分。",
+    en: "The AI Academy adds a lesson on ChatCut Desktop with your own Codex or Claude (in Chinese): installing Desktop, switching ChatCut's editor to the Codex or Claude Code you already pay for, asking Codex or Claude to edit through ChatCut, and what is free and what still uses credits.",
+    link: { href: "/academy/chatcut-desktop", zh: "ChatCut 电脑版这一课 →", en: "The ChatCut Desktop lesson →" },
+  },
+  {
     version: "5.23",
     date: "2026-12-13",
     kind: "minor",

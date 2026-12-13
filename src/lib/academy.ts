@@ -532,6 +532,7 @@ export const LESSONS: Lesson[] = [
         },
       },
       "大多数小生意的视频，其实是**第二种**：自己拍，AI 帮你剪、加字幕。生成视频适合做空镜、做创意，不适合拍你的真实产品。",
+      { tip: "已经买了 ChatGPT 或 Claude 会员？可以让它们来指挥 ChatCut 剪，不用再多付一份 AI 钱：[ChatCut 电脑版 + 你的 Codex / Claude](/academy/chatcut-desktop)。", tone: "ok" },
       { tip: "OpenAI 的视频 App Sora 已经在 2026 年 4 月关闭了。网上旧教程还在推荐它，别找了。", tone: "warn" },
       "## 声音",
       "- **配音、克隆声音**：ElevenLabs\n- **一句话写一首歌**：Suno\n- **录音变文字、会议纪要**：飞书妙记\n- **把资料变成一段双人播客**：Gemini Notebook（原 NotebookLM）",

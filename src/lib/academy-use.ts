@@ -476,6 +476,97 @@ export const USE_LESSONS: Lesson[] = [
     ],
     recap: ["先让 Codex 自己装；不行就一行命令；再不行就手动放文件夹。", "没有 npx 就先装 Node.js，装完重开终端；Windows 报「禁止运行脚本」就用 npx.cmd。", "装完完全退出再打开，输入 /aikey 新手指南。"],
   },
+  {
+    // Facts from ChatCut's own docs, read 2026-12-13: /docs/desktop-app,
+    // /docs/agent-plugin and /docs/product-facts. Screenshots are of the real
+    // Desktop home screen with the project list and account row covered.
+    slug: "chatcut-desktop",
+    short: "动手：ChatCut 电脑版 + 你的 Codex / Claude",
+    title: "ChatCut 电脑版：用你自己的 Codex、Claude 剪视频，不再多付一份 AI 钱",
+    description: "ChatCut 电脑版（Mac、Windows）怎么装；怎么在 ChatCut 里换成你自己的 Codex 或 Claude Code 来剪，用你 ChatGPT、Claude 会员的额度；反过来，怎么在 Codex、Claude 里直接叫 ChatCut 剪视频。哪些免费、哪些还要扣 ChatCut 积分。",
+    oneLiner: "已经买了 ChatGPT 或 Claude 会员，就让它们来指挥 ChatCut 剪视频。剪辑、字幕、导出不用再给 ChatCut 付钱。",
+    coverAlt: "悉尼港边的咖啡桌上，笔记本电脑开着剪辑时间线，两只发光的纸鹤在键盘上方帮忙",
+    body: [
+      "[ChatCut](/academy/tools/chatcut) 是用聊天剪视频的工具。网页版里帮你剪的是 **ChatCut 自己的 AI**，用的是 ChatCut 的积分。",
+      "装了**电脑版**，就多了一个选择：**让你已经付过钱的 Codex（ChatGPT 家的）或 Claude Code 来剪**。它们动脑子用的是你 ChatGPT、Claude 会员的额度，不扣 ChatCut 的。",
+      {
+        compare: {
+          left: { tag: "网页版", text: "帮你剪的是 ChatCut 自己的 AI，花 ChatCut 的积分。" },
+          right: { tag: "电脑版 + 你的 Codex / Claude", text: "帮你剪的是你自己的 AI，花你 ChatGPT / Claude 会员的额度。剪辑、加字幕、导出 1080p，ChatCut 免费版就够。", good: true },
+        },
+      },
+      { tip: "前提：你得有一个能用 Codex 的 ChatGPT 账号（建议 Plus），或者 Claude 的 **Pro 以上**会员。都没有，就先用 ChatCut 自己的 AI。", tone: "warn" },
+      "## 第一步：装 ChatCut 电脑版",
+      "支持 **Mac**（macOS 13 以上）、**Windows**（Windows 10 以上）和 Linux。最简单的办法：电脑浏览器打开 **chatcut.io/desktop**，下载安装。",
+      "会用终端的，复制一行就装好（不需要 Node.js）。**Mac**：按 ⌘ + 空格，输入「终端」，回车，粘贴：",
+      "```\ncurl -fsSL https://chatcut.io/install.sh | sh\n```",
+      "**Windows**：开始菜单输入「PowerShell」，打开，粘贴：",
+      "```\nirm https://chatcut.io/install.ps1 | iex\n```",
+      { tip: "这两行要贴进**终端 / PowerShell**，贴进浏览器地址栏是没用的。", tone: "warn" },
+      "装好会自动打开。先**登录**你的 ChatCut 账号（免费注册，不用绑卡）。",
+      {
+        shots: [
+          { img: `${G}/chatcut-desktop-1.webp`, text: "这就是电脑版。中间这个框，就是跟 AI 说「怎么剪」的地方，和网页版一样。" },
+        ],
+      },
+      "电脑版比网页版多几样好处：视频**不用先上传**，直接读你电脑里的文件；能导出 4K（要会员）；还能直接导出成**剪映 / CapCut 草稿**，接着在剪映里改。",
+      "## 方法一：在 ChatCut 里，换成你自己的 Codex 或 Claude",
+      "适合：习惯在 ChatCut 里一边看画面、一边说话剪。",
+      "1. 先在电脑上装好 **Codex**（看[ Codex 那一页](/academy/tools/codex)）或 **Claude Code**，并且登录过一次。\n2. 打开 ChatCut，新建或打开一个项目，导入你的视频。\n3. 在 AI 输入框右下角，点**选 AI 的按钮**（平时写着 ChatCut，或者一个模型名字）。",
+      {
+        shots: [
+          { img: `${G}/chatcut-desktop-2.webp`, text: "点输入框右下角这个按钮，在列表里选「Codex」或「Claude Code」。这张图里已经选了 Codex，所以显示的是 GPT 的模型名。" },
+        ],
+      },
+      "- 列表里会有 **ChatCut**，加上你电脑上装了的 **Claude Code**、**Codex**。没装的不会出现。\n- 如果它旁边写着「登录」，点一下，按提示登录你的 ChatGPT 或 Claude 账号。\n- 选好以后，在框里说要怎么剪，比如下面这句，然后发送。",
+      "```\n把这段视频去掉停顿和口误，加中文字幕，剪成 60 秒以内的竖屏版\n```",
+      "它会直接在时间线上剪。剪完你照样可以自己拖、自己改。",
+      { tip: "选了 Codex 或 Claude Code 以后，同一个菜单里还有「设置」，能选模型和思考强度。选项来自你自己的账号，所以每个人看到的可能不一样。", tone: "ok" },
+      "## 方法二：在 Codex、Claude 里，直接叫 ChatCut 来剪",
+      "适合：你本来就整天开着 Codex 或 Claude Code 干活。不用切到 ChatCut，**在原来的对话里说一句就行**。",
+      "ChatCut 电脑版每次打开，都会自动把自己「接」到你电脑上的 Codex、Claude Code 里（技术上叫 MCP，就是给 AI 装了一套剪视频的手）。你只要做三件事：",
+      "1. 装好 ChatCut 电脑版，**打开一次**，并且**登录**。\n2. 把 Codex 或 Claude Code **完全退出，再打开**。Mac 按 ⌘ + Q；Windows 在右下角托盘里右键图标 →「退出」。\n3. **新开一个对话**，用大白话说，记得带上「ChatCut」这个词：",
+      "```\n用 ChatCut 把我桌面上的 采访.mp4 剪成 3 条 30 秒的短视频，去掉停顿，加中文字幕，导出到桌面\n```",
+      "它会自己找到视频、建项目、剪、导出。你可以随时打开 ChatCut 看它剪成什么样，自己再改。",
+      { tip: "一定要**新开一个对话**。AI 是在对话开始时才装上 ChatCut 这套「手」的，旧对话里它看不到。", tone: "warn" },
+      "### 不知道接上没有？在 ChatCut 里看一眼",
+      {
+        shots: [
+          { img: `${G}/chatcut-desktop-3.webp`, text: "ChatCut 左上角这排小图标，就是「这台电脑上的 Agent」。点开能看到 Codex、Claude Code 有没有接上。" },
+        ],
+      },
+      {
+        cards: [
+          { title: "写着「连接」「重新连接」「重试」", text: "点一下，ChatCut 会自己修好连接。修完记得把 Codex / Claude 退出重开，再新开对话。" },
+          { title: "想让它剪你正打开的这个项目", text: "先在 ChatCut 里打开项目，这个面板里会出现一句「告诉你的 Agent」，复制下来贴给 Codex / Claude。" },
+          { title: "用的是别的 AI（不是 Codex、Claude）", text: "点面板右上角「连接任意 Agent」，把复制好的那段话贴给你的 AI。" },
+          { title: "新对话里还是没有 ChatCut", text: "多半是 ChatCut 还没登录。先在 ChatCut 里登录，再新开一个对话。重新安装没用。" },
+        ],
+      },
+      { tip: "还没装 ChatCut 也行：在 Codex 或 Claude Code 里发一句 **Read ChatCut.io/desktop to install ChatCut**，它会自己去装。装完照样要登录、重开、新开对话。", tone: "ok" },
+      "## 哪些不花 ChatCut 的钱，哪些还要花",
+      {
+        table: {
+          head: ["要做的事", "花谁的钱"],
+          rows: [
+            ["AI 想怎么剪、动手剪", "你的 ChatGPT / Claude 会员额度"],
+            ["剪辑、加字幕、转场、本地导出 1080p", "ChatCut 免费版就能用，不扣积分"],
+            ["语音转文字（做字幕要用）", "免费版一共送 5 小时，用完要会员"],
+            ["AI 生成视频、图片、配音、音乐", "要 ChatCut 会员，扣 ChatCut 积分"],
+            ["导出 4K", "要 ChatCut 会员"],
+          ],
+        },
+      },
+      { tip: "让它「生成」东西（AI 视频、配音、换人）就会花 ChatCut 的钱。它会先告诉你大概要多少积分、问你同不同意。**没看清价格，别点同意。**", tone: "warn" },
+      "## 卡住了，请人帮忙前准备好这三样",
+      "- 你用的是 Mac 还是 Windows，走的是方法一还是方法二\n- ChatCut 左上角那个「这台电脑上的 Agent」面板的截图\n- Codex / Claude 回你的那句话，原样复制下来",
+    ],
+    recap: [
+      "装 ChatCut 电脑版，登录；电脑上再装好 Codex 或 Claude Code。",
+      "方法一：ChatCut 输入框右下角，把 ChatCut 换成 Codex 或 Claude Code。方法二：重开 Codex / Claude，新开对话说「用 ChatCut 剪……」。",
+      "剪辑、字幕、导出 1080p 不花 ChatCut 的钱；AI 生成视频、配音要会员和积分。",
+    ],
+  },
 ];
 
 /** The 用好 AI series on the academy index. */
@@ -485,4 +576,5 @@ export const USE_PATH: { title: string; text: string; slugs: string[] }[] = [
   { title: "用得更聪明", text: "联网搜索、深度思考和深度研究", slugs: ["web-search", "deep-thinking"] },
   { title: "用在生意上", text: "被 AI 找到、API 钥匙、自动化", slugs: ["ai-search", "api-key", "automation"] },
   { title: "动手装一个技能", text: "AI 钥匙（aikey）安装和使用，Windows 和 Mac", slugs: ["aikey-install"] },
+  { title: "动手剪视频", text: "ChatCut 电脑版，用你自己的 Codex、Claude 来剪", slugs: ["chatcut-desktop"] },
 ];

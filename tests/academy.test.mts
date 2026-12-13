@@ -37,10 +37,10 @@ test("自媒体 branch slugs are the stable eight, and no slug is used twice", (
   assert.equal(new Set(all).size, all.length);
 });
 
-test("用好 AI slugs are the stable ten plus the aikey install lesson", () => {
+test("用好 AI slugs are the stable ten plus the two hands-on lessons", () => {
   assert.deepEqual(
     USE_LESSONS.map((item) => item.slug),
-    ["prompts", "voice-and-photo", "memory", "privacy", "scams", "web-search", "deep-thinking", "ai-search", "api-key", "automation", "aikey-install"],
+    ["prompts", "voice-and-photo", "memory", "privacy", "scams", "web-search", "deep-thinking", "ai-search", "api-key", "automation", "aikey-install", "chatcut-desktop"],
   );
 });
 

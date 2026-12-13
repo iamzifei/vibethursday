@@ -401,7 +401,7 @@ export const ACADEMY_TOOLS: Tool[] = [
     platforms: "网页版、电脑版（Mac、Windows、Linux），也能装进 ChatGPT、Codex、Claude Code 里用。",
     signup: "免费注册，不用绑信用卡。",
     free: "完整的剪辑器免费用，本地导出 1080p 不限次数，注册送一些 AI 积分。",
-    paid: "Plus 约 25 美元/月（按年付约 21 美元/月），AI 生成按积分扣。",
+    paid: "付费档 25 美元/月起（每月 100 积分），按年付更便宜；AI 生成按积分扣。用电脑版接上你自己的 Codex 或 Claude 来剪，AI 动脑子花的是它们的额度，不扣 ChatCut 积分。",
     steps: [
       "打开 chatcut.io，注册登录（网页版就行）。",
       "上传一段你对着手机讲话的视频。",
@@ -413,8 +413,8 @@ export const ACADEMY_TOOLS: Tool[] = [
       { img: "/academy/tools/chatcut-2.webp", text: "点这个 + 号，把你拍好的视频传上去。" },
       { img: "/academy/tools/chatcut-3.webp", text: "第一次用，点右上角「登录」注册，不用绑信用卡。" },
     ],
-    watchOut: "剪辑和本地导出不花积分，但 AI 生成和转写会扣积分，先看清楚还剩多少。",
-    lesson: "which-ai",
+    watchOut: "剪辑和本地导出不花积分，但 AI 生成和转写会扣积分，先看清楚还剩多少。已经有 ChatGPT 或 Claude 会员，看学院里「ChatCut 电脑版 + 你的 Codex / Claude」那一课。",
+    lesson: "chatcut-desktop",
   },
   {
     slug: "elevenlabs",
