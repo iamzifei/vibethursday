@@ -37,6 +37,8 @@ export const NAV_LINKS = [
   // of this site that get thicker every week.
   { href: "/sessions", label: "sessions", group: "community" },
   { href: "/blog", label: "blog", group: "community" },
+  // 2026-12-13: 疯四AI学院, free lessons on the basic ideas of AI.
+  { href: "/academy", label: "academy", group: "community" },
   { href: "/members", label: "members", group: "community" },
   { href: "/works", label: "works", group: "community" },
   // 2026-11-01: the guide took /play's slot — it is the community's one rules page.

@@ -1,3 +1,5 @@
+import { LESSONS } from "@/lib/academy";
+import { ACADEMY_TOOLS } from "@/lib/academy-tools";
 import { blogPosts } from "@/lib/blog";
 import type { MetadataRoute } from "next";
 import { getCopy } from "@/lib/content";
@@ -89,6 +91,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // "/tuesday" left out while Build Tuesday is paused (2026-12-01).
     // The community guide: how a Thursday runs and what we ask of each other.
     everyLanguage("/guide", { changeFrequency: "monthly", priority: 0.6 }),
+    // 疯四AI学院 (2026-12-13): Chinese only for now, so Simplified and
+    // Traditional, no English entry (see academyAlternates).
+    ...["/academy", ...LESSONS.map((item) => `/academy/${item.slug}`), "/academy/tools", ...ACADEMY_TOOLS.map((item) => `/academy/tools/${item.slug}`)].map((path) => ({
+      url: `${base}${path}`,
+      alternates: { languages: { "zh-Hans": `${base}${path}`, "zh-Hant": `${base}${path}?lang=zh-Hant` } },
+      changeFrequency: "monthly" as const,
+      priority: path === "/academy" ? 0.7 : 0.5,
+    })),
     // The first chapter of how the meetup was run (2026-11-02), Chinese only.
     { url: `${base}/guide/how-we-run`, changeFrequency: "monthly" as const, priority: 0.6 },
     // The blog (2026-11-02): the index and every post.

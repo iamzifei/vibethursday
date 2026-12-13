@@ -72,6 +72,15 @@ export type Release = {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: "5.20",
+    date: "2026-12-13",
+    kind: "minor",
+    scope: "site",
+    zh: "网站多了「疯四AI学院」：十节免费的 AI 入门课，讲清知识库、智能体、技能、马具，Codex 和 ChatGPT 的区别，做什么用什么 AI，哪些免费哪些收费；另有 17 个工具的图解手册，每一步都有截图。",
+    en: "The site has a new AI Academy (in Chinese): ten free beginner lessons on knowledge bases, agents, skills and harnesses, Codex versus ChatGPT, which AI to use for what and what is free, plus a picture manual for 17 tools with a screenshot for every step.",
+    link: { href: "/academy", zh: "疯四AI学院 →", en: "AI Academy →" },
+  },
+  {
     version: "5.19",
     date: "2026-12-11",
     kind: "minor",
