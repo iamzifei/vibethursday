@@ -78,7 +78,7 @@ export const RELEASES: readonly Release[] = [
     scope: "site",
     zh: "疯四AI学院加了自媒体分支：八节短视频起号课，讲开拍前怎么定位、拍什么、脚本怎么写、平台怎么推、后台数据怎么看、怎么不怕镜头，附违禁词清单。",
     en: "The AI Academy has a new self-media branch (in Chinese): eight lessons on starting a short-video account, from positioning and what to film to scripts, how platforms recommend videos, reading your stats, getting over camera nerves, and words to avoid.",
-    link: { href: "/academy#media", zh: "自媒体分支 →", en: "Self-media branch →" },
+    link: { href: "/academy/media-canvas", zh: "自媒体分支第一课 →", en: "First self-media lesson →" },
   },
   {
     version: "5.20",
