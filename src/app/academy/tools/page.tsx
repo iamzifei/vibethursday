@@ -44,7 +44,7 @@ export default async function AcademyToolsPage({ searchParams }: PageProps) {
       <SiteHeader lang={lang} copy={c} path="/academy/tools" />
       <main id="main">
         <div lang={lang === "en" ? "zh-CN" : undefined} style={{ display: "contents" }}>
-        <section className="section">
+        <section className="section academy-hero">
           <div className="shell stack-6">
             <p className="academy-crumb"><Link href={href("/academy")}>{academyText("← 疯四AI学院", lang)}</Link></p>
             {lang === "en" && <p className="academy-tip" lang="en">{ACADEMY_EN_NOTE}</p>}

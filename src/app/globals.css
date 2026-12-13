@@ -6178,3 +6178,16 @@ h4, .h4 { font-size: var(--text-lg); font-weight: var(--weight-semibold); line-h
 
 /* The 自媒体 branch heading on the academy index. */
 .academy-branch { background: var(--bg-secondary); }
+
+/* 疯四AI学院 for weak eyes (2026-12-13): no academy label below 14px, no
+   button shorter than 44px (Apple's minimum tap size). Site-wide labels such
+   as .eyebrow keep their own size; these only touch the academy's parts. */
+.academy-remember__label, .academy-compare__tag, .academy-box__label, .academy-origin,
+.academy-toolcard__free, .academy-checked, .academy-stage__num, .academy-pager__link span { font-size: var(--text-sm); }
+.academy-box__hands li { font-size: var(--text-base); }
+.academy-chips a { min-height: 44px; font-size: var(--text-base); }
+.academy-crumb a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-base); }
+.academy-hero .eyebrow, .academy-branch .eyebrow, .academy-lesson .eyebrow, .academy-handbook .eyebrow { font-size: var(--text-sm); }
+/* The flow and the picture manual are <ol>s that draw their own numbers; the
+   lesson body's list indent and decimal markers must not apply to them. */
+.academy-body ol.academy-flow, .academy-body ol.academy-manual { list-style: none; padding-left: 0; }
