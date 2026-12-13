@@ -6175,3 +6175,6 @@ h4, .h4 { font-size: var(--text-lg); font-weight: var(--weight-semibold); line-h
 .academy-manual__text { margin: 0; display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-xl); line-height: 1.6; font-weight: var(--weight-semibold); color: var(--fg1); }
 .academy-manual__num { flex: none; width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--accent); color: var(--accent-contrast); display: grid; place-items: center; font-size: var(--text-xl); font-weight: var(--weight-bold); }
 .academy-manual img { display: block; width: 100%; max-width: 420px; height: auto; border-radius: var(--radius-lg); border: 2px solid var(--border-strong); background: var(--bg-tertiary); }
+
+/* The 自媒体 branch heading on the academy index. */
+.academy-branch { background: var(--bg-secondary); }

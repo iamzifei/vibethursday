@@ -1,4 +1,4 @@
-import { LESSONS } from "@/lib/academy";
+import { ALL_LESSONS } from "@/lib/academy";
 import { ACADEMY_TOOLS } from "@/lib/academy-tools";
 import { blogPosts } from "@/lib/blog";
 import { copy, type Copy } from "@/lib/content";
@@ -97,8 +97,8 @@ ${next ? `- **下一场 / Next session**: ${next} (${formatSession(next, "zh")} 
 - [成员墙 / Member wall](${base}/members): ${zh.members.lede}
 - [码头 / The Wharf](${base}/wharf): ${zh.wharf.lede} — ${en.wharf.lede}
 - [Vibe Thursday 是怎么办起来的 · 第一章](${base}/guide/how-we-run): 从第一场到每周照常的六步，附跑单和预告模板（中文）
-- [疯四AI学院](${base}/academy): 免费的 AI 入门课（中文）：什么是知识库、智能体、技能、Harness，Codex 和 ChatGPT 的区别，做什么用什么 AI，哪些免费哪些收费
-${LESSONS.map((item) => `- [${item.title}](${base}/academy/${item.slug}): ${item.description}`).join("\n")}
+- [疯四AI学院](${base}/academy): 免费的 AI 入门课（中文）：什么是知识库、智能体、技能、Harness，Codex 和 ChatGPT 的区别，做什么用什么 AI，哪些免费哪些收费；自媒体分支讲短视频起号
+${ALL_LESSONS.map((item) => `- [${item.title}](${base}/academy/${item.slug}): ${item.description}`).join("\n")}
 - [AI 工具手册](${base}/academy/tools): ${ACADEMY_TOOLS.map((item) => item.name).join("、")}：怎么下载、注册、收不收费、第一次怎么用
 - [博客](${base}/blog): 往期场次要点和常见 AI 问题（中文），作者 澳洲AI教父
 ${blogPosts().map((post) => `- [${post.title}](${base}/blog/${post.slug}): ${post.description}`).join("\n")}

@@ -5,7 +5,7 @@ import { AcademyParts } from "@/components/AcademyParts";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { ACADEMY_CHECKED, ACADEMY_IMAGE_DIR, lesson, lessonNumber, LESSONS, neighbours } from "@/lib/academy";
+import { ACADEMY_CHECKED, ACADEMY_IMAGE_DIR, ALL_LESSONS, lesson, lessonNumber, neighbours, track } from "@/lib/academy";
 import { ACADEMY_EN_NOTE, academyAlternates, academyHref, academyInLanguage, academyText, toolNames } from "@/lib/academy-lang";
 import { getCopy } from "@/lib/content";
 import { resolveLang } from "@/lib/lang";
@@ -17,7 +17,7 @@ type PageProps = {
 };
 
 export function generateStaticParams() {
-  return LESSONS.map((item) => ({ slug: item.slug }));
+  return ALL_LESSONS.map((item) => ({ slug: item.slug }));
 }
 
 export const dynamicParams = false;
@@ -55,9 +55,10 @@ export default async function AcademyLessonPage({ params, searchParams }: PagePr
   const [prevText, nextText] = [prev && academyText(prev, lang), next && academyText(next, lang)];
   const href = academyHref(lang);
   const n = lessonNumber(item.slug);
+  const series = track(item.slug);
   const base = siteUrl();
   const t = academyText(
-    { back: "← 疯四AI学院", lessonOf: `第 ${n} 课 · 共 ${LESSONS.length} 课`, remember: "一句话记住", recap: "这一课，记住三件事", pager: "上一课和下一课", prev: "← 上一课", next: "下一课 →", more: "接着看 →", handbook: "工具手册", checked: `内容核对于 ${ACADEMY_CHECKED}。AI 工具变化很快，价格和功能以各家官网为准。` },
+    { back: "← 疯四AI学院", lessonOf: `${series.id === "media" ? "自媒体分支 · " : ""}第 ${n} 课 · 共 ${series.lessons.length} 课`, media: "回到学院首页", mediaMore: "接着看 →", remember: "一句话记住", recap: "这一课，记住三件事", pager: "上一课和下一课", prev: "← 上一课", next: "下一课 →", more: "接着看 →", handbook: "工具手册", checked: `内容核对于 ${ACADEMY_CHECKED}。AI 工具变化很快，价格和功能以各家官网为准。` },
     lang,
   );
 
@@ -130,6 +131,11 @@ export default async function AcademyLessonPage({ params, searchParams }: PagePr
                 <Link className="academy-pager__link academy-pager__link--next" href={href(`/academy/${nextText.slug}`)}>
                   <span>{t.next}</span>
                   <strong>{nextText.short}</strong>
+                </Link>
+              ) : series.id === "media" ? (
+                <Link className="academy-pager__link academy-pager__link--next" href={href("/academy")}>
+                  <span>{t.mediaMore}</span>
+                  <strong>{t.media}</strong>
                 </Link>
               ) : (
                 <Link className="academy-pager__link academy-pager__link--next" href={href("/academy/tools")}>

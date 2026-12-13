@@ -17,6 +17,8 @@
  * (ACADEMY_CHECKED) and phrased as orders of magnitude, with "以官网为准".
  */
 
+import { MEDIA_LESSONS } from "./academy-media.ts";
+
 /** When the facts in these lessons (prices, availability) were last checked. */
 export const ACADEMY_CHECKED = "2026-12-13";
 
@@ -531,21 +533,30 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
+/** Every lesson page: the AI basics and the 自媒体 branch (2026-12-13), one URL space under /academy. */
+export const ALL_LESSONS: Lesson[] = [...LESSONS, ...MEDIA_LESSONS];
+
+/** The series a lesson belongs to: numbering and next/previous stay inside it. */
+export function track(slug: string): { id: "ai" | "media"; lessons: Lesson[] } {
+  return MEDIA_LESSONS.some((item) => item.slug === slug) ? { id: "media", lessons: MEDIA_LESSONS } : { id: "ai", lessons: LESSONS };
+}
+
 /** A lesson by its slug, or undefined. */
 export function lesson(slug: string): Lesson | undefined {
-  return LESSONS.find((item) => item.slug === slug);
+  return ALL_LESSONS.find((item) => item.slug === slug);
 }
 
-/** The lesson before and after this one, for the links at the bottom of a page. */
+/** The lesson before and after this one in its own series. */
 export function neighbours(slug: string): { prev?: Lesson; next?: Lesson } {
-  const index = LESSONS.findIndex((item) => item.slug === slug);
+  const { lessons } = track(slug);
+  const index = lessons.findIndex((item) => item.slug === slug);
   if (index < 0) return {};
-  return { prev: LESSONS[index - 1], next: LESSONS[index + 1] };
+  return { prev: lessons[index - 1], next: lessons[index + 1] };
 }
 
-/** "01" for the first lesson. */
+/** "01" for the first lesson of its series. */
 export function lessonNumber(slug: string): string {
-  return String(LESSONS.findIndex((item) => item.slug === slug) + 1).padStart(2, "0");
+  return String(track(slug).lessons.findIndex((item) => item.slug === slug) + 1).padStart(2, "0");
 }
 
 /** The learning path on the index: which lessons make up each stage. */
